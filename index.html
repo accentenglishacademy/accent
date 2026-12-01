@@ -15,17 +15,29 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+  iframe { position: fixed; left: 0; right: 0; bottom: 0; top: 0; width: 100%; height: 100%; border: 0; background: #fff; }
   #carga { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #fff; transition: opacity .35s; z-index: 2; }
   #carga img { width: 96px; height: 96px; animation: lat 1.6s ease-in-out infinite; }
   #carga.fuera { opacity: 0; pointer-events: none; }
   @keyframes lat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
   @media (prefers-reduced-motion: reduce) { #carga img { animation: none; } }
   #aviso { font: 16px/1.4 system-ui, sans-serif; padding: 24px; color: #333; }
+  /* tarjeta de los avisos (arriba; la app baja lo justo para no quedar tapada) */
+  #avB { position: fixed; left: 0; right: 0; top: 0; z-index: 3; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 8px) 12px 8px;
+    background: #fff8ec; border-bottom: 1px solid #f0dcb4; font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #2b2b2b; }
+  #avB[hidden] { display: none; }
+  #avB .f { display: flex; align-items: center; gap: 10px; max-width: 760px; margin: 0 auto; }
+  #avB .t { flex: 1; min-width: 0; }
+  #avB button { font: inherit; font-weight: 600; border-radius: 999px; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
+  #avB .si { background: #c2281d; color: #fff; border: 0; }
+  #avB .x { background: none; border: 0; color: #777; font-size: 18px; padding: 4px 6px; }
+  #avB .pasos { max-width: 760px; margin: 6px auto 0; font-size: 13.5px; color: #444; }
+  #avB .pasos[hidden] { display: none; }
 </style>
 </head>
 <body>
 <div id="carga"><img src="accent-192.png" alt="Accent"></div>
+<div id="avB" hidden role="region" aria-label="Avisos"></div>
 <script>
   /* ⇩⇩⇩ Pega aquí la dirección de la aplicación (la que acaba en /exec), entre las comillas ⇩⇩⇩ */
   var URL_APP = "https://script.google.com/macros/s/AKfycbwSVy9a11JUh5aFTv4PNQaa2w7a2TxpjStM4EzlBTtHv8SNwJUduHHjh1EmVwtqRoMuxw/exec";
@@ -35,6 +47,7 @@
     document.getElementById("carga").innerHTML = '<p id="aviso">Falta poner la dirección de la aplicación en <b>index.html</b> (línea «URL_APP»).</p>';
   } else {
     var f = document.createElement("iframe");
+    f.id = "app";
     f.title = "Accent";
     f.allow = "clipboard-write; fullscreen";
     f.src = URL_APP;
@@ -43,6 +56,136 @@
     });
     document.body.appendChild(f);
   }
+
+  /* =====================================================================
+     AVISOS AL MÓVIL Y AL ORDENADOR (Autia Consulting)
+     El permiso de avisos solo se puede pedir desde esta página (no desde dentro de la app),
+     así que aquí está el botón «Activar». El código del móvil se le pasa a la app, que lo guarda.
+     Datos públicos de Firebase (no son secretos: la clave privada está solo en Apps Script).
+     ===================================================================== */
+  var FIREBASE = {
+  "apiKey": "AIzaSyALf1io-yHdPg1jnN6H1WNlRYz-5GZGb20",
+  "authDomain": "accent-avisos.firebaseapp.com",
+  "projectId": "accent-avisos",
+  "storageBucket": "accent-avisos.firebasestorage.app",
+  "messagingSenderId": "713539729836",
+  "appId": "1:713539729836:web:93b38448223415dbb0a209"
+};
+  var VAPID = "BEVPn2l-GeZKa_c0chN7FTD8X4SfiUBYtia3KwZishLAEnBEz6FCv_qOXS5USpSlwyAdqczsiZMBxjhzIFwza_c";
+  var FB_VER = "10.12.2";
+  var AV = { lang: "es", dentro: false, cerrada: false, token: "" };
+  var T = {
+    es: { pedir: "🔔 Activa los avisos de la academia", activar: "Activar", bloq: "🔕 Tienes los avisos bloqueados.", como: "Cómo activarlos", noinst: "📲 Para recibir avisos, añade la app a la pantalla de inicio.", ver: "Cómo",
+      p_ios: "Ajustes del iPhone → Notificaciones → Accent → activa «Permitir notificaciones». Luego vuelve a abrir la app.",
+      p_and: "Mantén pulsado el icono de Accent → Información de la app → Notificaciones → actívalas. Luego vuelve a abrir la app.",
+      p_pc: "Pulsa el icono a la izquierda de la dirección (el candado o los ajustes) → Notificaciones → Permitir. Luego recarga la página.",
+      i_saf: "En Safari: toca Compartir (el cuadrado con la flecha) → «Añadir a pantalla de inicio» → Añadir. Luego abre la app desde ese icono.",
+      i_otro: "Toca el menú (☰ o ⋯) → Compartir → «Añadir a pantalla de inicio» → Añadir. Si no sale, ábrela en Safari. Luego abre la app desde ese icono.", cerrar: "Cerrar" },
+    en: { pedir: "🔔 Turn on the academy notifications", activar: "Turn on", bloq: "🔕 Notifications are blocked.", como: "How to turn them on", noinst: "📲 To get notifications, add the app to your home screen.", ver: "How",
+      p_ios: "iPhone Settings → Notifications → Accent → turn on “Allow Notifications”. Then open the app again.",
+      p_and: "Press and hold the Accent icon → App info → Notifications → turn them on. Then open the app again.",
+      p_pc: "Click the icon to the left of the address (padlock or settings) → Notifications → Allow. Then reload the page.",
+      i_saf: "In Safari: tap Share (the square with the arrow) → “Add to Home Screen” → Add. Then open the app from that icon.",
+      i_otro: "Tap the menu (☰ or ⋯) → Share → “Add to Home Screen” → Add. If it isn't there, open it in Safari. Then open the app from that icon.", cerrar: "Close" },
+    fr: { pedir: "🔔 Active les notifications de l’académie", activar: "Activer", bloq: "🔕 Les notifications sont bloquées.", como: "Comment les activer", noinst: "📲 Pour recevoir les notifications, ajoute l’app à l’écran d’accueil.", ver: "Comment",
+      p_ios: "Réglages de l’iPhone → Notifications → Accent → active « Autoriser les notifications ». Puis rouvre l’app.",
+      p_and: "Appuie longuement sur l’icône Accent → Infos sur l’app → Notifications → active-les. Puis rouvre l’app.",
+      p_pc: "Clique sur l’icône à gauche de l’adresse (cadenas ou réglages) → Notifications → Autoriser. Puis recharge la page.",
+      i_saf: "Dans Safari : touche Partager (le carré avec la flèche) → « Sur l’écran d’accueil » → Ajouter. Puis ouvre l’app depuis cette icône.",
+      i_otro: "Touche le menu (☰ ou ⋯) → Partager → « Sur l’écran d’accueil » → Ajouter. Sinon, ouvre-la dans Safari. Puis ouvre l’app depuis cette icône.", cerrar: "Fermer" },
+    ca: { pedir: "🔔 Activa els avisos de l’acadèmia", activar: "Activar", bloq: "🔕 Tens els avisos bloquejats.", como: "Com activar-los", noinst: "📲 Per rebre avisos, afegeix l’app a la pantalla d’inici.", ver: "Com",
+      p_ios: "Configuració de l’iPhone → Notificacions → Accent → activa «Permetre notificacions». Després torna a obrir l’app.",
+      p_and: "Mantén premuda la icona d’Accent → Informació de l’app → Notificacions → activa-les. Després torna a obrir l’app.",
+      p_pc: "Prem la icona a l’esquerra de l’adreça (el cadenat o la configuració) → Notificacions → Permetre. Després recarrega la pàgina.",
+      i_saf: "A Safari: toca Compartir (el quadrat amb la fletxa) → «Afegir a la pantalla d’inici» → Afegir. Després obre l’app des d’aquesta icona.",
+      i_otro: "Toca el menú (☰ o ⋯) → Compartir → «Afegir a la pantalla d’inici» → Afegir. Si no surt, obre-la a Safari. Després obre l’app des d’aquesta icona.", cerrar: "Tancar" }
+  };
+  function tx(k) { return (T[AV.lang] || T.es)[k]; }
+  function aparato() {
+    var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), and = /Android/.test(ua);
+    var so = ios ? "ios" : and ? "android" : /Mac/.test(ua) ? "mac" : /Win/.test(ua) ? "windows" : "otro";
+    var nav = /EdgiOS|EdgA|Edg\//.test(ua) ? "edge" : /SamsungBrowser/.test(ua) ? "samsung" : /FxiOS|Firefox/.test(ua) ? "firefox" : /CriOS|Chrome/.test(ua) ? "chrome" : /Safari/.test(ua) ? "safari" : "";
+    return { so: so, nav: nav, tipo: ios || and ? "movil" : "ordenador", ios: ios };
+  }
+  function instalada() { try { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } }
+  function soporta() { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+  function dev() {
+    var d = "";
+    try { d = localStorage.getItem("avDev") || ""; } catch (e) {}
+    if (!/^dv_[A-Za-z0-9]{8,40}$/.test(d)) {
+      var a = new Uint8Array(12); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (x, i) { a[i] = Math.random() * 256; });
+      d = "dv_" + Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+      try { localStorage.setItem("avDev", d); } catch (e) {}
+    }
+    return d;
+  }
+  /* mensajes a la app (está dentro de varios marcos de Google: se manda a todos los nuestros) */
+  function aApp(m) {
+    m.accent = "av";
+    (function baja(w) { for (var i = 0; i < w.frames.length; i++) { try { w.frames[i].postMessage(m, "*"); } catch (e) {} try { baja(w.frames[i]); } catch (e) {} } })(window);
+  }
+  function estado(permiso, token) { var a = aparato(); aApp({ op: "estado", dev: dev(), token: token || "", permiso: permiso, inst: instalada(), tipo: a.tipo, so: a.so, nav: a.nav }); }
+  /* la tarjeta */
+  function tarjeta(tipo) {
+    var b = document.getElementById("avB"), a = aparato();
+    if (!tipo || AV.cerrada) { b.hidden = true; ajusta(); return; }
+    var txt = tipo === "pedir" ? tx("pedir") : tipo === "bloq" ? tx("bloq") : tx("noinst");
+    var pasos = tipo === "bloq" ? (a.so === "ios" ? tx("p_ios") : a.so === "android" ? tx("p_and") : tx("p_pc")) : tipo === "noinst" ? (a.nav === "safari" ? tx("i_saf") : tx("i_otro")) : "";
+    b.innerHTML = '<div class="f"><div class="t"></div>' + (tipo === "pedir" ? '<button type="button" class="si" id="avSi"></button>' : '<button type="button" class="si" id="avVer"></button>') + '<button type="button" class="x" id="avX">✕</button></div><div class="pasos" hidden></div>';
+    b.querySelector(".t").textContent = txt;
+    b.querySelector(".pasos").textContent = pasos;
+    b.querySelector("#avX").setAttribute("aria-label", tx("cerrar"));
+    b.querySelector("#avX").onclick = function () { AV.cerrada = true; tarjeta(null); };
+    if (tipo === "pedir") { var s = b.querySelector("#avSi"); s.textContent = tx("activar"); s.onclick = pedir; }
+    else { var v = b.querySelector("#avVer"); v.textContent = tipo === "bloq" ? tx("como") : tx("ver"); v.onclick = function () { var p = b.querySelector(".pasos"); p.hidden = !p.hidden; ajusta(); }; }
+    b.hidden = false; ajusta();
+  }
+  function ajusta() { var b = document.getElementById("avB"), fr = document.getElementById("app"); if (!fr) return; var h = b.hidden ? 0 : b.offsetHeight; fr.style.top = h + "px"; fr.style.height = "calc(100% - " + h + "px)"; }
+  window.addEventListener("resize", ajusta);
+  /* Firebase se carga solo cuando hace falta (no hace esperar al abrir la app) */
+  var fbListo = null;
+  function cargaJs(src) { return new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = function () { ko(new Error("No se ha podido cargar " + src)); }; document.head.appendChild(s); }); }
+  function firebaseListo() {
+    if (!fbListo) fbListo = cargaJs("https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-app-compat.js")
+      .then(function () { return cargaJs("https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-messaging-compat.js"); })
+      .then(function () { if (!firebase.apps.length) firebase.initializeApp(FIREBASE); return firebase.messaging(); });
+    return fbListo;
+  }
+  function token() {
+    return navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; })
+      .then(function (reg) { return firebaseListo().then(function (m) { return m.getToken({ vapidKey: VAPID, serviceWorkerRegistration: reg }); }); });
+  }
+  function conToken() {
+    token().then(function (t) { AV.token = t || ""; estado("granted", AV.token); }).catch(function (e) { console.warn("avisos:", e); estado("granted", ""); });
+  }
+  /* «Activar»: tiene que ser justo al tocar el botón (si no, el iPhone no pregunta) */
+  function pedir() {
+    var r;
+    try { r = Notification.requestPermission(); } catch (e) { r = null; }
+    Promise.resolve(r).then(function (p) {
+      p = p || Notification.permission;
+      if (p === "granted") { tarjeta(null); conToken(); }
+      else { mira(); }
+    });
+  }
+  function mira() {
+    if (!AV.dentro) { tarjeta(null); return; }
+    var a = aparato();
+    if (!soporta()) { if (a.ios && !instalada()) { tarjeta("noinst"); estado("noinst"); } else { tarjeta(null); estado("nosoporta"); } return; }
+    var p = Notification.permission;
+    if (p === "granted") { tarjeta(null); conToken(); }
+    else if (p === "denied") { tarjeta("bloq"); estado("denied"); }
+    else { tarjeta("pedir"); estado("default"); }
+  }
+  /* la app avisa cuando alguien entra («hola», con su idioma) o sale */
+  window.addEventListener("message", function (ev) {
+    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(ev.origin)) return;
+    var m = ev.data; if (!m || m.accent !== "av") return;
+    if (m.op === "hola") { AV.dentro = true; AV.lang = T[m.lang] ? m.lang : "es"; mira(); }
+    if (m.op === "salir") { AV.dentro = false; tarjeta(null); }
+  });
+  /* si vuelve a la app después de cambiar el permiso en Ajustes, se mira otra vez */
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && AV.dentro) mira(); });
 </script>
 </body>
 </html>
