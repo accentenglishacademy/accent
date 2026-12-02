@@ -181,9 +181,14 @@
   window.addEventListener("message", function (ev) {
     if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(ev.origin)) return;
     var m = ev.data; if (!m || m.accent !== "av") return;
-    if (m.op === "hola") { AV.dentro = true; AV.lang = T[m.lang] ? m.lang : "es"; mira(); }
+    if (m.op === "hola") { AV.dentro = true; AV.lang = T[m.lang] ? m.lang : "es"; mira(); irPendiente(); }
     if (m.op === "salir") { AV.dentro = false; tarjeta(null); }
   });
+  /* al tocar un aviso: ir justo a lo que avisa. Si la app estaba cerrada llega en la dirección (?ir=...); si estaba abierta, lo manda el cartero (sw.js) */
+  AV.ir = null;
+  (function () { var q = /[?&]ir=([^&]*)/.exec(location.search); if (!q) return; var p = decodeURIComponent(q[1]).split("|"); AV.ir = { tipo: p[0] || "", tag: p.slice(1).join("|") }; try { history.replaceState(null, "", location.pathname); } catch (e) {} })();
+  function irPendiente() { if (AV.ir && AV.dentro) { var x = AV.ir; AV.ir = null; setTimeout(function () { aApp({ op: "ir", tipo: x.tipo, tag: x.tag }); }, 300); } }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (ev) { var m = ev.data; if (!m || m.accent !== "ir") return; AV.ir = { tipo: String(m.tipo || ""), tag: String(m.tag || "") }; irPendiente(); });
   /* si vuelve a la app después de cambiar el permiso en Ajustes, se mira otra vez */
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && AV.dentro) mira(); });
 </script>
