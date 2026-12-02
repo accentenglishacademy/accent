@@ -183,6 +183,7 @@
     var m = ev.data; if (!m || m.accent !== "av") return;
     if (m.op === "hola") { AV.dentro = true; AV.lang = T[m.lang] ? m.lang : "es"; mira(); irPendiente(); }
     if (m.op === "salir") { AV.dentro = false; tarjeta(null); }
+    if (m.op === "recarga") { location.reload(); }   /* hay versión nueva de la app: se recarga todo (la sesión de administración se mantiene) */
   });
   /* al tocar un aviso: ir justo a lo que avisa. Si la app estaba cerrada llega en la dirección (?ir=...); si estaba abierta, lo manda el cartero (sw.js) */
   AV.ir = null;
