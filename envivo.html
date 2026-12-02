@@ -136,7 +136,8 @@ const NONCE=(document.currentScript&&document.currentScript.nonce)||"";
 const PASO={libs:"cargando las librerías 3D",datos:"esperando los datos",dibujo:"dibujando"};let pasoAhora="";const libsOk=[];
 addEventListener("error",e=>{const t=document.getElementById("cargaT");if(t&&!document.getElementById("carga").hidden)t.textContent="Error al preparar el plano: "+(e.message||"desconocido")});
 setTimeout(()=>{const c=document.getElementById("carga");if(c&&!c.hidden){const t=document.getElementById("cargaT");t.textContent="Está tardando más de lo normal ("+(PASO[pasoAhora]||pasoAhora||"arrancando")+(pasoAhora==="libs"?": "+libsOk.length+" de 5":"")+")."}},15000);
-function cargaLibs(){return LIBS.reduce((pr,u)=>pr.then(()=>new Promise((ok,ko)=>{const s=document.createElement("script");if(NONCE)s.nonce=NONCE;s.src=u;s.onload=()=>{libsOk.push(u);ok()};s.onerror=ko;document.head.appendChild(s)})),Promise.resolve())}
+function cargaLib(u){return new Promise((ok,ko)=>{const s=document.createElement("script");if(NONCE)s.nonce=NONCE;s.src=u;s.async=false;s.onload=()=>{libsOk.push(u);ok()};s.onerror=ko;document.head.appendChild(s)})}
+function cargaLibs(){LIBS.forEach(u=>{const l=document.createElement("link");l.rel="preload";l.as="script";l.href=u;document.head.appendChild(l)});return cargaLib(LIBS[0]).then(()=>Promise.all(LIBS.slice(1).map(cargaLib)))}
 /* la app (ventana madre) manda los datos; abierto suelto, enseña la demostración. Nunca se inventan datos dentro de la app. */
 /* ventanas de arriba (la app está 1–3 marcos más arriba): se les avisa a todas y se acepta solo lo que viene de ellas */
 const ARRIBA=(()=>{const a=[];let w=window;try{for(let i=0;i<6&&w.parent!==w;i++){w=w.parent;a.push(w)}}catch(e){}return a})();
