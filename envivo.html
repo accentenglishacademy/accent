@@ -113,6 +113,12 @@ body:not(.noche){--ink:#17140f;--mut:#574f46;--card:#ffffff}
 @media(max-width:560px){h1{font-size:21px;white-space:nowrap}.hora{font-size:26px}.hora small{font-size:11px!important}.hora #res{display:none}.lb.sm.off:not(.canc) .p{display:none}.lb.sm.off .c{padding:3px 8px}}
 header{text-shadow:0 0 16px rgba(255,255,255,.6),0 0 3px rgba(255,255,255,.5)}body.noche header{text-shadow:0 0 16px rgba(0,0,0,.65),0 0 3px rgba(0,0,0,.5)}
 #err{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--mut)}
+/* 20/12: con la app en ordenador, el menú flota encima del plano por la izquierda: el plano ocupa toda la ventana (su fondo sigue detrás del menú) y aparta a la derecha lo suyo */
+body.izq header{padding-left:calc(var(--izq) + max(4vw,16px))}
+body.izq #ficha{left:calc(var(--izq) + max(4vw,16px))}
+body.izq #linea:not(.cerrada){left:calc(var(--izq) + max(2.5vw,12px))}
+body.izq #rotulo,body.izq #pista0{left:calc(50% + var(--izq) / 2)}
+body.izq #carga,body.izq #err{left:var(--izq)}
 </style>
 
 <div id="app">
@@ -142,6 +148,8 @@ function cargaLibs(){LIBS.forEach(u=>{const l=document.createElement("link");l.r
 /* ventanas de arriba (la app está 1–3 marcos más arriba): se les avisa a todas y se acepta solo lo que viene de ellas */
 const ARRIBA=(()=>{const a=[];let w=window;try{for(let i=0;i<6&&w.parent!==w;i++){w=w.parent;a.push(w)}}catch(e){}return a})();
 const deArriba=w=>ARRIBA.indexOf(w)>=0;
+/* 20/12: la app dice cuánto ocupa su menú de la izquierda (llega antes de que el plano esté dibujado) */
+addEventListener("message",e=>{const d=e.data;if(!deArriba(e.source)||!d||d.plano!=="izq")return;const v=Math.max(0,Math.min(420,Math.round(+d.px||0)));window.__izqV=v;document.documentElement.style.setProperty("--izq",v+"px");document.body.classList.toggle("izq",v>0);if(window.__izqAplica)window.__izqAplica(v);aArriba({plano:"izqOk",px:v})});
 const aArriba=m=>{for(const w of ARRIBA){try{w.postMessage(m,"*")}catch(e){}}};
 const esperaDatos=new Promise(ok=>{
   if(parent===window){MODO="demo";ok();return}
@@ -761,7 +769,8 @@ function labels(){const W=app.clientWidth,H=app.clientHeight;const sm=W<560;cons
     const op=introF(p.id);if(p.d.style.opacity!==String(op))p.d.style.opacity=op}}
 const ORDEN=Object.keys(ROOMS);let introS=0;function introF(id){if(!introS)return 1;const e=performance.now()-introS-1500-ORDEN.indexOf(id)*190;return Math.max(0,Math.min(1,e/450))}
 let fitted=false,intro=null;const HOME_T=new THREE.Vector3(.1,0,.9);
-function size(){const W=app.clientWidth,H=app.clientHeight;if(W<20||H<20)return;renderer.setSize(W,H,false);cam.aspect=W/H;cam.fov=32;cam.updateProjectionMatrix();
+let IZQ=window.__izqV||0;const aspV=()=>Math.max(.3,(app.clientWidth-IZQ)/Math.max(1,app.clientHeight));
+function size(){const W=app.clientWidth,H=app.clientHeight;if(W<20||H<20)return;renderer.setSize(W,H,false);cam.aspect=W/H;cam.fov=32;if(IZQ>0&&IZQ<W*.5)cam.setViewOffset(W,H,-IZQ/2,0,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();
   const lh=document.getElementById("linea");if(lh)app.style.setProperty("--lh",lh.offsetHeight+"px");
   if(intro){const g=poseGeneral();intro.b=new THREE.Spherical().setFromVector3(g.c.clone().sub(g.t));ctr.target.copy(g.t);ctr.maxDistance=Math.max(34,g.need*1.4)}
   else if(!fitted||!userMoved){const g=poseGeneral();ctr.target.copy(g.t);cam.position.copy(g.c);ctr.maxDistance=Math.max(34,g.need*1.4);fitted=true}}
@@ -844,14 +853,15 @@ function htmlResumen(){const r=reloj();const hoy=CL.filter(c=>c.d.includes(r.dia
 $("hora").addEventListener("click",()=>{const R=$("resumen");if(!R.hidden){R.hidden=true;return}R.innerHTML=htmlResumen();R.hidden=false;fi.hidden=true;$("resX").addEventListener("click",()=>{R.hidden=true})});
 
 /* vista general, entrada de cine y modo recepción */
-function poseGeneral(){const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect);const Hh=Math.max(200,app.clientHeight||0),lh=(document.getElementById("linea")||{}).offsetHeight||0,hd=Math.min(185,Hh*.23),f=Math.min(.55,(lh+24+hd)/Hh),sh=(lh+24-hd)/Hh;let need=Math.max(1226*S/(2*Math.tan(hf/2)),1000*S/(2*Math.tan(cam.fov*Math.PI/360))/(1-f))*1.02;
-  const dir=new THREE.Vector3(1.4,15,15.5).normalize();if(cam.aspect<.8)dir.set(.6,17,9).normalize();const t=HOME_T.clone();t.z+=need*Math.tan(cam.fov*Math.PI/360)*sh*1.25;return{t,c:t.clone().addScaledVector(dir,need),need}}
+function poseGeneral(){const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*(IZQ?aspV():cam.aspect));const Hh=Math.max(200,app.clientHeight||0),lh=(document.getElementById("linea")||{}).offsetHeight||0,hd=Math.min(185,Hh*.23),f=Math.min(.55,(lh+24+hd)/Hh),sh=(lh+24-hd)/Hh;let need=Math.max(1226*S/(2*Math.tan(hf/2)),1000*S/(2*Math.tan(cam.fov*Math.PI/360))/(1-f))*1.02;
+  const dir=new THREE.Vector3(1.4,15,15.5).normalize();if((IZQ?aspV():cam.aspect)<.8)dir.set(.6,17,9).normalize();const t=HOME_T.clone();t.z+=need*Math.tan(cam.fov*Math.PI/360)*sh*1.25;return{t,c:t.clone().addScaledVector(dir,need),need}}
 function vistaGeneral(dur){const g=poseGeneral();fly={t0:ctr.target.clone(),c0:cam.position.clone(),t1:g.t,c1:g.c,s:performance.now(),d:dur||1200,casa:true}}
 let ultimoToque=performance.now(),recep=false;
 const parar=e=>{ultimoToque=performance.now();if(e&&e.target&&e.target.closest&&e.target.closest("#linea"))return;if(ctr.autoRotate||recep){ctr.autoRotate=false;recep=false}if(typeof tour!=="undefined"&&tour){tour=null;rot.classList.remove("on")}if(typeof dir!=="undefined"&&dir){dir=null;rot.classList.remove("on")}};
 for(const ev of ["pointerdown","wheel","keydown","touchstart"])addEventListener(ev,parar,{passive:true});
 const eio=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 let pausa=!!window.__PAUSA;addEventListener("message",e=>{if(deArriba(e.source)&&e.data&&e.data.plano==="pausa")pausa=!!e.data.v});
+window.__izqAplica=v=>{const cambia=v!==IZQ;IZQ=v;if(cambia){fitted=false;size()}};
 /* cielo según la hora */
 const cN=[new THREE.Color(0x0b1222),new THREE.Color(0x1c2434)],cD=[new THREE.Color(0xa9c6e2),new THREE.Color(0xeef0ec)],cO=[new THREE.Color(0xe9a77a),new THREE.Color(0xf6dcc2)],cT=new THREE.Color(),cB=new THREE.Color();let cieloK="";
 function cielo(dl,luz){window.__dl=dl;const k=Math.max(0,Math.min(1,(dl-.05)/.6)),dor=Math.max(0,1-Math.abs(dl-.32)/.3)*.85,osc=(1-luz)*.55;
