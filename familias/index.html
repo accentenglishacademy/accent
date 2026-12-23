@@ -88,6 +88,14 @@ nav.bn .bd{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:
 .fch{align-self:center;margin:6px 0;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,.85);font-size:12px;font-weight:600;color:var(--mut)}
 .bur{max-width:80%;border-radius:16px;padding:8px 10px 6px;box-shadow:0 1px 1px rgba(0,0,0,.06);word-wrap:break-word;white-space:pre-wrap;font-size:15px;line-height:1.4}
 .bur.yo{align-self:flex-end;background:#fde7e4;border-bottom-right-radius:4px}
+.bur{position:relative}.bur.conRe{margin-bottom:12px}
+.bur .re{position:absolute;bottom:-13px;right:10px;background:#fff;border-radius:12px;padding:0 6px;font-size:14px;line-height:20px;box-shadow:0 1px 3px rgba(0,0,0,.18);white-space:nowrap}
+.bur.ac .re{right:auto;left:10px}
+.bur.ilu{animation:ilu 1.4s ease}@keyframes ilu{0%,40%{box-shadow:0 0 0 3px #ffd54a}}
+#rx{position:fixed;z-index:60;display:flex;gap:2px;background:#fff;border-radius:26px;padding:5px 6px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+#rx button{border:0;background:transparent;font-size:24px;width:42px;height:42px;border-radius:50%;cursor:pointer}#rx button.on{background:#fde7e4}
+.pin{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid rgba(0,0,0,.06);background:#fff;padding:9px 14px;font:inherit;font-size:13.5px;text-align:left;cursor:pointer;color:#3a3a3c}
+.pin span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bur.ac{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
 .bur .pie{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:#6b6e69;margin-top:2px;white-space:nowrap}
 .bur .au{font-size:12px;font-weight:700;color:var(--azul);margin-bottom:2px}
@@ -106,20 +114,48 @@ nav.bn .bd{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:
 .rec .pt{width:12px;height:12px;border-radius:50%;background:var(--rojo);animation:lat 1s infinite}
 @keyframes lat{50%{opacity:.3}}
 .hor{background:#fff8ec;color:#6b4400;font-size:13px;padding:8px 14px;text-align:center;border-bottom:1px solid #f0dcb4}
-/* 23/12: en el ordenador (o una tablet grande) la app no se queda en una tira estrecha:
-   el menú pasa a una columna flotante a la izquierda, el contenido se ensancha y las tarjetas de los hijos van de dos en dos; el chat, como una ventana redonda */
+/* 23/12 (2) versión de ordenador de verdad (≥1000 px): barra lateral blanca con el logo, el menú y los hijos;
+   el contenido ocupa la pantalla en columnas (Hoy: tarjetas de los hijos a la izquierda y novedades a la derecha);
+   el chat va dentro de la página, no como una ventana de móvil. En el móvil todo sigue igual. */
+.esc,.lat{display:contents}.lat{display:none}
+.colI,.heros{display:contents}
 @media (min-width:1000px){
-  body{background:radial-gradient(1200px 600px at 50% -200px,#fbe9e6,transparent 70%),var(--bg)}
-  #app{max-width:820px;padding-left:0}
-  .pant{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;column-gap:16px;row-gap:16px;padding:32px 24px 48px}
-  .pant>*{grid-column:1/-1}.pant>.hero{grid-column:auto}
-  nav.bn{left:max(16px,calc(50% - 530px));right:auto;top:50%;bottom:auto;transform:translateY(-50%);grid-auto-flow:row;grid-auto-columns:auto;width:92px;max-width:none;margin:0;padding:6px;border-radius:30px;gap:2px}
-  nav.bn button{min-height:70px;border-radius:24px;font-size:12px}
-  nav.bn button:hover:not(.on){background:rgba(0,0,0,.035)}
-  .tst{bottom:32px}
-  .chatW{top:24px;bottom:24px;max-width:780px;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(40,20,10,.14),0 0 0 1px rgba(0,0,0,.05)}
-  .velo{align-items:center}.hoja{border-radius:26px;max-height:84vh}
+  body{background:#f6f4ef}
+  #app{max-width:none;margin:0}
+  .esc{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+  .lat{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid rgba(0,0,0,.06);padding:26px 18px 20px}
+  .lat .lg{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+  .lat .lg img{height:30px}.lat .lg span{font:700 14px/1 Montserrat,system-ui,sans-serif;color:var(--rojo);background:#fde7e4;border-radius:8px;padding:5px 8px}
+  .lat .fam{padding:0 10px 14px;font-size:13px;color:#6b6b6b}.lat .fam b{display:block;font-size:16px;color:#1d1d1f;margin-bottom:2px}
+  .lat .nv{display:flex;flex-direction:column;gap:2px}
+  .lat .nv button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;border-radius:14px;padding:12px 12px;font:600 15px/1.2 inherit;color:#3a3a3c;cursor:pointer;text-align:left;position:relative;transition:background .15s,color .15s}
+  .lat .nv button:hover{background:#f6f4ef}.lat .nv button.on{background:#fde7e4;color:var(--rojo)}
+  .lat .nv .bd{margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:var(--rojo);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
+  .lat h4{margin:18px 10px 6px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8e}
+  .lat .kid{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;font-weight:600;font-size:14px;border:0;background:transparent;width:100%;text-align:left;cursor:pointer;font-family:inherit}
+  .lat .kid:hover,.lat .kid.on{background:#f6f4ef}
+  .lat .kid i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:12px;font-weight:700}
+  .lat .pie{margin-top:auto;padding:14px 10px 0;font-size:12px;color:#8a8a8e}
+  nav.bn{display:none!important}
+  .pant{max-width:1180px;width:100%;margin:0 auto;padding:34px 40px 60px;display:flex;flex-direction:column;gap:18px}
+  .pant>.top{display:none}
+  .pant.hoy{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:28px;row-gap:16px;align-content:start}
+  .pant.hoy>*{grid-column:1/-1}
+  .pant.hoy>.colI{display:flex;flex-direction:column;gap:16px;grid-column:1}
+  .pant.hoy>.novs{grid-column:2;grid-row:2 / span 8;align-self:start;position:sticky;top:24px;background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .heros{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+  .heros>.hero,.heros>.nada{margin:0}
+  .acc{max-width:560px}
+  .pant.cla,.pant.av,.pant.mas{max-width:1000px}
+  .pant.av>.in:not(:first-child),.pant.mas>.in:not(:first-child){background:#fff;border-radius:20px;padding:4px 6px}
+  .chatMain{height:100vh;padding:24px 40px;display:flex}
+  .chatMain .chatW{position:relative;inset:auto;flex:1;max-width:1000px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06),0 18px 50px rgba(40,20,10,.08)}
+  .chatMain .chatH .icob{display:none}
+  .bur{max-width:62%}
+  .tst{bottom:32px;left:calc(50% + 136px)}
+  .velo{align-items:center}.hoja{border-radius:26px;max-height:84vh;max-width:600px}
 }
+@media (min-width:1500px){.lat{padding-left:28px;padding-right:28px}.esc{grid-template-columns:300px minmax(0,1fr)}}
 /* hoja de abajo */
 .velo{position:fixed;inset:0;background:rgba(20,20,20,.4);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
 .hoja{background:var(--bg);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:10px 20px calc(var(--safeB) + 20px);max-height:88vh;overflow-y:auto;animation:sb .28s cubic-bezier(.2,.8,.2,1)}
@@ -167,7 +203,7 @@ var VAPID = "BEVPn2l-GeZKa_c0chN7FTD8X4SfiUBYtia3KwZishLAEnBEz6FCv_qOXS5USpSlwyA
 /* ---------------- textos (castellano, catalán, inglés y francés) ---------------- */
 var TX = {
 es: { hola: "Hola, {n}", fam: "familia", hoyT: "Hoy tiene clase", hoyN: "{n} no tiene clase hoy", prox: "Próxima: {d}", sinProx: "Sin clases próximas", a: "a", vino: "Ya está en clase", vinoD: "{p} pasó lista{h}", vinoH: " a las {h}", no: "No ha venido a clase", noD: "¿No lo sabías? Escribe a la academia", avis: "Avisaste de que no vendría", avisD: "La profe ya lo sabe", luego: "Empieza a las {h}", luegoD: "Te avisamos si hay algún cambio", clase: "Ahora en clase", claseD: "La profe aún no ha pasado lista", pend: "Clase terminada", pendD: "La lista se verá en cuanto la pasen", canc: "Hoy no hay clase", cancD: "La academia ha cancelado la clase", noViene: "No vendrá", escribir: "Escribir", novs: "Novedades", nuevas: "{n} nuevas", nueva1: "1 nueva", sinNov: "Todo al día. Aquí verás lo nuevo.", msgN: "La academia te ha escrito", msgD: "Toca para leerlo", repN: "Nuevo report de {n}", repD: "Ábrelo en «Avisos»", festN: "{d}: no hay clase", cancN: "{n}: clase cancelada", cancND: "{c} · {d}", sustN: "{n}: clase con {p}", falta1: "La que faltó estaba avisada.", faltasAv: "Las que faltó estaban avisadas.", faltasNo: "Hay alguna falta sin avisar.", avisarNo: "Avisar de que no vendrá", todos: "Todos",
-  tHoy: "Hoy", tCla: "Clases", tChat: "Chat", tAv: "Avisos", tMas: "Más",
+  tHoy: "Hoy", tCla: "Clases", tChat: "Chat", tAv: "Avisos", tMas: "Más", tHijos: "Vuestros hijos",
   vinoQ: "¿Vino a clase?", deN: "de {n} clases", muyBien: "¡Muy bien!", sinDatos: "Aún no hay clases este mes", lV: "Vino", lA: "No vino, avisado", lN: "No vino", lC: "Sin clase", suHor: "Su horario", camb: "Próximos cambios", sinCamb: "No hay cambios a la vista",
   chatT: "Secretaría", chatS: "Te contestamos lo antes posible", chatH: "Horario de respuesta: {h}", esc: "Escribe un mensaje", grab: "Grabando…", max: "máx. 2 min", canc2: "Cancelar", envNo: "No se ha enviado. Toca para reintentar.", foto: "Foto", doc: "Documento PDF", cam: "Hacer una foto", vozN: "Nota de voz", sinMic: "No se puede usar el micrófono. Revisa el permiso en los ajustes del móvil.", grande: "El archivo pesa demasiado (máximo 10 MB).", ayer: "Ayer", hoy: "Hoy", chatVacio: "Escríbenos lo que necesites: dudas, cambios, avisos… También puedes mandar fotos, PDF o notas de voz.",
   avT: "Avisos", reps: "Reports", sinAv: "Aún no hay avisos.", abrir: "Abrir",
@@ -177,7 +213,7 @@ es: { hola: "Hola, {n}", fam: "familia", hoyT: "Hoy tiene clase", hoyN: "{n} no 
   fTit: "¿Quién no vendrá?", fCuando: "Elige la clase", fMot: "Motivo (opcional)", fEnv: "Avisar a la academia", fOk: "Avisado. La profe ya lo sabe.", fNo: "No hay clases en los próximos días.",
   sinRed: "Sin conexión. Enseñamos lo último que viste.", act: "Actualizado {t}", ahora: "ahora", haceM: "hace {n} min", haceH: "hace {n} h", error: "Algo no ha ido bien. Vuelve a probar.", copiado: "Hecho", cerrar: "Cerrar" },
 ca: { hola: "Hola, {n}", fam: "família", hoyT: "Avui té classe", hoyN: "{n} no té classe avui", prox: "Propera: {d}", sinProx: "Sense classes properes", a: "a", vino: "Ja és a classe", vinoD: "{p} ha passat llista{h}", vinoH: " a les {h}", no: "No ha vingut a classe", noD: "No ho sabies? Escriu a l’acadèmia", avis: "Vas avisar que no vindria", avisD: "La profe ja ho sap", luego: "Comença a les {h}", luegoD: "T’avisem si hi ha cap canvi", clase: "Ara a classe", claseD: "La profe encara no ha passat llista", pend: "Classe acabada", pendD: "La llista es veurà quan la passin", canc: "Avui no hi ha classe", cancD: "L’acadèmia ha cancel·lat la classe", noViene: "No vindrà", escribir: "Escriure", novs: "Novetats", nuevas: "{n} noves", nueva1: "1 nova", sinNov: "Tot al dia. Aquí veuràs el que sigui nou.", msgN: "L’acadèmia t’ha escrit", msgD: "Toca per llegir-ho", repN: "Report nou de {n}", repD: "Obre’l a «Avisos»", festN: "{d}: no hi ha classe", cancN: "{n}: classe cancel·lada", cancND: "{c} · {d}", sustN: "{n}: classe amb {p}", falta1: "La que va faltar estava avisada.", faltasAv: "Les que va faltar estaven avisades.", faltasNo: "Hi ha alguna falta sense avisar.", avisarNo: "Avisar que no vindrà", todos: "Tots",
-  tHoy: "Avui", tCla: "Classes", tChat: "Xat", tAv: "Avisos", tMas: "Més",
+  tHoy: "Avui", tCla: "Classes", tChat: "Xat", tAv: "Avisos", tMas: "Més", tHijos: "Els vostres fills",
   vinoQ: "Va venir a classe?", deN: "de {n} classes", muyBien: "Molt bé!", sinDatos: "Encara no hi ha classes aquest mes", lV: "Va venir", lA: "No va venir, avisat", lN: "No va venir", lC: "Sense classe", suHor: "El seu horari", camb: "Propers canvis", sinCamb: "No hi ha canvis a la vista",
   chatT: "Secretaria", chatS: "Et contestem al més aviat possible", chatH: "Horari de resposta: {h}", esc: "Escriu un missatge", grab: "Gravant…", max: "màx. 2 min", canc2: "Cancel·lar", envNo: "No s’ha enviat. Toca per tornar-ho a provar.", foto: "Foto", doc: "Document PDF", cam: "Fer una foto", vozN: "Nota de veu", sinMic: "No es pot fer servir el micròfon. Revisa el permís als ajustos del mòbil.", grande: "L’arxiu pesa massa (màxim 10 MB).", ayer: "Ahir", hoy: "Avui", chatVacio: "Escriu-nos el que necessitis: dubtes, canvis, avisos… També pots enviar fotos, PDF o notes de veu.",
   avT: "Avisos", reps: "Reports", sinAv: "Encara no hi ha avisos.", abrir: "Obrir",
@@ -187,7 +223,7 @@ ca: { hola: "Hola, {n}", fam: "família", hoyT: "Avui té classe", hoyN: "{n} no
   fTit: "Qui no vindrà?", fCuando: "Tria la classe", fMot: "Motiu (opcional)", fEnv: "Avisar l’acadèmia", fOk: "Avisat. La profe ja ho sap.", fNo: "No hi ha classes els propers dies.",
   sinRed: "Sense connexió. Ensenyem l’últim que vas veure.", act: "Actualitzat {t}", ahora: "ara", haceM: "fa {n} min", haceH: "fa {n} h", error: "Alguna cosa no ha anat bé. Torna-ho a provar.", copiado: "Fet", cerrar: "Tancar" },
 en: { hola: "Hello, {n}", fam: "family", hoyT: "Class today", hoyN: "{n} has no class today", prox: "Next: {d}", sinProx: "No upcoming classes", a: "to", vino: "In class now", vinoD: "{p} took the register{h}", vinoH: " at {h}", no: "Didn’t come to class", noD: "Didn’t you know? Write to the academy", avis: "You said they wouldn’t come", avisD: "The teacher knows", luego: "Starts at {h}", luegoD: "We’ll let you know if anything changes", clase: "In class now", claseD: "The register hasn’t been taken yet", pend: "Class finished", pendD: "You’ll see the register once it’s taken", canc: "No class today", cancD: "The academy has cancelled the class", noViene: "Won’t come", escribir: "Write", novs: "News", nuevas: "{n} new", nueva1: "1 new", sinNov: "All up to date. New things will show up here.", msgN: "The academy has written to you", msgD: "Tap to read it", repN: "New report for {n}", repD: "Open it in “Notices”", festN: "{d}: no class", cancN: "{n}: class cancelled", cancND: "{c} · {d}", sustN: "{n}: class with {p}", falta1: "The missed class was notified.", faltasAv: "The missed classes were notified.", faltasNo: "There is an absence without notice.", avisarNo: "Say they won’t come", todos: "All",
-  tHoy: "Today", tCla: "Classes", tChat: "Chat", tAv: "Notices", tMas: "More",
+  tHoy: "Today", tCla: "Classes", tChat: "Chat", tAv: "Notices", tMas: "More", tHijos: "Your children",
   vinoQ: "Did they come to class?", deN: "of {n} classes", muyBien: "Great!", sinDatos: "No classes yet this month", lV: "Came", lA: "Absent, notified", lN: "Absent", lC: "No class", suHor: "Timetable", camb: "Upcoming changes", sinCamb: "No changes coming up",
   chatT: "Office", chatS: "We’ll reply as soon as we can", chatH: "We reply: {h}", esc: "Write a message", grab: "Recording…", max: "max. 2 min", canc2: "Cancel", envNo: "Not sent. Tap to try again.", foto: "Photo", doc: "PDF document", cam: "Take a photo", vozN: "Voice note", sinMic: "The microphone can’t be used. Check the permission in your phone settings.", grande: "The file is too big (10 MB max).", ayer: "Yesterday", hoy: "Today", chatVacio: "Write to us about anything: questions, changes, notices… You can also send photos, PDFs or voice notes.",
   avT: "Notices", reps: "Reports", sinAv: "No notices yet.", abrir: "Open",
@@ -197,7 +233,7 @@ en: { hola: "Hello, {n}", fam: "family", hoyT: "Class today", hoyN: "{n} has no 
   fTit: "Who won’t come?", fCuando: "Choose the class", fMot: "Reason (optional)", fEnv: "Let the academy know", fOk: "Done. The teacher knows.", fNo: "No classes in the next few days.",
   sinRed: "No connection. Showing what you saw last.", act: "Updated {t}", ahora: "just now", haceM: "{n} min ago", haceH: "{n} h ago", error: "Something went wrong. Please try again.", copiado: "Done", cerrar: "Close" },
 fr: { hola: "Bonjour, {n}", fam: "famille", hoyT: "Cours aujourd’hui", hoyN: "{n} n’a pas cours aujourd’hui", prox: "Prochain : {d}", sinProx: "Pas de cours à venir", a: "à", vino: "En cours", vinoD: "{p} a fait l’appel{h}", vinoH: " à {h}", no: "Absent du cours", noD: "Vous ne le saviez pas ? Écrivez à l’académie", avis: "Vous avez prévenu de l’absence", avisD: "Le professeur est au courant", luego: "Commence à {h}", luegoD: "Nous vous prévenons en cas de changement", clase: "En cours", claseD: "L’appel n’est pas encore fait", pend: "Cours terminé", pendD: "L’appel s’affichera dès qu’il sera fait", canc: "Pas de cours aujourd’hui", cancD: "L’académie a annulé le cours", noViene: "Absent", escribir: "Écrire", novs: "Nouveautés", nuevas: "{n} nouvelles", nueva1: "1 nouvelle", sinNov: "Tout est à jour.", msgN: "L’académie vous a écrit", msgD: "Touchez pour lire", repN: "Nouveau report de {n}", repD: "Ouvrez-le dans « Avis »", festN: "{d} : pas de cours", cancN: "{n} : cours annulé", cancND: "{c} · {d}", sustN: "{n} : cours avec {p}", falta1: "L’absence était prévenue.", faltasAv: "Les absences étaient prévenues.", faltasNo: "Il y a une absence non prévenue.", avisarNo: "Prévenir d’une absence", todos: "Tous",
-  tHoy: "Aujourd’hui", tCla: "Cours", tChat: "Chat", tAv: "Avis", tMas: "Plus",
+  tHoy: "Aujourd’hui", tCla: "Cours", tChat: "Chat", tAv: "Avis", tMas: "Plus", tHijos: "Vos enfants",
   vinoQ: "Présent en cours ?", deN: "sur {n} cours", muyBien: "Très bien !", sinDatos: "Pas encore de cours ce mois-ci", lV: "Présent", lA: "Absent, prévenu", lN: "Absent", lC: "Pas de cours", suHor: "Emploi du temps", camb: "Prochains changements", sinCamb: "Aucun changement prévu",
   chatT: "Secrétariat", chatS: "Nous répondons au plus vite", chatH: "Horaires de réponse : {h}", esc: "Écrire un message", grab: "Enregistrement…", max: "max. 2 min", canc2: "Annuler", envNo: "Non envoyé. Touchez pour réessayer.", foto: "Photo", doc: "Document PDF", cam: "Prendre une photo", vozN: "Note vocale", sinMic: "Le micro n’est pas disponible. Vérifiez l’autorisation dans les réglages.", grande: "Le fichier est trop lourd (10 Mo max).", ayer: "Hier", hoy: "Aujourd’hui", chatVacio: "Écrivez-nous : questions, changements, avis… Vous pouvez aussi envoyer des photos, des PDF ou des notes vocales.",
   avT: "Avis", reps: "Reports", sinAv: "Pas encore d’avis.", abrir: "Ouvrir",
@@ -259,11 +295,11 @@ function api(op, o, ms) {
     }, function (e) { clearTimeout(to); if (!e.app) { S.offline = true; e = new Error(t("sinRed")); } throw e; });
 }
 function guardaV(v) { S.v = v; S.vt = Date.now(); ls("fv", JSON.stringify(v)); ls("fvt", String(S.vt)); if (v && v.fam && v.fam.lang && !ls("flang")) { S.lang = v.fam.lang; document.documentElement.lang = S.lang; } }
-function salirLocal() { S.t = ""; S.v = null; S.chat = { l: [], leA: "" }; S.avs = null; ["ft", "fv", "fvt", "fchat", "favs"].forEach(function (k) { ls(k, null); }); try { caches.delete("fam-adj"); } catch (e) {} }
+function salirLocal() { S.t = ""; S.v = null; S.chat = { l: [], leA: "" }; S.avs = null; ["ft", "fv", "fvt", "fchat", "favs", "fout"].forEach(function (k) { ls(k, null); }); try { caches.delete("fam-adj"); } catch (e) {} }
 var cargando = false;
 function refresca() {
   if (!S.t || cargando) return; cargando = true;
-  api("datos").then(function (r) { guardaV(r.v); cargando = false; if (!$("chatL")) pinta(); estadoAparato(); }, function () { cargando = false; if (S.offline && !$("chatL")) pinta(); });
+  api("datos").then(function (r) { guardaV(r.v); cargando = false; if (!$("chatL")) pinta(); estadoAparato(); var o = js(ls("fout"), []); if (Array.isArray(o) && o.length && S.tab !== "chat") { S.outHecho = false; cargaChat(false); } }, function () { cargando = false; if (S.offline && !$("chatL")) pinta(); });
 }
 
 /* ---------------- avisos al móvil (Firebase) ---------------- */
@@ -300,7 +336,17 @@ function pinta() {
   var h = "";
   if (S.tab === "hoy") h = pHoy(); else if (S.tab === "cla") h = pClases(); else if (S.tab === "av") h = pAvisos(); else if (S.tab === "mas") h = pMas();
   if (S.tab === "chat") { pintaChat(); return; }
-  $("app").innerHTML = '<div class="pant">' + h + "</div>" + nav();
+  $("app").innerHTML = '<div class="esc">' + lateral() + '<div class="pant ' + S.tab + '">' + h + "</div></div>" + nav();
+}
+/* 23/12 (2) barra lateral (solo se ve en el ordenador): logo, la familia, el menú y los hijos */
+function lateral() {
+  var nl = (S.v && S.v.chat && S.v.chat.nl) || 0, b = function (k, n, l, bd) { return '<button type="button" class="' + (S.tab === k ? "on" : "") + '" onclick="ir(\'' + k + '\')" aria-current="' + (S.tab === k ? "page" : "false") + '">' + ico(n, S.tab === k ? "#d9372c" : null, 22) + "<span>" + esc(l) + "</span>" + (bd ? '<span class="bd">' + bd + "</span>" : "") + "</button>"; };
+  var K = hijos();
+  return '<aside class="lat" aria-label="Menú"><div class="lg"><img src="logo-accent.png" alt="Accent"><span>Familias</span></div>' +
+    '<div class="fam"><b>' + esc((S.v && S.v.fam && S.v.fam.n) || "") + "</b>" + esc((S.v && S.v.yo) || "") + "</div>" +
+    '<div class="nv">' + b("hoy", "casa", t("tHoy")) + b("cla", "cal", t("tCla")) + b("chat", "chat", t("tChat"), nl || "") + b("av", "camp", t("tAv")) + b("mas", "mas", t("tMas")) + "</div>" +
+    (K.length > 1 ? "<h4>" + esc(t("tHijos") || "") + "</h4>" + K.map(function (k) { return '<button type="button" class="kid ' + (S.kid === k.id ? "on" : "") + '" onclick="S.kid=S.kid===\'' + esc(k.id) + '\'?\'\':\'' + esc(k.id) + '\';ir(\'hoy\')"><i style="background:' + esc(k.col) + '">' + esc(k.ini) + "</i>" + esc(k.n) + "</button>"; }).join("") : "") +
+    '<div class="pie">Accent English Academy</div></aside>';
 }
 function nav() {
   var nl = (S.v && S.v.chat && S.v.chat.nl) || 0, b = function (k, n, l, bd) { return '<button type="button" class="' + (S.tab === k ? "on" : "") + '" onclick="ir(\'' + k + '\')" aria-current="' + (S.tab === k ? "page" : "false") + '">' + ico(n, null, 24) + l + (bd ? '<span class="bd">' + bd + "</span>" : "") + "</button>"; };
@@ -342,7 +388,7 @@ function pHoy() {
   var apell = (v.fam.n || "").replace(/^Familia\s*/i, "");
   h += '<div class="in"><div class="mut" style="font-size:13px;font-weight:500">' + esc(diaTxt(hoy, true) === t("hoy") ? cap(DIAS[S.lang][new Date().getDay()]) + ", " + new Date().getDate() + " " + (S.lang === "es" || S.lang === "ca" ? "de " : "") + MESES[S.lang][new Date().getMonth()] : "") + '</div><h1>' + esc(t("hola", { n: t("fam") + " " + apell })) + "</h1></div>";
   if (S.offline) h += '<div class="mut" style="font-size:13px">📡 ' + esc(t("sinRed")) + "</div>";
-  h += kidsSel(true);
+  h += '<div class="colI">' + kidsSel(true) + '<div class="heros">';
   L.forEach(function (k, n) {
     var hoyL = k.hoy || [];
     if (hoyL.length) hoyL.forEach(function (x) {
@@ -351,9 +397,11 @@ function pHoy() {
     });
     else { var s = sesiones(k, hoy, 21)[0]; h += '<div class="nada in"><span class="av g" style="background:' + esc(k.col) + '">' + esc(k.ini) + '</span><div><b>' + esc(t("hoyN", { n: k.n })) + '</b><div class="mut" style="font-size:13px">' + esc(s ? t("prox", { d: diaTxt(s.f) + " · " + hm(s.z.i) + " · " + s.c.n }) : t("sinProx")) + "</div></div></div>"; }
   });
+  h += "</div>";
   h += '<div class="acc in"><button type="button" onclick="faltaAbre()">' + ico("menos", "#d9372c", 18) + esc(t("noViene")) + '</button><button type="button" onclick="ir(\'chat\')">' + ico("chat", "#d9372c", 18) + esc(t("escribir")) + "</button></div>";
+  h += "</div>";
   var N = novedades();
-  h += '<div class="in" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>' + esc(t("novs")) + '</h2>' + (N.length ? '<span class="mut" style="font-size:13px">' + esc(N.length === 1 ? t("nueva1") : t("nuevas", { n: N.length })) + "</span>" : "") + "</div>";
+  h += '<div class="in novs" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>' + esc(t("novs")) + '</h2>' + (N.length ? '<span class="mut" style="font-size:13px">' + esc(N.length === 1 ? t("nueva1") : t("nuevas", { n: N.length })) + "</span>" : "") + "</div>";
   h += N.length ? N.map(function (x) { return '<button type="button" class="nov" onclick="' + x.on + '"><span class="ic" style="background:' + x.bg + '">' + ico(x.ic, x.c, 20) + '</span><span style="flex:1;min-width:0"><b>' + esc(x.t) + "</b><small>" + esc(x.d) + "</small></span></button>"; }).join("") : '<div class="mut card" style="font-size:14px">' + esc(t("sinNov")) + "</div>";
   h += "</div>";
   if (S.vt) h += '<div class="mut" style="font-size:12px;text-align:center">' + esc(t("act", { t: hace(S.vt) })) + "</div>";
@@ -496,23 +544,34 @@ function cierra() { $("capa").innerHTML = ""; }
 
 /* ---------------- chat ---------------- */
 var chatT = null;
+/* 23/12: «lo nuevo desde» cuenta solo los mensajes ya guardados en la academia (los que empiezan por «m»): uno que aún se está
+   enviando o que no se pudo enviar ya no puede tapar los mensajes nuevos de la academia */
+function ultReal() { for (var i = S.chat.l.length - 1; i >= 0; i--) { var m = S.chat.l[i]; if (!m.pend && !m.err && /^m\d/.test(m.id)) return m.id; } return ""; }
 function cargaChat(leer) {
-  var ult = S.chat.l.length ? S.chat.l[S.chat.l.length - 1].id : "";
+  var ult = ultReal();
   return api("chat", { desde: ult, leer: leer ? 1 : 0 }).then(function (r) {
-    var ya = {}; S.chat.l.forEach(function (m) { ya[m.id] = 1; });
+    if (ult && (r.rv || "") !== (S.chat.rv || "")) { S.chat.rv = r.rv || ""; S.chat.pin = r.pin || null; S.chat.l = S.chat.l.filter(function (m) { return m.pend || m.err; }); return cargaChat(leer); }   /* reacción o mensaje fijado: lista entera */
+    S.chat.rv = r.rv || ""; S.chat.pin = r.pin || null;
+    var ya = {}, ks = {}; S.chat.l.forEach(function (m) { ya[m.id] = 1; });
     var nuevos = r.l.filter(function (m) { return !ya[m.id]; });
-    S.chat.l = S.chat.l.filter(function (m) { return !m.pend; }).concat(nuevos).concat(S.chat.l.filter(function (m) { return m.pend; }));
-    S.chat.l = S.chat.l.slice(-150); S.chat.leA = r.leA || ""; S.chat.hor = r.horario || "";
-    ls("fchat", JSON.stringify({ l: S.chat.l.filter(function (m) { return !m.pend; }), leA: S.chat.leA }));
+    nuevos.forEach(function (m) { if (m.k) ks[m.k] = 1; });
+    var mios = S.chat.l.filter(function (m) { return (m.pend || m.err) && !ks[m.id]; });   /* si ya ha llegado a la academia, fuera el «enviando…» */
+    S.chat.l = S.chat.l.filter(function (m) { return !m.pend && !m.err; }).concat(nuevos).concat(mios);
+    S.chat.l = S.chat.l.slice(-150); S.chat.leA = r.leA || ""; S.chat.entA = r.entA || ""; S.chat.hor = r.horario || "";
+    ls("fchat", JSON.stringify({ l: S.chat.l.filter(function (m) { return !m.pend && !m.err; }), leA: S.chat.leA, rv: S.chat.rv, pin: S.chat.pin }));
+    if (!S.outHecho) { S.outHecho = true; outReenvia(r.l); }   /* primero lo que quedó guardado sin enviar; después se vuelve a apuntar */
+    outGuarda();
     if (leer && S.v && S.v.chat) S.v.chat.nl = 0;
     if (S.tab === "chat" && (nuevos.length || !$("chatL"))) pintaChat(); else if (S.tab === "chat") pintaLeidos();
   }, function () {});
 }
-function pintaLeidos() { [].forEach.call(document.querySelectorAll("[data-le]"), function (e) { e.innerHTML = e.getAttribute("data-le") <= S.chat.leA ? CHK2 : CHK1; }); }
-var CHK1 = '<svg width="13" height="11" viewBox="0 0 16 12" fill="none" stroke="#8a8d87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Enviado"><path d="M1.5 6.5 5.5 10.5 14.5 1.5"/></svg>', CHK2 = '<svg width="17" height="11" viewBox="0 0 26 16" fill="none" stroke="#245b92" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Leído"><path d="M1.5 8.5 6 13 15 3M11 12l1 1 9-10"/></svg>';
+/* 23/12 como WhatsApp: ✓ enviado · ✓✓ gris, le ha llegado a la academia · ✓✓ azul, leído */
+function chk(id) { return id <= (S.chat.leA || "") ? CHK2 : id <= (S.chat.entA || "") ? CHK2G : CHK1; }
+function pintaLeidos() { [].forEach.call(document.querySelectorAll("[data-le]"), function (e) { e.innerHTML = chk(e.getAttribute("data-le")); }); }
+var CHK1 = '<svg width="13" height="11" viewBox="0 0 16 12" fill="none" stroke="#8a8d87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Enviado"><path d="M1.5 6.5 5.5 10.5 14.5 1.5"/></svg>', CHK2 = '<svg width="17" height="11" viewBox="0 0 26 16" fill="none" stroke="#245b92" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Leído"><path d="M1.5 8.5 6 13 15 3M11 12l1 1 9-10"/></svg>', CHK2G = '<svg width="17" height="11" viewBox="0 0 26 16" fill="none" stroke="#8a8d87" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Entregado"><path d="M1.5 8.5 6 13 15 3M11 12l1 1 9-10"/></svg>';
 function fDia(ts) { var f = ts.slice(0, 10); return f === hoyF() ? t("hoy") : f === sumaD(hoyF(), -1) ? t("ayer") : diaTxt(f, true); }
 function burbuja(m) {
-  var yo = m.de === "f", a = m.a, h = '<div class="bur ' + (yo ? "yo" : "ac") + '" id="b_' + esc(m.id) + '"' + (m.err ? ' onclick="reintenta(\'' + esc(m.id) + '\')" style="opacity:.75;cursor:pointer"' : "") + ">";
+  var yo = m.de === "f", a = m.a, real = !m.pend && !m.err && /^m\d/.test(m.id), h = '<div class="bur ' + (yo ? "yo" : "ac") + (m.re ? " conRe" : "") + '" id="b_' + esc(m.id) + '"' + (m.err ? ' onclick="reintenta(\'' + esc(m.id) + '\')" style="opacity:.75;cursor:pointer"' : real ? ' oncontextmenu="rxAbre(event,\'' + esc(m.id) + '\');return false" ontouchstart="rxToque(event,\'' + esc(m.id) + '\')" ontouchend="clearTimeout(S.rxT)" ontouchmove="clearTimeout(S.rxT)"' : "") + ">";
   if (yo && m.au && S.v && m.au !== S.v.yo) h += '<div class="au">' + esc(m.au.split("@")[0]) + "</div>";
   if (a) {
     if (/^image/.test(a.m)) h += '<img class="foto" alt="' + esc(t("foto")) + '" data-adj="' + esc(m.id) + '" data-m="' + esc(a.m) + '"' + (m.loc ? ' src="' + m.loc + '"' : "") + ' onclick="verFoto(this)">';
@@ -520,35 +579,69 @@ function burbuja(m) {
     else h += '<button type="button" class="pdfC" onclick="abreAdj(\'' + esc(m.id) + '\',this)"><i>PDF</i><span style="min-width:0"><b style="font-size:13px;display:block;word-break:break-all">' + esc(a.n) + '</b><span class="mut" style="font-size:11.5px">' + (a.s ? Math.max(1, Math.round(a.s / 1024)) + " KB" : "") + "</span></span></button>";
   }
   if (m.t) h += "<div>" + esc(m.t) + "</div>";
-  h += '<div class="pie">' + (m.err ? '<span style="color:#c62828">' + esc(t("envNo")) + "</span>" : m.pend ? '<span class="gira" style="width:12px;height:12px;border-width:2px"></span>' : esc((m.ts || "").slice(-5))) + (yo && !m.pend && !m.err ? '<span data-le="' + esc(m.id) + '">' + (m.id <= S.chat.leA ? CHK2 : CHK1) + "</span>" : "") + "</div>";
+  h += '<div class="pie">' + (m.err ? '<span style="color:#c62828">' + esc(t("envNo")) + "</span>" : m.pend ? '<span class="gira" style="width:12px;height:12px;border-width:2px"></span>' : esc((m.ts || "").slice(-5))) + (yo && !m.pend && !m.err ? '<span data-le="' + esc(m.id) + '">' + chk(m.id) + "</span>" : "") + "</div>";
+  if (m.re) h += '<div class="re">' + ["a", "f"].filter(function (k) { return m.re[k]; }).map(function (k) { return esc(m.re[k]); }).join("") + "</div>";
   return h + "</div>";
 }
+/* 23/12 reaccionar a un mensaje: mantener pulsado (o clic derecho en el ordenador) */
+var REAC = ["👍", "❤️", "😂", "😮", "🙏", "✅"];
+function rxToque(ev, id) { clearTimeout(S.rxT); var tc = ev.touches && ev.touches[0]; S.rxT = setTimeout(function () { if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} rxAbre({ clientX: tc ? tc.clientX : innerWidth / 2, clientY: tc ? tc.clientY : innerHeight / 2 }, id); }, 450); }
+function rxAbre(ev, id) {
+  if (ev.preventDefault) ev.preventDefault(); rxCierra();
+  var m = S.chat.l.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+  var mio = m.re && m.re.f, d = document.createElement("div"); d.id = "rx"; d.setAttribute("role", "menu");
+  d.innerHTML = REAC.map(function (e) { return '<button type="button" role="menuitem" class="' + (mio === e ? "on" : "") + '" onclick="reac(\'' + esc(id) + '\',\'' + e + '\')">' + e + "</button>"; }).join("");
+  document.body.appendChild(d);
+  var r = d.getBoundingClientRect(); d.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, (ev.clientX || 0) - r.width / 2)) + "px"; d.style.top = Math.max(8, (ev.clientY || 0) - r.height - 14) + "px";
+  setTimeout(function () { document.addEventListener("click", rxCierra, { once: true }); }, 0);
+}
+function rxCierra() { var d = $("rx"); if (d) d.remove(); }
+function reac(id, e) {
+  rxCierra(); var m = S.chat.l.filter(function (x) { return x.id === id; })[0]; if (!m) return; var antes = m.re ? JSON.parse(JSON.stringify(m.re)) : null;
+  m.re = m.re ? JSON.parse(JSON.stringify(m.re)) : {}; if (m.re.f === e) delete m.re.f; else m.re.f = e; if (!Object.keys(m.re).length) delete m.re; pintaChat();
+  api("reacciona", { mid: id, e: e }).then(function (r) { if (r.re) m.re = r.re; else delete m.re; pintaChat(); }, function (er) { if (antes) m.re = antes; else delete m.re; pintaChat(); aviso(er.message); });
+}
+function veA(id) { var b = $("b_" + id); if (!b) return; b.scrollIntoView({ block: "center", behavior: "smooth" }); b.classList.remove("ilu"); void b.offsetWidth; b.classList.add("ilu"); }
 function pintaChat() {
   var L = S.chat.l, h = "", dia = "";
   L.forEach(function (m) { var d = (m.ts || "").slice(0, 10) || hoyF(); if (d !== dia) { dia = d; h += '<div class="fch">' + esc(fDia(m.ts || hoyF())) + "</div>"; } h += burbuja(m); });
   if (!L.length) h = '<div class="card mut" style="margin:20px 8px;text-align:center;font-size:14px">' + esc(t("chatVacio")) + "</div>";
   var cab = '<div class="chatH"><button type="button" class="icob" style="border:0;width:40px;height:40px" onclick="ir(\'hoy\')" aria-label="' + esc(t("tHoy")) + '">' + ico("atras", null, 22) + '</button><div style="width:42px;height:42px;border-radius:50%;background:#d9372c;display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="hoja-blanca.png" alt="" style="width:24px;height:auto"></div><div style="flex:1;min-width:0"><b style="display:block;font-size:15px">' + esc(t("chatT") + " · " + ((S.v && S.v.acad) || "Accent").replace(/ Your English Academy/i, "")) + '</b><span class="mut" style="font-size:12.5px">' + esc(t("chatS")) + "</span></div></div>";
-  var hor = S.chat.hor ? '<div class="hor">' + esc(t("chatH", { h: S.chat.hor })) + "</div>" : "";
+  var hor = (S.chat.pin ? '<button type="button" class="pin" onclick="veA(\'' + esc(S.chat.pin.id) + '\')"><span aria-hidden="true">📌</span><span>' + esc(S.chat.pin.t) + '</span></button>' : "") + (S.chat.hor ? '<div class="hor">' + esc(t("chatH", { h: S.chat.hor })) + "</div>" : "");
   var comp = S.rec ? '<div class="rec"><span class="pt"></span><b style="flex:1">' + esc(t("grab")) + ' <span id="rtm">0:00</span> <span class="mut" style="font-weight:500;font-size:13px">· ' + esc(t("max")) + '</span></b><button type="button" class="lnk" onclick="recPara(false)">' + esc(t("canc2")) + '</button><button type="button" class="redo r" onclick="recPara(true)" aria-label="' + esc(t("vozN")) + '">' + ico("env", "#fff", 20) + "</button></div>"
     : '<div class="comp"><button type="button" class="redo g" onclick="adjMenu()" aria-label="' + esc(t("foto") + " / " + t("doc")) + '">' + ico("clip", null, 22) + '</button><label class="oc" for="ctx">' + esc(t("esc")) + '</label><textarea id="ctx" rows="1" placeholder="' + esc(t("esc")) + '" oninput="ctxIn(this)"></textarea><button type="button" id="cbt" class="redo r" onclick="cBoton()" aria-label="' + esc(t("vozN")) + '">' + ico("mic", "#fff", 20) + "</button></div>";
   var old = $("ctx"), val = old ? old.value : "";
-  $("app").innerHTML = '<div class="chatW">' + cab + hor + '<div class="chatL" id="chatL"><div>' + h + "</div></div>" + comp + '<input type="file" id="fFoto" accept="image/*" hidden onchange="adjElige(this)"><input type="file" id="fCam" accept="image/*" capture="environment" hidden onchange="adjElige(this)"><input type="file" id="fDoc" accept="application/pdf" hidden onchange="adjElige(this)"></div>';
+  $("app").innerHTML = '<div class="esc">' + lateral() + '<div class="chatMain"><div class="chatW">' + cab + hor + '<div class="chatL" id="chatL"><div>' + h + "</div></div>" + comp + '<input type="file" id="fFoto" accept="image/*" hidden onchange="adjElige(this)"><input type="file" id="fCam" accept="image/*" capture="environment" hidden onchange="adjElige(this)"><input type="file" id="fDoc" accept="application/pdf" hidden onchange="adjElige(this)"></div></div></div>';
   if ($("ctx")) { $("ctx").value = val; ctxIn($("ctx")); }
   cargaFotos();
   clearInterval(chatT); chatT = setInterval(function () { if (S.tab !== "chat") { clearInterval(chatT); return; } if (document.visibilityState === "visible") cargaChat(true); }, 8000);
 }
 function ctxIn(e) { e.style.height = "auto"; e.style.height = Math.min(120, e.scrollHeight) + "px"; var b = $("cbt"); if (!b) return; var hay = e.value.trim().length > 0; b.innerHTML = hay ? ico("env", "#fff", 20) : ico("mic", "#fff", 20); b.setAttribute("aria-label", hay ? "Enviar" : t("vozN")); }
 function cBoton() { var e = $("ctx"); if (e && e.value.trim()) envia(e.value.trim(), null); else recEmpieza(); }
-function envia(txt, adj, loc) {
-  var id = "zz" + Date.now(), m = { id: id, de: "f", t: txt || "", a: adj ? { n: adj.n, m: adj.m, s: adj.s, d: adj.d } : null, ts: "", pend: true, loc: loc, _adj: adj, au: S.v && S.v.yo };
-  S.chat.l.push(m); if ($("ctx") && txt) $("ctx").value = ""; pintaChat();
-  api("envia", { x: txt || "", a: adj ? { n: adj.n, m: adj.m, b64: adj.b64, d: adj.d } : undefined }, adj ? 120000 : 30000).then(function (r) {
-    var i = S.chat.l.indexOf(m); if (i >= 0) { r.m.loc = loc; S.chat.l[i] = r.m; }
-    if (loc && r.m.a) fotoCache(r.m.id, adj.b64, adj.m);
-    pintaChat();
-  }, function (e) { m.pend = false; m.err = true; pintaChat(); aviso(e.message); });
+/* 23/12 envío a prueba de cortes: cada mensaje lleva su clave (k = su id provisional) y la academia nunca lo guarda dos veces.
+   Si falla la conexión, se reintenta solo (a los 3, 8 y 15 s); si aun así no sale, queda en rojo para tocar y reintentar,
+   y los de texto se guardan en el móvil y se vuelven a enviar solos la próxima vez que se abra la app. */
+function outGuarda() { ls("fout", JSON.stringify(S.chat.l.filter(function (m) { return (m.pend || m.err) && !m._adj && m.t; }).map(function (m) { return { id: m.id, t: m.t }; }))); }
+function outReenvia(serv) {
+  var l = js(ls("fout"), []); if (!Array.isArray(l) || !l.length) return;
+  var ks = {}; (serv || []).concat(S.chat.l).forEach(function (m) { if (m.k) ks[m.k] = 1; ks[m.id] = ks[m.id] || (m.pend ? 2 : 0); });
+  l.forEach(function (o) { if (o && o.id && o.t && !ks[o.id]) envia(o.t, null, null, o.id); });
 }
-function reintenta(id) { var m = S.chat.l.filter(function (x) { return x.id === id; })[0]; if (!m) return; S.chat.l.splice(S.chat.l.indexOf(m), 1); envia(m.t, m._adj, m.loc); }
+function envia(txt, adj, loc, idPrev, intento) {
+  var id = idPrev || "zz" + Date.now() + Math.random().toString(36).slice(2, 6), m = { id: id, de: "f", t: txt || "", a: adj ? { n: adj.n, m: adj.m, s: adj.s, d: adj.d } : null, ts: "", pend: true, loc: loc, _adj: adj, au: S.v && S.v.yo };
+  S.chat.l = S.chat.l.filter(function (x) { return x.id !== id; }); S.chat.l.push(m); if ($("ctx") && txt && !idPrev) $("ctx").value = ""; outGuarda(); pintaChat();
+  api("envia", { x: txt || "", k: id, a: adj ? { n: adj.n, m: adj.m, b64: adj.b64, d: adj.d } : undefined }, adj ? 120000 : 30000).then(function (r) {
+    var i = S.chat.l.indexOf(m); if (i >= 0) { r.m.loc = loc; S.chat.l[i] = r.m; }
+    S.chat.l = S.chat.l.filter(function (x, j) { return !(x.id === r.m.id && S.chat.l.indexOf(x) !== j); });   /* por si ya había llegado por la otra vía */
+    if (loc && r.m.a) fotoCache(r.m.id, adj.b64, adj.m);
+    outGuarda(); pintaChat();
+  }, function (e) {
+    var n = intento || 0;
+    if (!e.app && n < 3 && S.chat.l.indexOf(m) >= 0) { setTimeout(function () { if (S.chat.l.indexOf(m) >= 0) envia(txt, adj, loc, id, n + 1); }, [3000, 8000, 15000][n]); return; }
+    m.pend = false; m.err = true; outGuarda(); pintaChat(); aviso(e.message);
+  });
+}
+function reintenta(id) { var m = S.chat.l.filter(function (x) { return x.id === id; })[0]; if (!m) return; envia(m.t, m._adj, m.loc, m.id); }
 function adjMenu() {
   $("capa").innerHTML = '<div class="velo" onclick="if(event.target===this)cierra()"><div class="hoja" role="dialog" aria-modal="true"><div class="asa"></div><div style="display:flex;flex-direction:column;gap:8px">'
     + '<button type="button" class="opc" onclick="cierra();$(\'fCam\').click()">' + ico("foto", "#d9372c", 24) + "<b>" + esc(t("cam")) + "</b></button>"
@@ -635,6 +728,7 @@ function recPara(enviar) {
     sw().catch(function () {});
     navigator.serviceWorker.addEventListener("message", function (ev) { var m = ev.data || {}; if (m.accent !== "fam") return; if (m.ir === "chat") ir("chat"); else { refresca(); if (S.tab === "chat") cargaChat(true); } });
   }
+  window.addEventListener("online", function () { if (S.t) { S.outHecho = false; cargaChat(S.tab === "chat"); } });   /* vuelve la conexión: sale lo que se quedó sin enviar */
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && S.t) { if (Date.now() - S.vt > 30000) refresca(); if (S.tab === "chat") cargaChat(true); } });
 })();
 </script>
