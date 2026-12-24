@@ -2,196 +2,837 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Accent</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accent Familias</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f6f3">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="accent-32.png">
-<link rel="apple-touch-icon" href="accent-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="fam-32.png">
+<link rel="apple-touch-icon" href="fam-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Accent">
+<meta name="apple-mobile-web-app-title" content="Accent Familias">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
-  iframe { position: fixed; left: 0; right: 0; bottom: 0; top: 0; width: 100%; height: 100%; border: 0; background: #fff; }
-  #carga { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #fff; transition: opacity .35s; z-index: 2; }
-  #carga img { width: 96px; height: 96px; animation: lat 1.6s ease-in-out infinite; }
-  #carga.fuera { opacity: 0; pointer-events: none; }
-  @keyframes lat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-  @media (prefers-reduced-motion: reduce) { #carga img { animation: none; } }
-  #aviso { font: 16px/1.4 system-ui, sans-serif; padding: 24px; color: #333; }
-  /* tarjeta de los avisos (arriba; la app baja lo justo para no quedar tapada) */
-  #avB { position: fixed; left: 0; right: 0; top: 0; z-index: 3; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 8px) 12px 8px;
-    background: #fff8ec; border-bottom: 1px solid #f0dcb4; font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #2b2b2b; }
-  #avB[hidden] { display: none; }
-  #avB .f { display: flex; align-items: center; gap: 10px; max-width: 760px; margin: 0 auto; }
-  #avB .t { flex: 1; min-width: 0; }
-  #avB button { font: inherit; font-weight: 600; border-radius: 999px; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
-  #avB .si { background: #c2281d; color: #fff; border: 0; }
-  #avB .x { background: none; border: 0; color: #777; font-size: 18px; padding: 4px 6px; }
-  #avB .pasos { max-width: 760px; margin: 6px auto 0; font-size: 13.5px; color: #444; }
-  #avB .pasos[hidden] { display: none; }
+:root{--rojo:#d9372c;--rojoT:#b42a20;--bg:#f7f6f3;--card:#fff;--tx:#2b2d2b;--mut:#5f625d;--br:#e6e4de;--ok:#2e7d4f;--av:#8a4b00;--avBg:#fbe3c2;--no:#c62828;--azul:#245b92;--safeB:env(safe-area-inset-bottom);--safeT:env(safe-area-inset-top)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Montserrat,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overscroll-behavior-y:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--rojoT)}
+h1,h2,h3,.jos{font-family:'Josefin Sans',Montserrat,sans-serif;font-weight:700;margin:0}
+h1{font-size:30px;line-height:1.1}h2{font-size:19px}
+.mut{color:var(--mut)}
+.oc{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.pant{flex:1;padding:calc(var(--safeT) + 18px) 20px calc(var(--safeB) + 108px);display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:20px;padding:14px 16px}
+.fila{display:flex;align-items:center;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:18px;border:0;background:var(--tx);color:#fff;font-weight:700;font-size:16px;padding:0 18px;width:100%;text-decoration:none}
+.btn.sec{background:#fff;color:var(--tx);border:1px solid var(--br)}
+.btn.rojo{background:var(--rojo)}
+.btn[disabled]{opacity:.5}
+.lnk{background:none;border:0;color:var(--mut);font-weight:600;min-height:44px;padding:0 8px}
+.inp{width:100%;min-height:52px;border-radius:16px;border:1px solid var(--br);background:#fff;padding:0 16px;font-size:17px;outline:none}
+.inp:focus{border-color:var(--tx)}
+.err{color:var(--no);font-weight:600;font-size:14px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:8px;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:17px}
+.marca img{height:24px;width:auto;display:block}
+.marca span{font-weight:600;color:#6b6e69;font-size:18px;padding-top:4px}
+.icob{position:relative;width:44px;height:44px;border-radius:14px;border:1px solid var(--br);background:#fff;display:flex;align-items:center;justify-content:center}
+.dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--rojo);border:2px solid #fff}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 6px;border-radius:22px;border:1px solid var(--br);background:#fff;font-weight:600;font-size:14px}
+.chip.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.chip.solo{padding:0 16px}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.av.g{width:40px;height:40px;font-size:16px}
+.hero{position:relative;overflow:hidden;border-radius:26px;color:#fff;padding:18px 20px}
+.hero svg.ar{position:absolute;right:-60px;top:-56px;pointer-events:none}
+.hero .et{position:relative;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.92}
+.hero .hora{position:relative;display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.hero .hora b{font-family:'Josefin Sans',sans-serif;font-size:52px;line-height:1}
+.hero .hora span{font-size:17px;opacity:.9;font-weight:500}
+.hero .det{position:relative;font-size:14px;margin-top:6px;opacity:.95}
+.est{position:relative;display:flex;align-items:center;gap:10px;margin-top:14px;background:#fff;color:var(--tx);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.3}
+.est .ic{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.est small{display:block;color:var(--mut);font-size:13px}
+.nada{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:14px 16px}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acc button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:#fff;border:1px solid var(--br);font-weight:600;font-size:14px}
+.nov{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:11px 12px;border:0;width:100%;text-align:left}
+.nov .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nov b{display:block;font-size:14px;font-weight:600}.nov small{display:block;font-size:12.5px;color:var(--mut)}
+/* 23/12: menú de abajo flotante y redondo, como el de la app de los profes */
+nav.bn{position:fixed;left:12px;right:12px;bottom:calc(var(--safeB) + 10px);z-index:5;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;max-width:536px;margin:0 auto;padding:5px;border-radius:34px;background:rgba(255,255,255,.84);border:1px solid rgba(0,0,0,.07);box-shadow:0 10px 30px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.06);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+nav.bn button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:58px;padding:6px 2px;border:0;border-radius:29px;background:none;font-size:11px;font-weight:600;letter-spacing:-.01em;color:#3a3a3c;cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .12s ease}
+nav.bn button:active{transform:scale(.94)}
+nav.bn button.on{color:var(--rojo);background:rgba(0,0,0,.06);font-weight:700}
+nav.bn .bd{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--rojo);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 0 0 2px #fff}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .d{height:42px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:600;gap:1px}
+.cal .h{font-size:11px;font-weight:700;color:#6f726d;text-align:center;padding-bottom:4px}
+.ley{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#4f524e;margin-top:10px}
+.ley span{display:flex;align-items:center;gap:5px}.ley i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.bar{height:10px;border-radius:5px;background:#eeece6;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:var(--ok);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+/* chat */
+.chatW{position:fixed;inset:0;display:flex;flex-direction:column;background-color:#efeae2;background-image:radial-gradient(rgba(84,101,111,.07) 1.2px,transparent 1.4px),radial-gradient(rgba(84,101,111,.05) 1px,transparent 1.2px);background-size:22px 22px,22px 22px;background-position:0 0,11px 11px;max-width:560px;margin:0 auto}
+.chatH{display:flex;align-items:center;gap:10px;padding:calc(var(--safeT) + 12px) 14px 10px;background:#fff;border-bottom:1px solid var(--br)}
+.chatL{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column-reverse;-webkit-overflow-scrolling:touch}
+.chatL>div{display:flex;flex-direction:column;gap:6px;padding:14px 12px}
+.fch{align-self:center;margin:6px 0;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,.85);font-size:12px;font-weight:600;color:var(--mut)}
+.bur{max-width:80%;border-radius:16px;padding:8px 10px 6px;box-shadow:0 1px 1px rgba(0,0,0,.06);word-wrap:break-word;white-space:pre-wrap;font-size:15px;line-height:1.4}
+.bur.yo{align-self:flex-end;background:#fde7e4;border-bottom-right-radius:4px}
+.bur{position:relative}.bur.conRe{margin-bottom:12px}
+.bur .re{position:absolute;bottom:-13px;right:10px;background:#fff;border-radius:12px;padding:0 6px;font-size:14px;line-height:20px;box-shadow:0 1px 3px rgba(0,0,0,.18);white-space:nowrap}
+.bur.ac .re{right:auto;left:10px}
+.bur.ilu{animation:ilu 1.4s ease}@keyframes ilu{0%,40%{box-shadow:0 0 0 3px #ffd54a}}
+#rx{position:fixed;z-index:60;display:flex;gap:2px;background:#fff;border-radius:26px;padding:5px 6px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+#rx button{border:0;background:transparent;font-size:24px;width:42px;height:42px;border-radius:50%;cursor:pointer}#rx button.on{background:#fde7e4}
+.pin{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid rgba(0,0,0,.06);background:#fff;padding:9px 14px;font:inherit;font-size:13.5px;text-align:left;cursor:pointer;color:#3a3a3c}
+.pin span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bur.ac{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.bur .pie{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:#6b6e69;margin-top:2px;white-space:nowrap}
+.bur .au{font-size:12px;font-weight:700;color:var(--azul);margin-bottom:2px}
+.bur img.foto{display:block;max-width:220px;max-height:260px;border-radius:12px;margin-bottom:4px;background:#f1efea;min-width:120px;min-height:90px;object-fit:cover}
+.pdfC{display:flex;align-items:center;gap:10px;background:#f6f5f1;border-radius:12px;padding:10px;margin-bottom:4px;min-width:200px;border:0;text-align:left;width:100%}
+.pdfC i{width:36px;height:44px;border-radius:6px;background:var(--rojo);color:#fff;font-style:normal;font-size:10px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;flex-shrink:0}
+.voz{display:flex;align-items:center;gap:10px;min-width:210px;padding:2px 0 4px}
+.voz button{width:40px;height:40px;border-radius:50%;border:0;background:var(--rojo);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.voz .pr{flex:1;height:30px;display:flex;align-items:center;gap:2px;position:relative}.voz .pr span{flex:1;border-radius:2px;background:#ecb3ad;transition:background .15s}.voz .pr span.on{background:var(--rojo)}
+.voz small{font-size:12px;color:var(--mut);min-width:34px;text-align:right}
+.comp{display:flex;align-items:flex-end;gap:8px;padding:10px 10px calc(var(--safeB) + 10px);background:#fff;border-top:1px solid var(--br)}
+.comp textarea{flex:1;min-height:44px;max-height:120px;border-radius:22px;border:1px solid var(--br);background:#f9f8f5;padding:11px 16px;font-size:16px;resize:none;outline:none;line-height:1.3}
+.redo{width:48px;height:48px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.redo.r{background:var(--rojo)}.redo.g{background:#f4f2ed;width:44px;height:44px}
+.rec{display:flex;align-items:center;gap:10px;padding:12px 14px calc(var(--safeB) + 12px);background:#fff;border-top:1px solid var(--br)}
+.rec .pt{width:12px;height:12px;border-radius:50%;background:var(--rojo);animation:lat 1s infinite}
+@keyframes lat{50%{opacity:.3}}
+.hor{background:#fff8ec;color:#6b4400;font-size:13px;padding:8px 14px;text-align:center;border-bottom:1px solid #f0dcb4}
+/* 23/12 (2) versión de ordenador de verdad (≥1000 px): barra lateral blanca con el logo, el menú y los hijos;
+   el contenido ocupa la pantalla en columnas (Hoy: tarjetas de los hijos a la izquierda y novedades a la derecha);
+   el chat va dentro de la página, no como una ventana de móvil. En el móvil todo sigue igual. */
+.esc,.lat{display:contents}.lat{display:none}
+.colI,.heros{display:contents}
+/* 24/12 en el móvil las columnas del ordenador no existen (cada cosa sigue en su sitio) */
+.c2,.cA,.cB{display:contents}.soloPc{display:none!important}
+@media (min-width:1000px){
+  body{background:#f6f4ef}
+  #app{max-width:none;margin:0}
+  .esc{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+  .lat{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid rgba(0,0,0,.06);padding:26px 18px 20px}
+  .lat .lg{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+  .lat .lg img{height:30px}.lat .lg span{font:700 14px/1 Montserrat,system-ui,sans-serif;color:var(--rojo);background:#fde7e4;border-radius:8px;padding:5px 8px}
+  .lat .fam{padding:0 10px 14px;font-size:13px;color:#6b6b6b}.lat .fam b{display:block;font-size:16px;color:#1d1d1f;margin-bottom:2px}
+  .lat .nv{display:flex;flex-direction:column;gap:2px}
+  .lat .nv button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;border-radius:14px;padding:12px 12px;font:600 15px/1.2 inherit;color:#3a3a3c;cursor:pointer;text-align:left;position:relative;transition:background .15s,color .15s}
+  .lat .nv button:hover{background:#f6f4ef}.lat .nv button.on{background:#fde7e4;color:var(--rojo)}
+  .lat .nv .bd{margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:var(--rojo);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
+  .lat h4{margin:18px 10px 6px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8e}
+  .lat .kid{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;font-weight:600;font-size:14px;border:0;background:transparent;width:100%;text-align:left;cursor:pointer;font-family:inherit}
+  .lat .kid:hover,.lat .kid.on{background:#f6f4ef}
+  .lat .kid i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:12px;font-weight:700}
+  .lat .pie{margin-top:auto;padding:14px 10px 0;font-size:12px;color:#8a8a8e}
+  nav.bn{display:none!important}
+  /* 24/12 (David): en el ordenador cada pantalla usa todo el ancho, con dos columnas como la app de administración */
+  .pant{max-width:1320px;width:100%;margin:0 auto;padding:36px 48px 64px;display:flex;flex-direction:column;gap:18px}
+  .pant>.top{display:block;padding:0;margin:0 0 2px}.pant>.top .marca,.pant>.top .icob{display:none}.pant>.top h1{font-size:32px}
+  .pant.p-hoy{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);column-gap:32px;row-gap:16px;align-content:start}
+  .pant.p-hoy h1{font-size:34px}
+  .pant.p-hoy>.act{grid-column:1}
+  .pant.p-hoy>.top{display:none}
+  .soloPc{display:block!important}
+  .c2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:32px;align-items:start}
+  .c2.uno{grid-template-columns:minmax(0,1fr);max-width:900px}
+  .cA,.cB{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .cB{position:sticky;top:24px}
+  .cA>h2,.cB>h2{margin:6px 0 0}
+  .sem h2{margin:0 0 6px}
+  .semD{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid #f0ede6;align-items:baseline}
+  .semD:first-of-type{border-top:0}
+  .semD>b{font-size:14.5px}.semD.hoy>b{color:var(--rojo)}
+  .semC{display:inline-flex;align-items:center;gap:7px;margin:0 16px 4px 0;font-size:14px;color:#3a3a3c}
+  .semC i{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+  .novs .card{background:transparent;box-shadow:none;padding:14px 0 0;border-top:1px solid #f0ede6;border-radius:0}
+  .novs .card h2{font-size:17px;margin:0 0 4px}
+  .soloMov{display:none!important}
+  .pant.p-hoy{padding-top:28px}
+  .bienv{position:relative;overflow:hidden;border-radius:28px;padding:30px 34px;color:#fff;background:linear-gradient(135deg,#e0412f 0%,#c62a20 60%,#a81f17 100%);box-shadow:0 18px 44px rgba(201,42,32,.28);display:flex!important;align-items:flex-end;justify-content:space-between;gap:20px;min-height:168px}
+  .bienv .ar{position:absolute;right:-40px;top:-60px;width:300px;height:300px;opacity:.9}
+  .bienv .bvT{position:relative;min-width:0}
+  .bienv .bvF{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+  .bienv h1{color:#fff;font-size:36px!important;line-height:1.1;margin:6px 0 0}
+  .bienv .bvR{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.17);font-size:14.5px;font-weight:600;backdrop-filter:blur(4px)}
+  .bienv .bvK{position:relative;display:flex}
+  .bienv .bvK .av{width:46px;height:46px;font-size:17px;box-shadow:0 0 0 3px rgba(255,255,255,.9);margin-left:-8px}
+  .heros{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))!important}
+  .heros>.nada{min-height:132px;padding:22px 24px;gap:16px;border-radius:24px;box-shadow:0 1px 3px rgba(0,0,0,.04),0 10px 30px rgba(40,20,10,.05)}
+  .heros>.nada .av{width:52px;height:52px;font-size:20px}
+  .heros>.nada b{font-size:17.5px}
+  .nadaB{margin-left:auto;flex-shrink:0;border:1px solid #efece5;background:#fbfaf7;border-radius:12px;padding:9px 14px;font:600 13.5px/1 inherit;color:#3a3a3c;cursor:pointer}.nadaB:hover{background:#fff;box-shadow:0 6px 16px rgba(40,20,10,.08)}
+  .card.soloPc{background:#fff!important;border-radius:22px;padding:20px 22px;box-shadow:0 1px 3px rgba(0,0,0,.04),0 10px 30px rgba(40,20,10,.05)}
+  .accs h2,.sem h2{margin:0 0 12px;font-size:18px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;border:1px solid #efece5;background:#fbfaf7;border-radius:18px;padding:14px;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s,background .15s}
+  .tile:hover{transform:translateY(-2px);background:#fff;box-shadow:0 10px 24px rgba(40,20,10,.08)}
+  .tile .tic{width:42px;height:42px;border-radius:14px;background:#fdecea;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .tile b{display:block;font-size:14.5px;color:#1d1d1f}.tile small{display:block;font-size:12.5px;color:#7a7a7e;margin-top:2px;line-height:1.3}
+  .novs{padding:20px 22px!important;border-radius:22px!important;box-shadow:0 1px 3px rgba(0,0,0,.04),0 10px 30px rgba(40,20,10,.05)!important}
+  .novs .card.soloPc{box-shadow:none!important;padding:16px 0 0!important;border-radius:0!important;border-top:1px solid #f0ede6}
+  .novs .card.duda{background:#fbf3f1!important;border:0!important;border-radius:18px!important;padding:18px 18px 16px!important;margin-top:10px}
+  .duda b{font-size:16px}.duda p{margin:6px 0 12px;font-size:13.5px;color:#6b6b6b;line-height:1.4}.duda .btn{min-height:42px;font-size:14px;width:auto;padding:0 18px;display:inline-flex}
+  .pant.p-hoy>.act{text-align:left!important;padding-left:4px}
+  .pant.p-hoy>*{grid-column:1/-1}
+  .pant.p-hoy>.colI{display:flex;flex-direction:column;gap:16px;grid-column:1}
+  .pant.p-hoy>.novs{grid-column:2;grid-row:2 / span 8;align-self:start;position:sticky;top:24px;background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .heros{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .heros>.hero,.heros>.nada{margin:0}
+  .acc{max-width:none}
+  .pant.p-av>.in:not(:first-child),.pant.p-mas>.in:not(:first-child){background:#fff;border-radius:20px;padding:4px 6px}
+  .chatMain{height:100vh;padding:28px 48px;display:flex}
+  .chatMain .chatW{position:relative;inset:auto;flex:1;max-width:1120px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06),0 18px 50px rgba(40,20,10,.08)}
+  .chatMain .chatH .icob{display:none}
+  .bur{max-width:62%}
+  .tst{bottom:32px;left:calc(50% + 136px)}
+  .velo{align-items:center}.hoja{border-radius:26px;max-height:84vh;max-width:600px}
+}
+@media (min-width:1500px){.lat{padding-left:28px;padding-right:28px}.esc{grid-template-columns:300px minmax(0,1fr)}.pant{max-width:1400px;padding-left:56px;padding-right:56px}}
+@media (min-width:1000px) and (max-width:1199px){.esc{grid-template-columns:236px minmax(0,1fr)}.pant{padding:28px 28px 56px}.pant.p-hoy{grid-template-columns:minmax(0,1fr) 300px;column-gap:22px}.c2{grid-template-columns:minmax(0,1fr) 280px;gap:22px}.semD{grid-template-columns:96px minmax(0,1fr)}}
+/* hoja de abajo */
+.velo{position:fixed;inset:0;background:rgba(20,20,20,.4);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
+.hoja{background:var(--bg);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:10px 20px calc(var(--safeB) + 20px);max-height:88vh;overflow-y:auto;animation:sb .28s cubic-bezier(.2,.8,.2,1)}
+.hoja .asa{width:40px;height:5px;border-radius:3px;background:#d5d2ca;margin:0 auto 14px}
+@keyframes fd{from{opacity:0}}@keyframes sb{from{transform:translateY(40px);opacity:.6}}
+.opc{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid transparent;border-radius:16px;padding:12px;width:100%;text-align:left;min-height:56px}
+.opc.on{border-color:var(--tx)}
+.tst{position:fixed;left:50%;bottom:calc(var(--safeB) + 100px);transform:translateX(-50%);background:var(--tx);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:30;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:fd .2s}
+.carga{display:flex;align-items:center;justify-content:center;min-height:60vh}
+.gira{width:34px;height:34px;border-radius:50%;border:3px solid #e4e1da;border-top-color:var(--rojo);animation:gr .8s linear infinite}
+@keyframes gr{to{transform:rotate(360deg)}}
+.in{animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.pulso{animation:pu 2s infinite}@keyframes pu{0%{box-shadow:0 0 0 0 rgba(46,125,79,.5)}70%{box-shadow:0 0 0 8px rgba(46,125,79,0)}100%{box-shadow:0 0 0 0 rgba(46,125,79,0)}}
+.ent{min-height:100vh;display:flex;flex-direction:column}
+.entA{position:relative;height:280px;background:var(--rojo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;flex-shrink:0;padding-top:var(--safeT)}
+.ico{position:relative;width:100px;height:100px;border-radius:28px;background:#fff;box-shadow:0 20px 40px rgba(80,10,5,.3);display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:56px;color:var(--rojo);padding-top:8px}
+.paso{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.35}
+.paso b.n{width:30px;height:30px;border-radius:50%;background:#fdecea;color:var(--rojoT);font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.seg{display:flex;background:#f1efea;border-radius:12px;padding:3px}
+.seg button{height:32px;padding:0 12px;border-radius:9px;border:0;background:transparent;font-size:12.5px;font-weight:600;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--tx);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lista{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden}
+.lista>*{padding:13px 16px;border-bottom:1px solid #efede8}.lista>*:last-child{border-bottom:0}
+details.aviso summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center}
+details.aviso summary::-webkit-details-marker{display:none}
+details.aviso.nv summary b{color:#1f2421}
+.jnF{margin-top:4px;font-size:13.5px;opacity:.92}
+.nvB{display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 7px;border-radius:99px;background:#d9372c;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+details.aviso .cu{white-space:pre-wrap;font-size:14px;margin-top:10px;color:#3d403c}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="carga"><img src="accent-192.png" alt="Accent"></div>
-<div id="avB" hidden role="region" aria-label="Avisos"></div>
+<div id="app" role="main"><div class="carga"><div class="gira" aria-label="Cargando"></div></div></div>
+<div id="capa"></div>
 <script>
-  /* ⇩⇩⇩ Pega aquí la dirección de la aplicación (la que acaba en /exec), entre las comillas ⇩⇩⇩ */
-  var URL_APP = "https://script.google.com/macros/s/AKfycbwSVy9a11JUh5aFTv4PNQaa2w7a2TxpjStM4EzlBTtHv8SNwJUduHHjh1EmVwtqRoMuxw/exec";
-  /* ⇧⇧⇧ Nada más hay que tocar en este archivo ⇧⇧⇧ */
+/* =====================================================================================
+   ACCENT FAMILIAS · Autia Consulting · 22/12/2026
+   La app de las familias. Toda la información sale del programa de la academia (Apps Script), que comprueba
+   en cada petición que la sesión es de esta familia y solo devuelve lo suyo.
+   ⇩⇩⇩ Lo único que hay que tocar: la dirección de la aplicación (la misma que en index.html de los profes) ⇩⇩⇩ */
+var URL_APP = "https://script.google.com/macros/s/AKfycbwSVy9a11JUh5aFTv4PNQaa2w7a2TxpjStM4EzlBTtHv8SNwJUduHHjh1EmVwtqRoMuxw/exec";
+/* ⇧⇧⇧ ================================================================================ */
+var FIREBASE = { apiKey: "AIzaSyALf1io-yHdPg1jnN6H1WNlRYz-5GZGb20", authDomain: "accent-avisos.firebaseapp.com", projectId: "accent-avisos", storageBucket: "accent-avisos.firebasestorage.app", messagingSenderId: "713539729836", appId: "1:713539729836:web:93b38448223415dbb0a209" };
+var VAPID = "BEVPn2l-GeZKa_c0chN7FTD8X4SfiUBYtia3KwZishLAEnBEz6FCv_qOXS5USpSlwyAdqczsiZMBxjhzIFwza_c", FB_VER = "10.12.2", VERSION = "2026-12-24.2";
 
-  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^"\s]+\/exec$/.test(URL_APP)) {
-    document.getElementById("carga").innerHTML = '<p id="aviso">Falta poner la dirección de la aplicación en <b>index.html</b> (línea «URL_APP»).</p>';
-  } else {
-    var f = document.createElement("iframe");
-    f.id = "app";
-    f.title = "Accent";
-    f.allow = "clipboard-write; fullscreen";
-    f.src = URL_APP;
-    f.addEventListener("load", function () {
-      setTimeout(function () { document.getElementById("carga").classList.add("fuera"); }, 250);
-    });
-    document.body.appendChild(f);
-  }
-
-  /* =====================================================================
-     AVISOS AL MÓVIL Y AL ORDENADOR (Autia Consulting)
-     El permiso de avisos solo se puede pedir desde esta página (no desde dentro de la app),
-     así que aquí está el botón «Activar». El código del móvil se le pasa a la app, que lo guarda.
-     Datos públicos de Firebase (no son secretos: la clave privada está solo en Apps Script).
-     ===================================================================== */
-  var FIREBASE = {
-  "apiKey": "AIzaSyALf1io-yHdPg1jnN6H1WNlRYz-5GZGb20",
-  "authDomain": "accent-avisos.firebaseapp.com",
-  "projectId": "accent-avisos",
-  "storageBucket": "accent-avisos.firebasestorage.app",
-  "messagingSenderId": "713539729836",
-  "appId": "1:713539729836:web:93b38448223415dbb0a209"
+/* ---------------- textos (castellano, catalán, inglés y francés) ---------------- */
+var TX = {
+es: { accT: "Acciones rápidas", accNoD: "La profe lo sabrá al momento", accChat: "Escribir a la academia", accChatD: "Dudas, cambios, avisos…", accCal: "Ver sus clases", accCalD: "Asistencia, horario y cambios", vacT: "{n} · hasta el {d}", hoyRes: "Hoy: {l}", proxRes: "Próxima clase: {l}", sinSem: "Esta semana no hay clases", dudaT: "¿Alguna duda?", dudaD: "Escribidnos por el chat y os contestamos lo antes posible.", sinRep: "Aquí saldrán los reports cuando la academia los envíe.", semT: "Esta semana", sinCl: "Días sin clase", junto: "Hoy junto con {c}", sustJ: "{n}: con {p}, junto con {c}", holaM: "Buenos días, {n}", holaT: "Buenas tardes, {n}", holaN: "Buenas noches, {n}", falta2: "Faltan {t}", nuevo: "Nuevo", hola: "Hola, {n}", fam: "familia", hoyT: "Hoy tiene clase", hoyN: "{n} no tiene clase hoy", prox: "Próxima: {d}", sinProx: "Sin clases próximas", a: "a", vino: "Ya está en clase", vinoD: "{p} pasó lista{h}", vinoH: " a las {h}", no: "No ha venido a clase", noD: "¿No lo sabías? Escribe a la academia", avis: "Avisaste de que no vendría", avisD: "La profe ya lo sabe", luego: "Empieza a las {h}", luegoD: "Te avisamos si hay algún cambio", clase: "Ahora en clase", claseD: "La profe aún no ha pasado lista", pend: "Clase terminada", pendD: "La lista se verá en cuanto la pasen", canc: "Hoy no hay clase", cancD: "La academia ha cancelado la clase", noViene: "No vendrá", escribir: "Escribir", novs: "Novedades", nuevas: "{n} nuevas", nueva1: "1 nueva", sinNov: "Todo al día. Aquí verás lo nuevo.", msgN: "La academia te ha escrito", msgD: "Toca para leerlo", repN: "Nuevo report de {n}", repD: "Ábrelo en «Avisos»", festN: "{d}: no hay clase", cancN: "{n}: clase cancelada", cancND: "{c} · {d}", sustN: "{n}: clase con {p}", falta1: "La que faltó estaba avisada.", faltasAv: "Las que faltó estaban avisadas.", faltasNo: "Hay alguna falta sin avisar.", avisarNo: "Avisar de que no vendrá", todos: "Todos",
+  tHoy: "Hoy", tCla: "Clases", tChat: "Chat", tAv: "Avisos", tMas: "Más", tHijos: "Vuestros hijos",
+  vinoQ: "¿Vino a clase?", deN: "de {n} clases", muyBien: "¡Muy bien!", sinDatos: "Aún no hay clases este mes", lV: "Vino", lA: "No vino, avisado", lN: "No vino", lC: "Sin clase", suHor: "Su horario", camb: "Próximos cambios", sinCamb: "No hay cambios a la vista",
+  chatT: "Secretaría", chatS: "Te contestamos lo antes posible", chatH: "Horario de respuesta: {h}", esc: "Escribe un mensaje", grab: "Grabando…", max: "máx. 2 min", canc2: "Cancelar", envNo: "No se ha enviado. Toca para reintentar.", foto: "Foto", doc: "Documento PDF", cam: "Hacer una foto", vozN: "Nota de voz", sinMic: "No se puede usar el micrófono. Revisa el permiso en los ajustes del móvil.", grande: "El archivo pesa demasiado (máximo 10 MB).", ayer: "Ayer", hoy: "Hoy", chatVacio: "Escríbenos lo que necesites: dudas, cambios, avisos… También puedes mandar fotos, PDF o notas de voz.",
+  avT: "Avisos", reps: "Reports", sinAv: "Aún no hay avisos.", abrir: "Abrir",
+  masT: "Más", calT: "Calendario", avMov: "Avisos al móvil", avOn: "Activados", avOff: "Desactivados", avAct: "Activar avisos", avBloq: "Bloqueados: actívalos en los ajustes del móvil", inst: "Ponerla en la pantalla de inicio", instOk: "Ya está en tu pantalla de inicio", idioma: "Idioma", salir: "Cerrar sesión", salirQ: "¿Cerrar la sesión en este móvil?", ayuda: "¿Dudas? Escríbenos por el chat.",
+  bien: "Bienvenida a {a}", bienT: "Aquí verás todo lo de {h}: si han ido a clase, sus reports, los avisos y el chat con la academia.", ponla: "Ponla en tu pantalla de inicio", ios1: "Toca <b>Compartir</b> abajo en Safari", ios2: "Elige <b>Añadir a pantalla de inicio</b>", ios3: "Ábrela desde el icono nuevo", and1: "Toca el menú <b>⋮</b> de arriba", and2: "Elige <b>Instalar app</b> o <b>Añadir a pantalla de inicio</b>", and3: "Ábrela desde el icono nuevo", instalar: "Instalar ahora", yaLa: "Ya la tengo: activar avisos", luegoB: "Más tarde", seg: "Sin contraseñas. Solo vosotros veis los datos de vuestros hijos.", iosAv: "En iPhone, los avisos solo llegan si la abres desde el icono.",
+  entT: "Entra con tu correo", entS: "Usa el correo que diste a la academia. Te mandamos un código de 6 cifras.", correo: "Correo electrónico", pedir: "Enviarme el código", codT: "Escribe el código", codS: "Te lo hemos enviado a {e}. Mira también en «Spam».", cod: "Código de 6 cifras", entrar: "Entrar", otro: "Usar otro correo", reenv: "Reenviar el código", entrando: "Entrando…",
+  fTit: "¿Quién no vendrá?", fCuando: "Elige la clase", fMot: "Motivo (opcional)", fEnv: "Avisar a la academia", fOk: "Avisado. La profe ya lo sabe.", fNo: "No hay clases en los próximos días.",
+  sinRed: "Sin conexión. Enseñamos lo último que viste.", act: "Actualizado {t}", ahora: "ahora", haceM: "hace {n} min", haceH: "hace {n} h", error: "Algo no ha ido bien. Vuelve a probar.", copiado: "Hecho", cerrar: "Cerrar" },
+ca: { accT: "Accions ràpides", accNoD: "La profe ho sabrà al moment", accChat: "Escriure a l'acadèmia", accChatD: "Dubtes, canvis, avisos…", accCal: "Veure les seves classes", accCalD: "Assistència, horari i canvis", vacT: "{n} · fins al {d}", hoyRes: "Avui: {l}", proxRes: "Propera classe: {l}", sinSem: "Aquesta setmana no hi ha classes", dudaT: "Algun dubte?", dudaD: "Escriviu-nos pel xat i us contestem tan aviat com puguem.", sinRep: "Aquí sortiran els reports quan l'acadèmia els enviï.", semT: "Aquesta setmana", sinCl: "Dies sense classe", junto: "Avui juntament amb {c}", sustJ: "{n}: amb {p}, juntament amb {c}", holaM: "Bon dia, {n}", holaT: "Bona tarda, {n}", holaN: "Bona nit, {n}", falta2: "Falten {t}", nuevo: "Nou", hola: "Hola, {n}", fam: "família", hoyT: "Avui té classe", hoyN: "{n} no té classe avui", prox: "Propera: {d}", sinProx: "Sense classes properes", a: "a", vino: "Ja és a classe", vinoD: "{p} ha passat llista{h}", vinoH: " a les {h}", no: "No ha vingut a classe", noD: "No ho sabies? Escriu a l’acadèmia", avis: "Vas avisar que no vindria", avisD: "La profe ja ho sap", luego: "Comença a les {h}", luegoD: "T’avisem si hi ha cap canvi", clase: "Ara a classe", claseD: "La profe encara no ha passat llista", pend: "Classe acabada", pendD: "La llista es veurà quan la passin", canc: "Avui no hi ha classe", cancD: "L’acadèmia ha cancel·lat la classe", noViene: "No vindrà", escribir: "Escriure", novs: "Novetats", nuevas: "{n} noves", nueva1: "1 nova", sinNov: "Tot al dia. Aquí veuràs el que sigui nou.", msgN: "L’acadèmia t’ha escrit", msgD: "Toca per llegir-ho", repN: "Report nou de {n}", repD: "Obre’l a «Avisos»", festN: "{d}: no hi ha classe", cancN: "{n}: classe cancel·lada", cancND: "{c} · {d}", sustN: "{n}: classe amb {p}", falta1: "La que va faltar estava avisada.", faltasAv: "Les que va faltar estaven avisades.", faltasNo: "Hi ha alguna falta sense avisar.", avisarNo: "Avisar que no vindrà", todos: "Tots",
+  tHoy: "Avui", tCla: "Classes", tChat: "Xat", tAv: "Avisos", tMas: "Més", tHijos: "Els vostres fills",
+  vinoQ: "Va venir a classe?", deN: "de {n} classes", muyBien: "Molt bé!", sinDatos: "Encara no hi ha classes aquest mes", lV: "Va venir", lA: "No va venir, avisat", lN: "No va venir", lC: "Sense classe", suHor: "El seu horari", camb: "Propers canvis", sinCamb: "No hi ha canvis a la vista",
+  chatT: "Secretaria", chatS: "Et contestem al més aviat possible", chatH: "Horari de resposta: {h}", esc: "Escriu un missatge", grab: "Gravant…", max: "màx. 2 min", canc2: "Cancel·lar", envNo: "No s’ha enviat. Toca per tornar-ho a provar.", foto: "Foto", doc: "Document PDF", cam: "Fer una foto", vozN: "Nota de veu", sinMic: "No es pot fer servir el micròfon. Revisa el permís als ajustos del mòbil.", grande: "L’arxiu pesa massa (màxim 10 MB).", ayer: "Ahir", hoy: "Avui", chatVacio: "Escriu-nos el que necessitis: dubtes, canvis, avisos… També pots enviar fotos, PDF o notes de veu.",
+  avT: "Avisos", reps: "Reports", sinAv: "Encara no hi ha avisos.", abrir: "Obrir",
+  masT: "Més", calT: "Calendari", avMov: "Avisos al mòbil", avOn: "Activats", avOff: "Desactivats", avAct: "Activar avisos", avBloq: "Bloquejats: activa’ls als ajustos del mòbil", inst: "Posar-la a la pantalla d’inici", instOk: "Ja és a la pantalla d’inici", idioma: "Idioma", salir: "Tancar la sessió", salirQ: "Tancar la sessió en aquest mòbil?", ayuda: "Dubtes? Escriu-nos pel xat.",
+  bien: "Benvinguda a {a}", bienT: "Aquí veuràs tot el de {h}: si han anat a classe, els reports, els avisos i el xat amb l’acadèmia.", ponla: "Posa-la a la pantalla d’inici", ios1: "Toca <b>Compartir</b> a baix a Safari", ios2: "Tria <b>Afegir a la pantalla d’inici</b>", ios3: "Obre-la des de la icona nova", and1: "Toca el menú <b>⋮</b> de dalt", and2: "Tria <b>Instal·lar l’app</b> o <b>Afegir a la pantalla d’inici</b>", and3: "Obre-la des de la icona nova", instalar: "Instal·lar ara", yaLa: "Ja la tinc: activar avisos", luegoB: "Més tard", seg: "Sense contrasenyes. Només vosaltres veieu les dades dels vostres fills.", iosAv: "A l’iPhone, els avisos només arriben si l’obres des de la icona.",
+  entT: "Entra amb el teu correu", entS: "Fes servir el correu que vas donar a l’acadèmia. T’enviem un codi de 6 xifres.", correo: "Correu electrònic", pedir: "Enviar-me el codi", codT: "Escriu el codi", codS: "Te l’hem enviat a {e}. Mira també a «Correu brossa».", cod: "Codi de 6 xifres", entrar: "Entrar", otro: "Fer servir un altre correu", reenv: "Tornar a enviar el codi", entrando: "Entrant…",
+  fTit: "Qui no vindrà?", fCuando: "Tria la classe", fMot: "Motiu (opcional)", fEnv: "Avisar l’acadèmia", fOk: "Avisat. La profe ja ho sap.", fNo: "No hi ha classes els propers dies.",
+  sinRed: "Sense connexió. Ensenyem l’últim que vas veure.", act: "Actualitzat {t}", ahora: "ara", haceM: "fa {n} min", haceH: "fa {n} h", error: "Alguna cosa no ha anat bé. Torna-ho a provar.", copiado: "Fet", cerrar: "Tancar" },
+en: { accT: "Quick actions", accNoD: "The teacher will know right away", accChat: "Message the academy", accChatD: "Questions, changes, notes…", accCal: "See their classes", accCalD: "Attendance, timetable and changes", vacT: "{n} · until {d}", hoyRes: "Today: {l}", proxRes: "Next class: {l}", sinSem: "No classes this week", dudaT: "Any questions?", dudaD: "Write to us in the chat and we'll reply as soon as we can.", sinRep: "Reports will appear here when the academy sends them.", semT: "This week", sinCl: "Days without class", junto: "Today together with {c}", sustJ: "{n}: with {p}, together with {c}", holaM: "Good morning, {n}", holaT: "Good afternoon, {n}", holaN: "Good evening, {n}", falta2: "Starts in {t}", nuevo: "New", hola: "Hello, {n}", fam: "family", hoyT: "Class today", hoyN: "{n} has no class today", prox: "Next: {d}", sinProx: "No upcoming classes", a: "to", vino: "In class now", vinoD: "{p} took the register{h}", vinoH: " at {h}", no: "Didn’t come to class", noD: "Didn’t you know? Write to the academy", avis: "You said they wouldn’t come", avisD: "The teacher knows", luego: "Starts at {h}", luegoD: "We’ll let you know if anything changes", clase: "In class now", claseD: "The register hasn’t been taken yet", pend: "Class finished", pendD: "You’ll see the register once it’s taken", canc: "No class today", cancD: "The academy has cancelled the class", noViene: "Won’t come", escribir: "Write", novs: "News", nuevas: "{n} new", nueva1: "1 new", sinNov: "All up to date. New things will show up here.", msgN: "The academy has written to you", msgD: "Tap to read it", repN: "New report for {n}", repD: "Open it in “Notices”", festN: "{d}: no class", cancN: "{n}: class cancelled", cancND: "{c} · {d}", sustN: "{n}: class with {p}", falta1: "The missed class was notified.", faltasAv: "The missed classes were notified.", faltasNo: "There is an absence without notice.", avisarNo: "Say they won’t come", todos: "All",
+  tHoy: "Today", tCla: "Classes", tChat: "Chat", tAv: "Notices", tMas: "More", tHijos: "Your children",
+  vinoQ: "Did they come to class?", deN: "of {n} classes", muyBien: "Great!", sinDatos: "No classes yet this month", lV: "Came", lA: "Absent, notified", lN: "Absent", lC: "No class", suHor: "Timetable", camb: "Upcoming changes", sinCamb: "No changes coming up",
+  chatT: "Office", chatS: "We’ll reply as soon as we can", chatH: "We reply: {h}", esc: "Write a message", grab: "Recording…", max: "max. 2 min", canc2: "Cancel", envNo: "Not sent. Tap to try again.", foto: "Photo", doc: "PDF document", cam: "Take a photo", vozN: "Voice note", sinMic: "The microphone can’t be used. Check the permission in your phone settings.", grande: "The file is too big (10 MB max).", ayer: "Yesterday", hoy: "Today", chatVacio: "Write to us about anything: questions, changes, notices… You can also send photos, PDFs or voice notes.",
+  avT: "Notices", reps: "Reports", sinAv: "No notices yet.", abrir: "Open",
+  masT: "More", calT: "Calendar", avMov: "Phone notifications", avOn: "On", avOff: "Off", avAct: "Turn on notifications", avBloq: "Blocked: turn them on in your phone settings", inst: "Add it to your home screen", instOk: "It’s on your home screen", idioma: "Language", salir: "Log out", salirQ: "Log out on this phone?", ayuda: "Questions? Write to us in the chat.",
+  bien: "Welcome to {a}", bienT: "Here you’ll see everything about {h}: attendance, reports, notices and the chat with the academy.", ponla: "Add it to your home screen", ios1: "Tap <b>Share</b> at the bottom of Safari", ios2: "Choose <b>Add to Home Screen</b>", ios3: "Open it from the new icon", and1: "Tap the <b>⋮</b> menu at the top", and2: "Choose <b>Install app</b> or <b>Add to Home screen</b>", and3: "Open it from the new icon", instalar: "Install now", yaLa: "Done: turn on notifications", luegoB: "Later", seg: "No passwords. Only you can see your children’s data.", iosAv: "On iPhone, notifications only arrive if you open it from the icon.",
+  entT: "Sign in with your email", entS: "Use the email you gave the academy. We’ll send you a 6-digit code.", correo: "Email", pedir: "Send me the code", codT: "Enter the code", codS: "We sent it to {e}. Check your spam folder too.", cod: "6-digit code", entrar: "Sign in", otro: "Use another email", reenv: "Send the code again", entrando: "Signing in…",
+  fTit: "Who won’t come?", fCuando: "Choose the class", fMot: "Reason (optional)", fEnv: "Let the academy know", fOk: "Done. The teacher knows.", fNo: "No classes in the next few days.",
+  sinRed: "No connection. Showing what you saw last.", act: "Updated {t}", ahora: "just now", haceM: "{n} min ago", haceH: "{n} h ago", error: "Something went wrong. Please try again.", copiado: "Done", cerrar: "Close" },
+fr: { accT: "Actions rapides", accNoD: "La prof le saura tout de suite", accChat: "Écrire à l'académie", accChatD: "Questions, changements, infos…", accCal: "Voir ses cours", accCalD: "Présence, horaire et changements", vacT: "{n} · jusqu'au {d}", hoyRes: "Aujourd'hui : {l}", proxRes: "Prochain cours : {l}", sinSem: "Pas de cours cette semaine", dudaT: "Une question ?", dudaD: "Écrivez-nous dans le chat, nous répondons au plus vite.", sinRep: "Les bulletins apparaîtront ici quand l'académie les enverra.", semT: "Cette semaine", sinCl: "Jours sans cours", junto: "Aujourd'hui avec {c}", sustJ: "{n} : avec {p}, avec {c}", holaM: "Bonjour, {n}", holaT: "Bonjour, {n}", holaN: "Bonsoir, {n}", falta2: "Dans {t}", nuevo: "Nouveau", hola: "Bonjour, {n}", fam: "famille", hoyT: "Cours aujourd’hui", hoyN: "{n} n’a pas cours aujourd’hui", prox: "Prochain : {d}", sinProx: "Pas de cours à venir", a: "à", vino: "En cours", vinoD: "{p} a fait l’appel{h}", vinoH: " à {h}", no: "Absent du cours", noD: "Vous ne le saviez pas ? Écrivez à l’académie", avis: "Vous avez prévenu de l’absence", avisD: "Le professeur est au courant", luego: "Commence à {h}", luegoD: "Nous vous prévenons en cas de changement", clase: "En cours", claseD: "L’appel n’est pas encore fait", pend: "Cours terminé", pendD: "L’appel s’affichera dès qu’il sera fait", canc: "Pas de cours aujourd’hui", cancD: "L’académie a annulé le cours", noViene: "Absent", escribir: "Écrire", novs: "Nouveautés", nuevas: "{n} nouvelles", nueva1: "1 nouvelle", sinNov: "Tout est à jour.", msgN: "L’académie vous a écrit", msgD: "Touchez pour lire", repN: "Nouveau report de {n}", repD: "Ouvrez-le dans « Avis »", festN: "{d} : pas de cours", cancN: "{n} : cours annulé", cancND: "{c} · {d}", sustN: "{n} : cours avec {p}", falta1: "L’absence était prévenue.", faltasAv: "Les absences étaient prévenues.", faltasNo: "Il y a une absence non prévenue.", avisarNo: "Prévenir d’une absence", todos: "Tous",
+  tHoy: "Aujourd’hui", tCla: "Cours", tChat: "Chat", tAv: "Avis", tMas: "Plus", tHijos: "Vos enfants",
+  vinoQ: "Présent en cours ?", deN: "sur {n} cours", muyBien: "Très bien !", sinDatos: "Pas encore de cours ce mois-ci", lV: "Présent", lA: "Absent, prévenu", lN: "Absent", lC: "Pas de cours", suHor: "Emploi du temps", camb: "Prochains changements", sinCamb: "Aucun changement prévu",
+  chatT: "Secrétariat", chatS: "Nous répondons au plus vite", chatH: "Horaires de réponse : {h}", esc: "Écrire un message", grab: "Enregistrement…", max: "max. 2 min", canc2: "Annuler", envNo: "Non envoyé. Touchez pour réessayer.", foto: "Photo", doc: "Document PDF", cam: "Prendre une photo", vozN: "Note vocale", sinMic: "Le micro n’est pas disponible. Vérifiez l’autorisation dans les réglages.", grande: "Le fichier est trop lourd (10 Mo max).", ayer: "Hier", hoy: "Aujourd’hui", chatVacio: "Écrivez-nous : questions, changements, avis… Vous pouvez aussi envoyer des photos, des PDF ou des notes vocales.",
+  avT: "Avis", reps: "Reports", sinAv: "Pas encore d’avis.", abrir: "Ouvrir",
+  masT: "Plus", calT: "Calendrier", avMov: "Notifications", avOn: "Activées", avOff: "Désactivées", avAct: "Activer les notifications", avBloq: "Bloquées : activez-les dans les réglages", inst: "Ajouter à l’écran d’accueil", instOk: "Elle est sur l’écran d’accueil", idioma: "Langue", salir: "Se déconnecter", salirQ: "Se déconnecter sur ce mobile ?", ayuda: "Des questions ? Écrivez-nous dans le chat.",
+  bien: "Bienvenue sur {a}", bienT: "Vous verrez ici tout sur {h} : présence, reports, avis et le chat avec l’académie.", ponla: "Ajoutez-la à l’écran d’accueil", ios1: "Touchez <b>Partager</b> en bas de Safari", ios2: "Choisissez <b>Sur l’écran d’accueil</b>", ios3: "Ouvrez-la depuis la nouvelle icône", and1: "Touchez le menu <b>⋮</b> en haut", and2: "Choisissez <b>Installer l’application</b>", and3: "Ouvrez-la depuis la nouvelle icône", instalar: "Installer", yaLa: "C’est fait : activer les notifications", luegoB: "Plus tard", seg: "Pas de mot de passe. Vous seuls voyez les données de vos enfants.", iosAv: "Sur iPhone, les notifications n’arrivent que si vous l’ouvrez depuis l’icône.",
+  entT: "Connectez-vous avec votre e-mail", entS: "Utilisez l’e-mail donné à l’académie. Nous vous envoyons un code à 6 chiffres.", correo: "E-mail", pedir: "Recevoir le code", codT: "Saisissez le code", codS: "Envoyé à {e}. Regardez aussi dans les spams.", cod: "Code à 6 chiffres", entrar: "Entrer", otro: "Utiliser un autre e-mail", reenv: "Renvoyer le code", entrando: "Connexion…",
+  fTit: "Qui sera absent ?", fCuando: "Choisissez le cours", fMot: "Motif (facultatif)", fEnv: "Prévenir l’académie", fOk: "C’est noté. Le professeur est au courant.", fNo: "Pas de cours dans les prochains jours.",
+  sinRed: "Pas de connexion. Voici les dernières données.", act: "Mis à jour {t}", ahora: "à l’instant", haceM: "il y a {n} min", haceH: "il y a {n} h", error: "Un problème est survenu. Réessayez.", copiado: "Fait", cerrar: "Fermer" }
 };
-  var VAPID = "BEVPn2l-GeZKa_c0chN7FTD8X4SfiUBYtia3KwZishLAEnBEz6FCv_qOXS5USpSlwyAdqczsiZMBxjhzIFwza_c";
-  var FB_VER = "10.12.2";
-  var AV = { lang: "es", dentro: false, cerrada: false, token: "" };
-  var T = {
-    es: { pedir: "🔔 Activa los avisos de la academia", activar: "Activar", bloq: "🔕 Tienes los avisos bloqueados.", como: "Cómo activarlos", noinst: "📲 Para recibir avisos, añade la app a la pantalla de inicio.", ver: "Cómo",
-      p_ios: "Ajustes del iPhone → Notificaciones → Accent → activa «Permitir notificaciones». Luego vuelve a abrir la app.",
-      p_and: "Mantén pulsado el icono de Accent → Información de la app → Notificaciones → actívalas. Luego vuelve a abrir la app.",
-      p_pc: "Pulsa el icono a la izquierda de la dirección (el candado o los ajustes) → Notificaciones → Permitir. Luego recarga la página.",
-      i_saf: "En Safari: toca Compartir (el cuadrado con la flecha) → «Añadir a pantalla de inicio» → Añadir. Luego abre la app desde ese icono.",
-      i_otro: "Toca el menú (☰ o ⋯) → Compartir → «Añadir a pantalla de inicio» → Añadir. Si no sale, ábrela en Safari. Luego abre la app desde ese icono.", cerrar: "Cerrar" },
-    en: { pedir: "🔔 Turn on the academy notifications", activar: "Turn on", bloq: "🔕 Notifications are blocked.", como: "How to turn them on", noinst: "📲 To get notifications, add the app to your home screen.", ver: "How",
-      p_ios: "iPhone Settings → Notifications → Accent → turn on “Allow Notifications”. Then open the app again.",
-      p_and: "Press and hold the Accent icon → App info → Notifications → turn them on. Then open the app again.",
-      p_pc: "Click the icon to the left of the address (padlock or settings) → Notifications → Allow. Then reload the page.",
-      i_saf: "In Safari: tap Share (the square with the arrow) → “Add to Home Screen” → Add. Then open the app from that icon.",
-      i_otro: "Tap the menu (☰ or ⋯) → Share → “Add to Home Screen” → Add. If it isn't there, open it in Safari. Then open the app from that icon.", cerrar: "Close" },
-    fr: { pedir: "🔔 Active les notifications de l’académie", activar: "Activer", bloq: "🔕 Les notifications sont bloquées.", como: "Comment les activer", noinst: "📲 Pour recevoir les notifications, ajoute l’app à l’écran d’accueil.", ver: "Comment",
-      p_ios: "Réglages de l’iPhone → Notifications → Accent → active « Autoriser les notifications ». Puis rouvre l’app.",
-      p_and: "Appuie longuement sur l’icône Accent → Infos sur l’app → Notifications → active-les. Puis rouvre l’app.",
-      p_pc: "Clique sur l’icône à gauche de l’adresse (cadenas ou réglages) → Notifications → Autoriser. Puis recharge la page.",
-      i_saf: "Dans Safari : touche Partager (le carré avec la flèche) → « Sur l’écran d’accueil » → Ajouter. Puis ouvre l’app depuis cette icône.",
-      i_otro: "Touche le menu (☰ ou ⋯) → Partager → « Sur l’écran d’accueil » → Ajouter. Sinon, ouvre-la dans Safari. Puis ouvre l’app depuis cette icône.", cerrar: "Fermer" },
-    ca: { pedir: "🔔 Activa els avisos de l’acadèmia", activar: "Activar", bloq: "🔕 Tens els avisos bloquejats.", como: "Com activar-los", noinst: "📲 Per rebre avisos, afegeix l’app a la pantalla d’inici.", ver: "Com",
-      p_ios: "Configuració de l’iPhone → Notificacions → Accent → activa «Permetre notificacions». Després torna a obrir l’app.",
-      p_and: "Mantén premuda la icona d’Accent → Informació de l’app → Notificacions → activa-les. Després torna a obrir l’app.",
-      p_pc: "Prem la icona a l’esquerra de l’adreça (el cadenat o la configuració) → Notificacions → Permetre. Després recarrega la pàgina.",
-      i_saf: "A Safari: toca Compartir (el quadrat amb la fletxa) → «Afegir a la pantalla d’inici» → Afegir. Després obre l’app des d’aquesta icona.",
-      i_otro: "Toca el menú (☰ o ⋯) → Compartir → «Afegir a la pantalla d’inici» → Afegir. Si no surt, obre-la a Safari. Després obre l’app des d’aquesta icona.", cerrar: "Tancar" }
-  };
-  function tx(k) { return (T[AV.lang] || T.es)[k]; }
-  function aparato() {
-    var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), and = /Android/.test(ua);
-    var so = ios ? "ios" : and ? "android" : /Mac/.test(ua) ? "mac" : /Win/.test(ua) ? "windows" : "otro";
-    var nav = /EdgiOS|EdgA|Edg\//.test(ua) ? "edge" : /SamsungBrowser/.test(ua) ? "samsung" : /FxiOS|Firefox/.test(ua) ? "firefox" : /CriOS|Chrome/.test(ua) ? "chrome" : /Safari/.test(ua) ? "safari" : "";
-    return { so: so, nav: nav, tipo: ios || and ? "movil" : "ordenador", ios: ios };
-  }
-  function instalada() { try { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } }
-  function soporta() { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
-  function dev() {
-    var d = "";
-    try { d = localStorage.getItem("avDev") || ""; } catch (e) {}
-    if (!/^dv_[A-Za-z0-9]{8,40}$/.test(d)) {
-      var a = new Uint8Array(12); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (x, i) { a[i] = Math.random() * 256; });
-      d = "dv_" + Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
-      try { localStorage.setItem("avDev", d); } catch (e) {}
-    }
-    return d;
-  }
-  /* mensajes a la app (está dentro de varios marcos de Google: se manda a todos los nuestros) */
-  function aApp(m) {
-    m.accent = "av";
-    (function baja(w) { for (var i = 0; i < w.frames.length; i++) { try { w.frames[i].postMessage(m, "*"); } catch (e) {} try { baja(w.frames[i]); } catch (e) {} } })(window);
-  }
-  function estado(permiso, token) { var a = aparato(); aApp({ op: "estado", dev: dev(), token: token || "", permiso: permiso, inst: instalada(), tipo: a.tipo, so: a.so, nav: a.nav }); }
-  /* la tarjeta */
-  function tarjeta(tipo) {
-    var b = document.getElementById("avB"), a = aparato();
-    if (!tipo || AV.cerrada) { b.hidden = true; ajusta(); return; }
-    var txt = tipo === "pedir" ? tx("pedir") : tipo === "bloq" ? tx("bloq") : tx("noinst");
-    var pasos = tipo === "bloq" ? (a.so === "ios" ? tx("p_ios") : a.so === "android" ? tx("p_and") : tx("p_pc")) : tipo === "noinst" ? (a.nav === "safari" ? tx("i_saf") : tx("i_otro")) : "";
-    b.innerHTML = '<div class="f"><div class="t"></div>' + (tipo === "pedir" ? '<button type="button" class="si" id="avSi"></button>' : '<button type="button" class="si" id="avVer"></button>') + '<button type="button" class="x" id="avX">✕</button></div><div class="pasos" hidden></div>';
-    b.querySelector(".t").textContent = txt;
-    b.querySelector(".pasos").textContent = pasos;
-    b.querySelector("#avX").setAttribute("aria-label", tx("cerrar"));
-    b.querySelector("#avX").onclick = function () { AV.cerrada = true; tarjeta(null); };
-    if (tipo === "pedir") { var s = b.querySelector("#avSi"); s.textContent = tx("activar"); s.onclick = pedir; }
-    else { var v = b.querySelector("#avVer"); v.textContent = tipo === "bloq" ? tx("como") : tx("ver"); v.onclick = function () { var p = b.querySelector(".pasos"); p.hidden = !p.hidden; ajusta(); }; }
-    b.hidden = false; ajusta();
-  }
-  function ajusta() { var b = document.getElementById("avB"), fr = document.getElementById("app"); if (!fr) return; var h = b.hidden ? 0 : b.offsetHeight; fr.style.top = h + "px"; fr.style.height = "calc(100% - " + h + "px)"; }
-  window.addEventListener("resize", ajusta);
-  /* Firebase se carga solo cuando hace falta (no hace esperar al abrir la app) */
-  var fbListo = null;
-  function cargaJs(src) { return new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = function () { ko(new Error("No se ha podido cargar " + src)); }; document.head.appendChild(s); }); }
-  function firebaseListo() {
-    if (!fbListo) fbListo = cargaJs("https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-app-compat.js")
-      .then(function () { return cargaJs("https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-messaging-compat.js"); })
-      .then(function () { if (!firebase.apps.length) firebase.initializeApp(FIREBASE); return firebase.messaging(); });
-    return fbListo;
-  }
-  function token() {
-    return navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; })
-      .then(function (reg) { return firebaseListo().then(function (m) { return m.getToken({ vapidKey: VAPID, serviceWorkerRegistration: reg }); }); });
-  }
-  function conToken() {
-    token().then(function (t) { AV.token = t || ""; estado("granted", AV.token); }).catch(function (e) { console.warn("avisos:", e); estado("granted", ""); });
-  }
-  /* «Activar»: tiene que ser justo al tocar el botón (si no, el iPhone no pregunta) */
-  function pedir() {
-    var r;
-    try { r = Notification.requestPermission(); } catch (e) { r = null; }
-    Promise.resolve(r).then(function (p) {
-      p = p || Notification.permission;
-      if (p === "granted") { tarjeta(null); conToken(); }
-      else { mira(); }
-    });
-  }
-  function mira() {
-    if (!AV.dentro) { tarjeta(null); return; }
-    var a = aparato();
-    if (!soporta()) { if (a.ios && !instalada()) { tarjeta("noinst"); estado("noinst"); } else { tarjeta(null); estado("nosoporta"); } return; }
-    var p = Notification.permission;
-    if (p === "granted") { tarjeta(null); conToken(); }
-    else if (p === "denied") { tarjeta("bloq"); estado("denied"); }
-    else { tarjeta("pedir"); estado("default"); }
-  }
-  /* la app avisa cuando alguien entra («hola», con su idioma) o sale */
-  window.addEventListener("message", function (ev) {
-    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(ev.origin)) return;
-    var m = ev.data; if (!m || m.accent !== "av") return;
-    if (m.op === "hola") { AV.dentro = true; AV.lang = T[m.lang] ? m.lang : "es"; mira(); irPendiente(); }
-    if (m.op === "salir") { AV.dentro = false; tarjeta(null); }
-    if (m.op === "recarga") { location.reload(); }   /* hay versión nueva de la app: se recarga todo (la sesión de administración se mantiene) */
+var DIAS = { es: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], ca: ["diumenge", "dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte"], en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], fr: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"] };
+var MESES = { es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"], ca: ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"], en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"] };
+var INI = { es: "LMXJVSD", ca: "DLDMDJDVDS", en: "MTWTFSS", fr: "LMMJVSD" };
+
+/* ---------------- utilidades ---------------- */
+function $(id) { return document.getElementById(id); }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function js(s, d) { try { var o = JSON.parse(s); return o === null ? d : o; } catch (e) { return d; } }
+function esc(s) { return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function t(k, v) { var s = (TX[S.lang] || TX.es)[k]; if (s === undefined) s = TX.es[k] || k; return v ? s.replace(/\{(\w+)\}/g, function (m, x) { return v[x] === undefined ? "" : v[x]; }) : s; }
+function pad(n) { return ("0" + n).slice(-2); }
+function hm(m) { return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
+function fecha(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function hoyF() { return fecha(new Date()); }
+function sumaD(f, n) { var d = new Date(f + "T12:00:00"); d.setDate(d.getDate() + n); return fecha(d); }
+function wd(f) { return new Date(f + "T12:00:00").getDay(); }
+function diaTxt(f, largo) { var h = hoyF(); if (f === h) return t("hoy"); if (f === sumaD(h, 1)) return S.lang === "en" ? "Tomorrow" : S.lang === "ca" ? "Demà" : S.lang === "fr" ? "Demain" : "Mañana"; var d = new Date(f + "T12:00:00"), w = DIAS[S.lang] || DIAS.es, m = MESES[S.lang] || MESES.es; var s = w[d.getDay()] + " " + d.getDate() + (largo ? " " + (S.lang === "en" ? "" : S.lang === "ca" ? "de " : S.lang === "fr" ? "" : "de ") + m[d.getMonth()] : "/" + (d.getMonth() + 1)); return s.charAt(0).toUpperCase() + s.slice(1); }
+function cap(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
+function hace(ts) { var d = Date.now() - ts; if (d < 60000) return t("ahora"); if (d < 3600000) return t("haceM", { n: Math.round(d / 60000) }); return t("haceH", { n: Math.round(d / 3600000) }); }
+function aviso(m) { var e = document.createElement("div"); e.className = "tst"; e.setAttribute("role", "status"); e.textContent = m; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 3200); }
+function aparato() {
+  var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), and = /Android/.test(ua);
+  return { so: ios ? "ios" : and ? "android" : /Mac/.test(ua) ? "mac" : /Win/.test(ua) ? "windows" : "otro", nav: /EdgiOS|EdgA|Edg\//.test(ua) ? "edge" : /SamsungBrowser/.test(ua) ? "samsung" : /FxiOS|Firefox/.test(ua) ? "firefox" : /CriOS|Chrome/.test(ua) ? "chrome" : /Safari/.test(ua) ? "safari" : "", ios: ios, and: and };
+}
+function instalada() { try { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } }
+function ico(n, c, s) {
+  var P = { casa: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>', chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>', camp: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/>', mas: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', exc: '<path d="M12 6v7M12 17.5v.5"/>', menos: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>', doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>', clip: '<path d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L14.8 7"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>', env: '<path d="M4 12 20 4l-6 16-2.5-6.5z"/>', atras: '<path d="m15 5-7 7 7 7"/>', sig: '<path d="m9 6 6 6-6 6"/>', ant: '<path d="m15 6-6 6 6 6"/>', comp: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>', plus: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>', escudo: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>', foto: '<rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>', img: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>', salir: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/>', glob: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', play: '<path d="M7 4.5v15l13-7.5z"/>', pausa: '<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>' };
+  var f = n === "play" || n === "pausa";
+  return '<svg width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="' + (f ? (c || "currentColor") : "none") + '" stroke="' + (f ? "none" : (c || "currentColor")) + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || "") + "</svg>";
+}
+var ANILLOS = '<svg class="ar" width="210" height="210" viewBox="0 0 210 210" aria-hidden="true"><circle cx="105" cy="105" r="100" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="105" cy="105" r="72" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/><circle cx="105" cy="105" r="44" fill="rgba(255,255,255,.10)"/></svg>';
+
+/* ---------------- estado ---------------- */
+var S = { t: ls("ft") || "", v: js(ls("fv"), null), vt: +ls("fvt") || 0, lang: ls("flang") || "", tab: "hoy", kid: "", mes: "", chat: js(ls("fchat"), { l: [], leA: "" }), avs: js(ls("favs"), null), offline: false, paso: "correo", mail: ls("fmail") || "", msg: "", fotoURL: {}, rec: null };
+if (!S.lang) { var nl = (navigator.language || "es").slice(0, 2); S.lang = TX[nl] ? nl : "es"; }
+document.documentElement.lang = S.lang;
+
+/* ---------------- servidor ---------------- */
+function api(op, o, ms) {
+  var b = { fam: op }; o = o || {}; Object.keys(o).forEach(function (k) { b[k] = o[k]; });
+  if (S.t && b.t === undefined) b.t = S.t;
+  var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 30000);
+  return fetch(URL_APP, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(b), signal: ctl ? ctl.signal : undefined, redirect: "follow" })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      clearTimeout(to); S.offline = false;
+      if (r && r.ok) return r.r;
+      if (r && r.ses) { salirLocal(); S.msg = r.e; pinta(); }
+      var e = new Error((r && r.e) || t("error")); e.app = true; throw e;
+    }, function (e) { clearTimeout(to); if (!e.app) { S.offline = true; e = new Error(t("sinRed")); } throw e; });
+}
+function guardaV(v) { S.v = v; S.vt = Date.now(); ls("fv", JSON.stringify(v)); ls("fvt", String(S.vt)); if (v && v.fam && v.fam.lang && !ls("flang")) { S.lang = v.fam.lang; document.documentElement.lang = S.lang; } }
+function salirLocal() { S.t = ""; S.v = null; S.chat = { l: [], leA: "" }; S.avs = null; ["ft", "fv", "fvt", "fchat", "favs", "fout"].forEach(function (k) { ls(k, null); }); try { caches.delete("fam-adj"); } catch (e) {} }
+var cargando = false;
+function refresca() {
+  if (!S.t || cargando) return; cargando = true;
+  api("datos").then(function (r) { guardaV(r.v); cargando = false; if (!$("chatL")) pinta(); estadoAparato(); var o = js(ls("fout"), []); if (Array.isArray(o) && o.length && S.tab !== "chat") { S.outHecho = false; cargaChat(false); } }, function () { cargando = false; if (S.offline && !$("chatL")) pinta(); });
+}
+
+/* ---------------- avisos al móvil (Firebase) ---------------- */
+var fbListo = null, swReg = null, instEv = null;
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); instEv = e; if (S.v && $("bienv")) pinta(); });
+function cargaJs(src) { return new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+function sw() { if (!("serviceWorker" in navigator)) return Promise.reject(new Error("sin sw")); if (!swReg) swReg = navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; }); return swReg; }
+function token() {
+  return sw().then(function (reg) {
+    if (!fbListo) fbListo = cargaJs("https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-app-compat.js").then(function () { return cargaJs("https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-messaging-compat.js"); }).then(function () { if (!firebase.apps.length) firebase.initializeApp(FIREBASE); return firebase.messaging(); });
+    return fbListo.then(function (m) { return m.getToken({ vapidKey: VAPID, serviceWorkerRegistration: reg }); });
   });
-  /* al tocar un aviso: ir justo a lo que avisa. Si la app estaba cerrada llega en la dirección (?ir=...); si estaba abierta, lo manda el cartero (sw.js) */
-  AV.ir = null;
-  (function () { var q = /[?&]ir=([^&]*)/.exec(location.search); if (!q) return; var p = decodeURIComponent(q[1]).split("|"); AV.ir = { tipo: p[0] || "", tag: p.slice(1).join("|") }; try { history.replaceState(null, "", location.pathname); } catch (e) {} })();
-  function irPendiente() { if (AV.ir && AV.dentro) { var x = AV.ir; AV.ir = null; setTimeout(function () { aApp({ op: "ir", tipo: x.tipo, tag: x.tag }); }, 300); } }
-  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (ev) { var m = ev.data; if (!m || m.accent !== "ir") return; AV.ir = { tipo: String(m.tipo || ""), tag: String(m.tag || "") }; irPendiente(); });
-  /* si vuelve a la app después de cambiar el permiso en Ajustes, se mira otra vez */
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && AV.dentro) mira(); });
+}
+function permiso() { if (!("Notification" in window) || !("PushManager" in window)) return aparato().ios && !instalada() ? "noinst" : "nosoporta"; return Notification.permission; }
+var estadoYa = "";
+function estadoAparato(tk) {
+  if (!S.t) return;
+  var a = aparato(), p = permiso(), go = function (tk2) {
+    var d = { so: a.so, nav: a.nav, inst: instalada(), perm: p, tk: tk2 || "" }, k = JSON.stringify(d);
+    if (k === estadoYa) return; estadoYa = k; api("estado", { d: d, l: S.lang }).catch(function () { estadoYa = ""; });
+  };
+  if (p === "granted") (tk ? Promise.resolve(tk) : token()).then(go, function () { go(""); }); else go("");
+}
+function activarAvisos() {
+  var r; try { r = Notification.requestPermission(); } catch (e) { r = null; }
+  return Promise.resolve(r).then(function (p) { p = p || Notification.permission; if (p === "granted") return token().then(function (tk) { estadoAparato(tk); aviso("🔔 " + t("avOn")); }); estadoAparato(); });
+}
+
+/* ---------------- pintar ---------------- */
+function pinta() {
+  document.documentElement.lang = S.lang;
+  if (!S.t || !S.v) { pintaEntrada(); return; }
+  if (!ls("fbv") && !instalada()) { pintaBienvenida(); return; }
+  var h = "";
+  if (S.tab === "hoy") h = pHoy(); else if (S.tab === "cla") h = pClases(); else if (S.tab === "av") h = pAvisos(); else if (S.tab === "mas") h = pMas();
+  if (S.tab === "chat") { pintaChat(); return; }
+  $("app").innerHTML = '<div class="esc">' + lateral() + '<div class="pant p-' + S.tab + '">' + h + "</div></div>" + nav();
+}
+/* 23/12 (2) barra lateral (solo se ve en el ordenador): logo, la familia, el menú y los hijos */
+function lateral() {
+  var nl = (S.v && S.v.chat && S.v.chat.nl) || 0, b = function (k, n, l, bd) { return '<button type="button" class="' + (S.tab === k ? "on" : "") + '" onclick="ir(\'' + k + '\')" aria-current="' + (S.tab === k ? "page" : "false") + '">' + ico(n, S.tab === k ? "#d9372c" : null, 22) + "<span>" + esc(l) + "</span>" + (bd ? '<span class="bd">' + bd + "</span>" : "") + "</button>"; };
+  var K = hijos();
+  return '<aside class="lat" aria-label="Menú"><div class="lg"><img src="logo-accent.png" alt="Accent"><span>Familias</span></div>' +
+    '<div class="fam"><b>' + esc((S.v && S.v.fam && S.v.fam.n) || "") + "</b>" + esc((S.v && S.v.yo) || "") + "</div>" +
+    '<div class="nv">' + b("hoy", "casa", t("tHoy")) + b("cla", "cal", t("tCla")) + b("chat", "chat", t("tChat"), nl || "") + b("av", "camp", t("tAv")) + b("mas", "mas", t("tMas")) + "</div>" +
+    (K.length > 1 ? "<h4>" + esc(t("tHijos") || "") + "</h4>" + K.map(function (k) { return '<button type="button" class="kid ' + (S.kid === k.id ? "on" : "") + '" onclick="S.kid=S.kid===\'' + esc(k.id) + '\'?\'\':\'' + esc(k.id) + '\';ir(\'hoy\')"><i style="background:' + esc(k.col) + '">' + esc(k.ini) + "</i>" + esc(k.n) + "</button>"; }).join("") : "") +
+    '<div class="pie">Accent English Academy</div></aside>';
+}
+function nav() {
+  var nl = (S.v && S.v.chat && S.v.chat.nl) || 0, b = function (k, n, l, bd) { return '<button type="button" class="' + (S.tab === k ? "on" : "") + '" onclick="ir(\'' + k + '\')" aria-current="' + (S.tab === k ? "page" : "false") + '">' + ico(n, null, 24) + l + (bd ? '<span class="bd">' + bd + "</span>" : "") + "</button>"; };
+  return '<nav class="bn" aria-label="Menú">' + b("hoy", "casa", t("tHoy")) + b("cla", "cal", t("tCla")) + b("chat", "chat", t("tChat"), nl || "") + b("av", "camp", t("tAv")) + b("mas", "mas", t("tMas")) + "</nav>";
+}
+function ir(k) { if (S.tab === "av" && k !== "av" && S.avTope) ls("avVisto", S.avTope); S.tab = k; if (k === "chat") cargaChat(true); if (k === "av") cargaAvisos(); pinta(); try { scrollTo(0, 0); } catch (e) {} }
+function hijos() { return (S.v && S.v.hijos) || []; }
+function kidsSel(conTodos) {
+  var L = hijos(); if (L.length < 2) return ""; var sel = conTodos ? S.kid : S.kidC, prop = conTodos ? "kid" : "kidC";
+  var h = '<div class="chips" role="group" aria-label="Hijos">';
+  if (conTodos) h += '<button type="button" class="chip solo' + (!S.kid ? " on" : "") + '" onclick="S.kid=\'\';pinta()">' + esc(t("todos")) + "</button>";
+  L.forEach(function (k) { h += '<button type="button" class="chip' + (sel === k.id ? " on" : "") + '" aria-pressed="' + (sel === k.id) + '" onclick="S.' + prop + '=\'' + esc(k.id) + '\';pinta()"><span class="av" style="background:' + esc(k.col) + '">' + esc(k.ini) + "</span>" + esc(k.n) + "</button>"; });
+  return h + "</div>";
+}
+function cabecera() {
+  var nAv = 0;
+  return '<div class="top"><div class="marca"><img src="logo-accent.png" alt="Accent"><span>Familias</span></div><button type="button" class="icob" onclick="ir(\'av\')" aria-label="' + esc(t("tAv")) + '">' + ico("camp", null, 20) + (nAv ? '<span class="dot"></span>' : "") + "</button></div>";
+}
+function enFest(f) { return ((S.v && S.v.fest) || []).some(function (x) { return f >= x.d && f <= x.h; }); }
+function sesiones(k, desde, dias) {   /* próximas clases de un hijo según su horario (sin festivos ni canceladas) */
+  var out = [], ahora = new Date(), mins = ahora.getHours() * 60 + ahora.getMinutes();
+  for (var i = 0; i <= dias; i++) {
+    var f = sumaD(desde, i), w = wd(f); if (enFest(f)) continue;
+    k.clases.forEach(function (c) { c.h.forEach(function (z) {
+      if (z.w !== w) return; if (f === hoyF() && z.f < mins) return;
+      if ((k.prox || []).some(function (p) { return p.f === f && p.c === c.id && p.t === "c"; })) return;
+      out.push({ f: f, c: c, z: z, k: k });
+    }); });
+  }
+  return out.sort(function (a, b) { return a.f.localeCompare(b.f) || a.z.i - b.z.i; });
+}
+/* 23/12 saludo según la hora (buenos días · buenas tardes · buenas noches) */
+function saludoK() { var h = new Date().getHours(); return h >= 6 && h < 14 ? "holaM" : h >= 14 && h < (S.lang === "fr" ? 18 : 21) ? "holaT" : "holaN"; }
+/* 23/12 cuenta atrás: «Faltan 25 min» si la clase empieza en menos de 3 horas */
+function faltaTxt(ini) { var n = new Date(), m = ini - (n.getHours() * 60 + n.getMinutes()); if (m <= 0 || m > 180) return ""; return t("falta2", { t: m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "") }); }
+/* 23/12 respuesta al tocar (Android; en iPhone no hace nada) */
+function vib() { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} }
+function estadoHtml(x) {
+  var M = { vino: ["ok", "#2e7d4f", "vino", "vinoD"], no: ["x", "#c62828", "no", "noD"], avisada: ["exc", "#c07a12", "avis", "avisD"], luego: ["reloj", "#245b92", "luego", "luegoD"], clase: ["reloj", "#245b92", "clase", "claseD"], pend: ["reloj", "#6f726d", "pend", "pendD"] }[x.est] || ["reloj", "#6f726d", "pend", "pendD"];
+  var d = x.est === "vino" ? t("vinoD", { p: x.por || "", h: x.hora ? t("vinoH", { h: x.hora }) : "" }) : (x.est === "luego" && faltaTxt(x.i || 0)) || t(M[3]);
+  return '<div class="est"><span class="ic' + (x.est === "vino" ? " pulso" : "") + '" style="background:' + M[1] + '">' + ico(M[0], "#fff", 15) + '</span><div><b>' + esc(t(M[2], { h: hm(x.i || 0) })) + "</b><small>" + esc(d) + "</small></div></div>";
+}
+function pHoy() {
+  var v = S.v, L = hijos().filter(function (k) { return !S.kid || k.id === S.kid; }), h = cabecera(), hoy = hoyF();
+  var apell = (v.fam.n || "").replace(/^Familia\s*/i, "");
+  h += bienvHtml(L, apell);
+  h += '<div class="in soloMov"><div class="mut" style="font-size:13px;font-weight:500">' + esc(diaTxt(hoy, true) === t("hoy") ? cap(DIAS[S.lang][new Date().getDay()]) + ", " + new Date().getDate() + " " + (S.lang === "es" || S.lang === "ca" ? "de " : "") + MESES[S.lang][new Date().getMonth()] : "") + '</div><h1>' + esc(t(saludoK(), { n: t("fam") + " " + apell })) + "</h1></div>";
+  if (S.offline) h += '<div class="mut" style="font-size:13px">📡 ' + esc(t("sinRed")) + "</div>";
+  h += '<div class="colI">' + kidsSel(true) + '<div class="heros">';
+  L.forEach(function (k, n) {
+    var hoyL = k.hoy || [];
+    if (hoyL.length) hoyL.forEach(function (x) {
+      if (x.est === "cancelada") { h += '<div class="nada in"><span class="av g" style="background:' + esc(k.col) + '">' + esc(k.ini) + '</span><div><b>' + esc(k.n + " · " + t("canc")) + '</b><div class="mut" style="font-size:13px">' + esc(x.n + " · " + t("cancD")) + "</div></div></div>"; return; }
+      h += '<div class="hero in" style="background:' + esc(k.col) + ';box-shadow:0 14px 34px ' + esc(k.col) + '47">' + ANILLOS + '<div class="et">' + esc(k.n + " · " + t("hoyT")) + '</div><div class="hora"><b>' + hm(x.i) + "</b><span>" + esc(t("a")) + " " + hm(x.f) + '</span></div><div class="det">' + esc([x.n, x.aula, x.prof].filter(Boolean).join(" · ")) + "</div>" + (x.jn ? '<div class="jnF">➕ ' + esc(t("junto", { c: x.jn })) + "</div>" : "") + estadoHtml(x) + "</div>";
+    });
+    else { var s = sesiones(k, hoy, 21)[0]; h += '<div class="nada in"><span class="av g" style="background:' + esc(k.col) + '">' + esc(k.ini) + '</span><div><b>' + esc(t("hoyN", { n: k.n })) + '</b><div class="mut" style="font-size:13px">' + esc(s ? t("prox", { d: diaTxt(s.f) + " · " + hm(s.z.i) + " · " + s.c.n }) : t("sinProx")) + '</div></div><button type="button" class="soloPc nadaB" onclick="S.kidC=\'' + esc(k.id) + '\';ir(\'cla\')">' + esc(t("accCal")) + " ›</button></div>"; }
+  });
+  h += "</div>";
+  h += accionesHtml() + '<div class="acc in soloMov"><button type="button" onclick="faltaAbre()">' + ico("menos", "#d9372c", 18) + esc(t("noViene")) + '</button><button type="button" onclick="ir(\'chat\')">' + ico("chat", "#d9372c", 18) + esc(t("escribir")) + "</button></div>";
+  h += semanaHtml(L) + "</div>";
+  var N = novedades();
+  h += '<div class="in novs" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>' + esc(t("novs")) + '</h2>' + (N.length ? '<span class="mut" style="font-size:13px">' + esc(N.length === 1 ? t("nueva1") : t("nuevas", { n: N.length })) + "</span>" : "") + "</div>";
+  h += N.length ? N.map(function (x) { return '<button type="button" class="nov" onclick="' + x.on + '"><span class="ic" style="background:' + x.bg + '">' + ico(x.ic, x.c, 20) + '</span><span style="flex:1;min-width:0"><b>' + esc(x.t) + "</b><small>" + esc(x.d) + "</small></span></button>"; }).join("") : '<div class="mut card" style="font-size:14px">' + esc(t("sinNov")) + "</div>";
+  h += sinClaseHtml() + dudaHtml() + "</div>";
+  if (S.vt) h += '<div class="mut act" style="font-size:12px;text-align:center">' + esc(t("act", { t: hace(S.vt) })) + "</div>";
+  return h;
+}
+/* 24/12 ordenador: «Esta semana» (horario de los hijos por día) y «Días sin clase» (solo se ven en pantallas grandes) */
+/* 24/12 (2) ordenador: bienvenida grande, acciones rápidas y «¿Alguna duda?» (que no quede vacío aunque haya pocos datos) */
+function resumenHoy(L) {
+  var hoy = hoyF(), fv = (S.v.fest || []).filter(function (x) { return x.d <= hoy && x.h >= hoy; })[0];
+  if (fv) { var dd = diaTxt(fv.h, true); if (S.lang !== "en") dd = dd.charAt(0).toLowerCase() + dd.slice(1); return "🎄 " + t("vacT", { n: fv.n || t("sinCl"), d: dd }); }
+  var hoyL = []; L.forEach(function (k) { (k.hoy || []).forEach(function (x) { if (x.est !== "cancelada") hoyL.push((L.length > 1 ? k.n + " " : "") + hm(x.i)); }); });
+  if (hoyL.length) return t("hoyRes", { l: hoyL.join(" · ") });
+  var px = null; L.forEach(function (k) { var z = sesiones(k, hoy, 28)[0]; if (z && (!px || z.f + hm(z.z.i) < px.s.f + hm(px.s.z.i))) px = { k: k, s: z }; });
+  return px ? t("proxRes", { l: diaTxt(px.s.f) + " · " + hm(px.s.z.i) + (L.length > 1 ? " · " + px.k.n : "") }) : "";
+}
+function bienvHtml(L, apell) {
+  var d = new Date(), fe = cap(DIAS[S.lang][d.getDay()]) + ", " + d.getDate() + " " + (S.lang === "es" || S.lang === "ca" ? "de " : "") + MESES[S.lang][d.getMonth()], r = resumenHoy(L);
+  return '<div class="bienv soloPc in">' + ANILLOS + '<div class="bvT"><div class="bvF">' + esc(fe) + '</div><h1>' + esc(t(saludoK(), { n: t("fam") + " " + apell })) + "</h1>" + (r ? '<div class="bvR">' + esc(r) + "</div>" : "") + "</div>" +
+    '<div class="bvK">' + hijos().map(function (k) { return '<span class="av" style="background:' + esc(k.col) + '" title="' + esc(k.n) + '">' + esc(k.ini) + "</span>"; }).join("") + "</div></div>";
+}
+function accionesHtml() {
+  var b = function (on, ic, ti, de) { return '<button type="button" class="tile" onclick="' + on + '"><span class="tic">' + ico(ic, "#d9372c", 20) + '</span><span><b>' + esc(ti) + "</b><small>" + esc(de) + "</small></span></button>"; };
+  return '<div class="card soloPc in accs"><h2>' + esc(t("accT")) + '</h2><div class="tiles">' + b("faltaAbre()", "menos", t("avisarNo"), t("accNoD")) + b("ir('chat')", "chat", t("accChat"), t("accChatD")) + b("ir('cla')", "cal", t("accCal"), t("accCalD")) + "</div></div>";
+}
+function dudaHtml() { return '<div class="card soloPc in duda"><b>' + esc(t("dudaT")) + "</b><p>" + esc(t("dudaD")) + '</p><button type="button" class="btn rojo" onclick="ir(\'chat\')">' + ico("chat", "#fff", 18) + esc(t("escribir")) + "</button></div>"; }
+function semanaHtml(L) {
+  var por = {}; L.forEach(function (k) { (k.clases || []).forEach(function (c) { (c.h || []).forEach(function (z) { (por[z.w] = por[z.w] || []).push({ k: k, c: c, z: z }); }); }); });
+  var ws = [1, 2, 3, 4, 5, 6, 0].filter(function (w) { return por[w]; }); if (!ws.length) return '<div class="card soloPc in sem"><h2>' + esc(t("semT")) + '</h2><div class="mut" style="font-size:14px;padding:6px 0 2px">' + esc(t("sinSem")) + "</div></div>";
+  var hoyW = new Date().getDay();
+  return '<div class="card soloPc in sem"><h2>' + esc(t("semT")) + '</h2>' + ws.map(function (w) {
+    return '<div class="semD' + (w === hoyW ? " hoy" : "") + '"><b>' + esc(cap(DIAS[S.lang][w])) + '</b><div>' + por[w].sort(function (a, b) { return a.z.i - b.z.i; }).map(function (x) {
+      return '<span class="semC"><i style="background:' + esc(x.k.col) + '"></i>' + hm(x.z.i) + "–" + hm(x.z.f) + " · " + esc(x.c.n) + (L.length > 1 ? " · " + esc(x.k.n) : "") + "</span>"; }).join("") + "</div></div>";
+  }).join("") + "</div>";
+}
+function sinClaseHtml() {
+  var hoy = hoyF(), F = (S.v.fest || []).filter(function (x) { return x.h >= hoy; }).slice(0, 4); if (!F.length) return "";
+  return '<div class="card soloPc in"><h2>' + esc(t("sinCl")) + '</h2><div class="lista" style="background:transparent;box-shadow:none">' + F.map(function (x) { return "<div><b>" + esc(x.n || "—") + '</b><div class="mut" style="font-size:13.5px">' + esc(x.d === x.h ? diaTxt(x.d, true) : diaTxt(x.d, true) + " → " + diaTxt(x.h, true)) + "</div></div>"; }).join("") + "</div></div>";
+}
+function novedades() {
+  var v = S.v, out = [], hoy = hoyF();
+  if (v.chat && v.chat.nl) out.push({ t: t("msgN"), d: t("msgD"), ic: "chat", c: "#2e7d4f", bg: "#e8f3ec", on: "ir('chat')" });
+  hijos().forEach(function (k) {
+    (k.reps || []).forEach(function (r) { if (r.f >= sumaD(hoy, -30)) out.push({ t: t("repN", { n: k.n }), d: r.clase, ic: "doc", c: "#d9372c", bg: "#fdecea", on: "ir('av')" }); });
+    (k.prox || []).slice(0, 3).forEach(function (p) { if (p.f <= sumaD(hoy, 14)) out.push({ t: p.t === "c" ? t("cancN", { n: k.n }) : (p.jn ? t("sustJ", { n: k.n, p: p.prof, c: p.jn }) : t("sustN", { n: k.n, p: p.prof })), d: t("cancND", { c: p.n, d: diaTxt(p.f) }), ic: "cal", c: "#245b92", bg: "#eef3fb", on: "ir('cla')" }); });
+  });
+  (v.fest || []).forEach(function (x) { if (x.d <= sumaD(hoy, 21) && x.h >= hoy) out.push({ t: x.d === x.h ? t("festN", { d: diaTxt(x.d) }) : (S.lang === "en" ? "From " : S.lang === "fr" ? "Du " : S.lang === "ca" ? "Del " : "Del ") + +x.d.slice(8) + "/" + +x.d.slice(5, 7) + (S.lang === "en" ? " to " : S.lang === "fr" ? " au " : S.lang === "ca" ? " al " : " al ") + +x.h.slice(8) + "/" + +x.h.slice(5, 7) + (S.lang === "en" ? ": no class" : S.lang === "fr" ? " : pas de cours" : S.lang === "ca" ? ": no hi ha classe" : ": no hay clase"), d: x.n, ic: "cal", c: "#245b92", bg: "#eef3fb", on: "ir('mas')" }); });
+  return out.slice(0, 5);
+}
+/* ---- ¿Vino a clase? ---- */
+function pClases() {
+  var L = hijos(); if (!S.kidC || !L.some(function (k) { return k.id === S.kidC; })) S.kidC = S.kid || (L[0] ? L[0].id : "");
+  var k = L.filter(function (x) { return x.id === S.kidC; })[0]; if (!k) return "<h1>" + esc(t("vinoQ")) + "</h1>";
+  var hoy = hoyF(); if (!S.mes) S.mes = hoy.slice(0, 7);
+  var mes = S.mes, y = +mes.slice(0, 4), m = +mes.slice(5, 7), dm = new Date(y, m, 0).getDate(), w0 = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+  var est = {}; (k.asis || []).forEach(function (a) { if (a.f.slice(0, 7) === mes && (!est[a.f] || a.e !== "c")) est[a.f] = a.e; });
+  var dias = Object.keys(est).filter(function (f) { return est[f] !== "c"; }), vino = dias.filter(function (f) { return est[f] === "p"; }).length;
+  var h = '<div class="top"><h1>' + esc(t("vinoQ")) + "</h1></div>" + kidsSel(false) + '<div class="c2"><div class="cA">';
+  h += '<div class="card in"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mut" style="font-size:13px">' + esc(cap(MESES[S.lang][m - 1])) + '</b>' + (dias.length && vino / dias.length >= .85 ? '<b style="font-size:13px;color:#2e7d4f">' + esc(t("muyBien")) + "</b>" : "") + "</div>";
+  h += dias.length ? '<div style="display:flex;align-items:baseline;gap:6px;margin-top:4px"><span class="jos" style="font-size:40px;line-height:1">' + vino + '</span><span class="mut" style="font-size:15px">' + esc(t("deN", { n: dias.length })) + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(vino / dias.length * 100) + '%;background:' + esc(k.col === "#d9372c" ? "#2e7d4f" : "#2e7d4f") + '"></i></div>' : '<div class="mut" style="margin-top:6px">' + esc(t("sinDatos")) + "</div>";
+  var faltas = dias.filter(function (f) { return est[f] !== "p"; }).sort().reverse();
+  if (faltas.length) h += '<div class="mut" style="font-size:12.5px;margin-top:8px">' + esc(faltas.every(function (f) { return est[f] === "av"; }) ? t(faltas.length === 1 ? "falta1" : "faltasAv") : t("faltasNo")) + "</div>";
+  h += "</div>";
+  var ini = INI[S.lang] || INI.es, cabs = S.lang === "ca" ? ["Dl", "Dt", "Dc", "Dj", "Dv", "Ds", "Dg"] : ini.split("");
+  h += '<div class="card in"><div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px"><button type="button" class="icob" style="width:40px;height:40px" onclick="cMes(-1)" aria-label="‹">' + ico("ant", null, 16) + '</button><b class="jos" style="font-size:17px">' + esc(cap(MESES[S.lang][m - 1]) + " " + y) + '</b><button type="button" class="icob" style="width:40px;height:40px" onclick="cMes(1)" aria-label="›">' + ico("sig", null, 16) + "</button></div>";
+  h += '<div class="cal">' + cabs.map(function (c) { return '<div class="h">' + c + "</div>"; }).join("");
+  for (var i = 0; i < w0; i++) h += "<div></div>";
+  for (var d = 1; d <= dm; d++) {
+    var f = mes + "-" + pad(d), e = est[f], bg = "transparent", fg = f > hoy ? "#6f726d" : "#2b2d2b", mk = "", ring = f === hoy ? "box-shadow:0 0 0 2px #fff,0 0 0 4px #2b2d2b;" : "";
+    if (e === "p") { bg = "#2e7d4f"; fg = "#fff"; mk = ico("ok", "#fff", 11); } else if (e === "av") { bg = "#fbe3c2"; fg = "#5c3200"; mk = ico("exc", "#8a4b00", 11); } else if (e === "a") { bg = "#fde1de"; fg = "#9b1c1c"; mk = ico("x", "#c62828", 10); } else if (e === "c" || enFest(f)) { bg = "#eeece6"; fg = "#6f726d"; }
+    h += '<div class="d" style="background:' + bg + ";color:" + fg + ";" + ring + '"><span>' + d + "</span>" + mk + "</div>";
+  }
+  h += '</div><div class="ley"><span><i style="background:#2e7d4f"></i>' + esc(t("lV")) + '</span><span><i style="background:#fbe3c2"></i>' + esc(t("lA")) + '</span><span><i style="background:#fde1de"></i>' + esc(t("lN")) + '</span><span><i style="background:#eeece6"></i>' + esc(t("lC")) + "</span></div></div>";
+  faltas.forEach(function (f) { var av = est[f] === "av"; h += '<div class="nada in" style="padding:10px 12px"><span style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:' + (av ? "#fbe3c2" : "#fde1de") + '">' + ico(av ? "exc" : "x", av ? "#8a4b00" : "#c62828", 16) + '</span><div style="font-size:14px"><b>' + esc(diaTxt(f, true)) + "</b> · " + esc(av ? t("lA") : t("lN")) + "</div></div>"; });
+  h += '</div><div class="cB"><button type="button" class="btn in" onclick="S.kid=\'' + esc(k.id) + '\';faltaAbre()">' + ico("cal", "#fff", 18) + esc(t("avisarNo")) + "</button>";
+  h += '<h2 style="margin-top:4px">' + esc(t("suHor")) + '</h2><div class="lista">' + (k.clases.length ? k.clases.map(function (c) { return '<div><b>' + esc(c.n) + '</b>' + (c.prof ? ' <span class="mut">· ' + esc(c.prof) + "</span>" : "") + '<div class="mut" style="font-size:13.5px">' + c.h.map(function (z) { return esc(cap(DIAS[S.lang][z.w]) + " " + hm(z.i) + "–" + hm(z.f) + (z.aula ? " · " + z.aula : "")); }).join("<br>") + "</div></div>"; }).join("") : '<div class="mut">—</div>') + "</div>";
+  h += '<h2 style="margin-top:4px">' + esc(t("camb")) + '</h2><div class="lista">' + ((k.prox || []).length ? k.prox.map(function (p) { return "<div><b>" + esc(diaTxt(p.f, true)) + '</b><div class="mut" style="font-size:13.5px">' + esc(p.n + " · " + (p.t === "c" ? t("cancD") : p.jn ? t("sustJ", { n: k.n, p: p.prof, c: p.jn }) : t("sustN", { n: k.n, p: p.prof }))) + "</div></div>"; }).join("") : '<div class="mut" style="font-size:14px">' + esc(t("sinCamb")) + "</div>") + "</div>";
+  h += "</div></div>";
+  return h;
+}
+function cMes(n) { var y = +S.mes.slice(0, 4), m = +S.mes.slice(5, 7) - 1 + n, d = new Date(y, m, 1), nm = d.getFullYear() + "-" + pad(d.getMonth() + 1); if (nm > hoyF().slice(0, 7) || nm < sumaD(hoyF(), -125).slice(0, 7)) return; S.mes = nm; pinta(); }
+/* ---- Avisos y reports ---- */
+function cargaAvisos() { api("avisos").then(function (r) { S.avs = r.l; ls("favs", JSON.stringify(r.l)); if (S.tab === "av") pinta(); }, function () {}); }
+function pAvisos() {
+  var h = '<div class="top"><h1>' + esc(t("avT")) + "</h1></div>", R = [];
+  hijos().forEach(function (k) { (k.reps || []).forEach(function (r) { R.push({ k: k, r: r }); }); });
+  var hR = "";
+  if (R.length) hR += "<h2>" + esc(t("reps")) + '</h2><div class="lista">' + R.map(function (x) { return '<div class="fila"><span class="av" style="background:' + esc(x.k.col) + '">' + esc(x.k.ini) + '</span><div style="flex:1;min-width:0"><b>' + esc(x.k.n + " · " + x.r.clase) + '</b><div class="mut" style="font-size:13px">' + esc(x.r.f.split("-").reverse().join("/")) + "</div></div>" + (x.r.pdf ? '<button type="button" class="btn sec" style="width:auto;min-height:44px;padding:0 14px;font-size:14px" onclick="abreRep(\'' + esc(x.r.k) + '\',this)">' + ico("doc", "#b42a20", 18) + esc(t("abrir")) + "</button>" : "") + "</div>"; }).join("") + "</div>";
+  if (!hR) hR = '<div class="soloPc"><h2>' + esc(t("reps")) + '</h2><div class="card mut" style="margin-top:10px">' + esc(t("sinRep")) + "</div></div>";
+  h += '<div class="c2"><div class="cA">' + "<h2>" + esc(t("novs")) + "</h2>";
+  if (!S.avs) h += '<div class="carga" style="min-height:120px"><div class="gira"></div></div>';
+  else if (!S.avs.length) h += '<div class="card mut">' + esc(t("sinAv")) + "</div>";
+  var vis = ls("avVisto") || "", tope = S.avs && S.avs.length ? S.avs.reduce(function (m, a) { return a.ts > m ? a.ts : m; }, "") : "";
+  if (S.avs && !vis && tope) { ls("avVisto", tope); vis = tope; }   /* la primera vez no se marca todo como nuevo */
+  S.avTope = tope;
+  if (!S.avs || !S.avs.length) {}
+  else h += '<div class="lista">' + S.avs.map(function (a) { var ic = /falta/.test(a.ti) ? ["exc", "#c07a12", "#fbe3c2"] : /cancel/.test(a.ti) ? ["cal", "#245b92", "#eef3fb"] : ["camp", "#d9372c", "#fdecea"]; var nv = a.ts > vis; return '<details class="aviso' + (nv ? " nv" : "") + '"><summary><span style="width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:' + ic[2] + '">' + ico(ic[0], ic[1], 18) + '</span><span style="flex:1;min-width:0"><b style="font-size:14px;display:block">' + esc(a.as) + (nv ? ' <span class="nvB">' + esc(t("nuevo")) + "</span>" : "") + '</b><small class="mut">' + esc(a.ts.slice(8, 10) + "/" + a.ts.slice(5, 7) + " " + a.ts.slice(11, 16)) + '</small></span></summary><div class="cu">' + esc(a.cu) + "</div></details>"; }).join("") + "</div>";
+  h += '</div>' + (hR ? '<div class="cB">' + hR + "</div>" : "") + "</div>";
+  return h;
+}
+function abreBlob(r) { var b = b64Blob(r.b64, r.m), u = URL.createObjectURL(b), w = window.open(u, "_blank"); if (!w) { var a = document.createElement("a"); a.href = u; a.download = r.n || "archivo"; document.body.appendChild(a); a.click(); a.remove(); } }
+function abreRep(k, b) { b.disabled = true; api("report", { k: k }, 60000).then(function (r) { b.disabled = false; abreBlob(r); }, function (e) { b.disabled = false; aviso(e.message); }); }
+function b64Blob(b64, m) { var s = atob(b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Blob([u], { type: m || "application/octet-stream" }); }
+/* ---- Más ---- */
+function pMas() {
+  var p = permiso(), h = '<div class="top"><h1>' + esc(t("masT")) + "</h1></div>";
+  var hC = "<h2>" + esc(t("calT")) + '</h2><div class="lista">' + ((S.v.fest || []).length ? S.v.fest.map(function (x) { return "<div><b>" + esc(x.n || "—") + '</b><div class="mut" style="font-size:13.5px">' + esc(x.d === x.h ? diaTxt(x.d, true) : diaTxt(x.d, true) + " → " + diaTxt(x.h, true)) + "</div></div>"; }).join("") : '<div class="mut">—</div>') + "</div>";
+  h += '<div class="c2"><div class="cA"><div class="lista">';
+  h += '<div class="fila">' + ico("camp", "#2b2d2b", 22) + '<div style="flex:1"><b>' + esc(t("avMov")) + '</b><div class="mut" style="font-size:13px">' + esc(p === "granted" ? t("avOn") : p === "denied" ? t("avBloq") : p === "noinst" ? t("iosAv") : t("avOff")) + "</div></div>" + (p === "default" ? '<button type="button" class="btn rojo" style="width:auto;min-height:44px;font-size:14px" onclick="activarAvisos().then(pinta)">' + esc(t("avAct")) + "</button>" : "") + "</div>";
+  h += '<div class="fila">' + ico("plus", "#2b2d2b", 22) + '<div style="flex:1"><b>' + esc(instalada() ? t("instOk") : t("inst")) + "</b></div>" + (!instalada() ? '<button type="button" class="btn sec" style="width:auto;min-height:44px;font-size:14px" onclick="ls(\'fbv\',null);pinta()">' + ico("sig", null, 16) + "</button>" : "") + "</div>";
+  h += '<div class="fila">' + ico("glob", "#2b2d2b", 22) + '<div style="flex:1"><b>' + esc(t("idioma")) + '</b></div><div class="seg">' + ["es", "ca", "en", "fr"].map(function (l) { return '<button type="button" class="' + (S.lang === l ? "on" : "") + '" onclick="ponLang(\'' + l + '\')">' + l.toUpperCase() + "</button>"; }).join("") + "</div></div>";
+  h += '<button type="button" class="fila" style="border:0;background:#fff;text-align:left;width:100%" onclick="salir()">' + ico("salir", "#c62828", 22) + '<b style="color:#c62828">' + esc(t("salir")) + "</b></button></div>";
+  h += '</div><div class="cB">' + hC + "</div></div>";
+  h += '<p class="mut" style="text-align:center;font-size:13px">' + esc(t("ayuda")) + "<br>" + esc((S.v.fam.n || "") + " · v" + VERSION) + "</p>";
+  return h;
+}
+function ponLang(l) { S.lang = l; ls("flang", l); document.documentElement.lang = l; estadoYa = ""; estadoAparato(); pinta(); }
+function salir() { if (!confirm(t("salirQ"))) return; api("salir").catch(function () {}); salirLocal(); S.paso = "correo"; pinta(); }
+
+/* ---------------- entrada ---------------- */
+function pintaEntrada() {
+  var h = '<div class="ent"><div class="entA"><svg width="520" height="520" viewBox="0 0 520 520" aria-hidden="true" style="position:absolute;left:-65px;top:-120px"><circle cx="260" cy="260" r="250" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="2"/><circle cx="260" cy="260" r="190" fill="none" stroke="rgba(255,255,255,.11)" stroke-width="2"/><circle cx="260" cy="260" r="130" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="2"/></svg><div class="ico"><img src="hoja-roja.png" alt="" style="width:64px;height:auto"></div><div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:4px"><img src="logo-accent-blanco.png" alt="Accent" style="height:34px;width:auto"><span class="jos" style="color:#fff;font-size:20px;letter-spacing:.5px">Familias</span></div></div><div class="pant" style="padding-bottom:30px">';
+  if (S.paso === "entrando") h += '<div class="carga" style="min-height:200px;flex-direction:column;gap:14px"><div class="gira"></div><b>' + esc(t("entrando")) + "</b></div>";
+  else if (S.paso === "codigo") h += '<div class="in"><h1 style="font-size:26px">' + esc(t("codT")) + '</h1><p class="mut" style="margin:8px 0 0">' + esc(t("codS", { e: S.mail })) + '</p></div><form onsubmit="entraCod(event)" style="display:flex;flex-direction:column;gap:12px"><label class="oc" for="fcod">' + esc(t("cod")) + '</label><input id="fcod" class="inp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="' + esc(t("cod")) + '" style="letter-spacing:6px;font-size:22px;text-align:center"><div id="ferr" class="err" role="alert">' + esc(S.msg) + '</div><button class="btn" id="fbt">' + esc(t("entrar")) + '</button></form><div style="display:flex;justify-content:space-between"><button type="button" class="lnk" onclick="S.paso=\'correo\';S.msg=\'\';pinta()">' + esc(t("otro")) + '</button><button type="button" class="lnk" onclick="pideCod()">' + esc(t("reenv")) + "</button></div>";
+  else h += '<div class="in"><h1 style="font-size:26px">' + esc(t("entT")) + '</h1><p class="mut" style="margin:8px 0 0">' + esc(t("entS")) + '</p></div><form onsubmit="pideCod(event)" style="display:flex;flex-direction:column;gap:12px"><label class="oc" for="fmail">' + esc(t("correo")) + '</label><input id="fmail" class="inp" type="email" inputmode="email" autocomplete="email" placeholder="' + esc(t("correo")) + '" value="' + esc(S.mail) + '"><div id="ferr" class="err" role="alert">' + esc(S.msg) + '</div><button class="btn" id="fbt">' + esc(t("pedir")) + '</button></form><div class="fila mut" style="font-size:13px">' + ico("escudo", "#2e7d4f", 20) + esc(t("seg")) + "</div>";
+  h += "</div></div>";
+  $("app").innerHTML = h;
+}
+function pideCod(ev) {
+  if (ev) ev.preventDefault();
+  var i = $("fmail"); if (i) S.mail = i.value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.mail)) { S.msg = t("correo") + " ✗"; pinta(); return; }
+  ls("fmail", S.mail); var b = $("fbt"); if (b) b.disabled = true;
+  api("codigo", { e: S.mail }).then(function () { S.paso = "codigo"; S.msg = ""; pinta(); setTimeout(function () { var c = $("fcod"); if (c) c.focus(); }, 60); }, function (e) { S.msg = e.message; pinta(); });
+}
+function entraCod(ev) {
+  ev.preventDefault(); var c = ($("fcod").value || "").replace(/\D/g, ""); if (c.length !== 6) { S.msg = t("cod"); pinta(); return; }
+  var a = aparato(); $("fbt").disabled = true;
+  api("entraCodigo", { e: S.mail, c: c, d: { so: a.so, nav: a.nav, inst: instalada(), perm: permiso() } }).then(entrado, function (e) { S.msg = e.message; pinta(); });
+}
+function entrado(r) { S.t = r.t; ls("ft", r.t); guardaV(r.v); S.msg = ""; S.paso = "correo"; S.tab = "hoy"; pinta(); estadoAparato(); }
+function entraInv(i) {
+  S.paso = "entrando"; pinta(); var a = aparato();
+  api("entra", { i: i, d: { so: a.so, nav: a.nav, inst: instalada(), perm: permiso() } }).then(entrado, function (e) { S.paso = "correo"; S.msg = e.message; pinta(); });
+}
+
+/* ---------------- bienvenida (ponerla en el móvil y activar avisos) ---------------- */
+function pintaBienvenida() {
+  var a = aparato(), so = S.so || (a.and ? "and" : "ios"), n = hijos().map(function (k) { return k.n; });
+  var hijosTxt = n.length > 1 ? n.slice(0, -1).join(", ") + (S.lang === "en" ? " and " : S.lang === "ca" ? " i " : S.lang === "fr" ? " et " : " y ") + n[n.length - 1] : n[0] || "";
+  var P = so === "ios" ? ["ios1", "ios2", "ios3"] : ["and1", "and2", "and3"], I = so === "ios" ? ["comp", "plus", "a"] : ["mas", "plus", "a"];
+  var h = '<div class="ent" id="bienv"><div class="entA" style="height:250px"><svg width="520" height="520" viewBox="0 0 520 520" aria-hidden="true" style="position:absolute;left:-65px;top:-130px"><circle cx="260" cy="260" r="250" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="2"/><circle cx="260" cy="260" r="190" fill="none" stroke="rgba(255,255,255,.11)" stroke-width="2"/><circle cx="260" cy="260" r="130" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="2"/></svg><div class="ico"><img src="hoja-roja.png" alt="" style="width:64px;height:auto"></div><div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:4px"><img src="logo-accent-blanco.png" alt="Accent" style="height:34px;width:auto"><span class="jos" style="color:#fff;font-size:20px;letter-spacing:.5px">Familias</span></div></div><div class="pant" style="padding-bottom:30px">';
+  h += '<div class="in"><h1 style="font-size:26px">' + esc(t("bien", { a: "Accent Familias" })) + '</h1><p class="mut" style="margin:8px 0 0">' + esc(t("bienT", { h: hijosTxt })) + "</p></div>";
+  h += '<div class="card in" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>' + esc(t("ponla")) + '</b><div class="seg"><button type="button" class="' + (so === "ios" ? "on" : "") + '" onclick="S.so=\'ios\';pinta()">iPhone</button><button type="button" class="' + (so === "and" ? "on" : "") + '" onclick="S.so=\'and\';pinta()">Android</button></div></div>';
+  P.forEach(function (k, i) { h += '<div class="paso"><b class="n">' + (i + 1) + '</b><span style="flex:1">' + t(k) + "</span>" + (I[i] === "a" ? '<img src="fam-192.png" alt="" style="width:28px;height:28px;border-radius:8px">' : ico(I[i], "#245b92", 24)) + "</div>"; });
+  if (so === "and" && instEv) h += '<button type="button" class="btn rojo" onclick="instala()">' + esc(t("instalar")) + "</button>";
+  if (so === "ios") h += '<div class="mut" style="font-size:12.5px">' + esc(t("iosAv")) + "</div>";
+  h += '</div><div class="fila mut in" style="font-size:13px">' + ico("escudo", "#2e7d4f", 20) + esc(t("seg")) + '</div><div style="margin-top:auto;display:flex;flex-direction:column;gap:6px"><button type="button" class="btn" onclick="bienListo(true)">' + esc(t("yaLa")) + '</button><button type="button" class="lnk" onclick="bienListo(false)">' + esc(t("luegoB")) + "</button></div></div></div>";
+  $("app").innerHTML = h;
+}
+function instala() { if (!instEv) return; instEv.prompt(); instEv.userChoice.then(function () { instEv = null; pinta(); }); }
+function bienListo(av) { ls("fbv", "1"); if (av && permiso() === "default") activarAvisos().then(pinta, pinta); else pinta(); }
+
+/* ---------------- «No vendrá» ---------------- */
+var fs = null;
+function faltaAbre() {
+  var L = [], hoy = hoyF(); hijos().forEach(function (k) { if (!S.kid || S.kid === k.id) sesiones(k, hoy, 14).forEach(function (s) { L.push(s); }); });
+  L.sort(function (a, b) { return a.f.localeCompare(b.f) || a.z.i - b.z.i; }); L = L.slice(0, 12); fs = { L: L, sel: 0 };
+  var h = '<div class="velo" onclick="if(event.target===this)cierra()"><div class="hoja" role="dialog" aria-modal="true" aria-label="' + esc(t("fTit")) + '"><div class="asa"></div><h2 style="margin-bottom:12px">' + esc(t("fTit")) + "</h2>";
+  if (!L.length) h += '<p class="mut">' + esc(t("fNo")) + '</p><button type="button" class="btn sec" onclick="cierra()">' + esc(t("cerrar")) + "</button>";
+  else {
+    h += '<div class="mut" style="font-size:13px;margin-bottom:8px">' + esc(t("fCuando")) + '</div><div style="display:flex;flex-direction:column;gap:8px" role="radiogroup">' + L.map(function (s, i) { return '<button type="button" role="radio" aria-checked="' + (i === 0) + '" class="opc' + (i === 0 ? " on" : "") + '" onclick="faltaSel(' + i + ',this)"><span class="av" style="background:' + esc(s.k.col) + '">' + esc(s.k.ini) + '</span><span style="flex:1"><b style="display:block">' + esc(s.k.n + " · " + diaTxt(s.f)) + '</b><span class="mut" style="font-size:13px">' + esc(hm(s.z.i) + " · " + s.c.n) + "</span></span></button>"; }).join("") + "</div>";
+    h += '<label for="fmot" class="mut" style="display:block;font-size:13px;margin:14px 0 6px">' + esc(t("fMot")) + '</label><input id="fmot" class="inp" maxlength="200"><div id="ferr2" class="err" style="margin:8px 0" role="alert"></div><button type="button" class="btn rojo" id="fenv" onclick="faltaEnvia()">' + esc(t("fEnv")) + "</button>";
+  }
+  $("capa").innerHTML = h + "</div></div>";
+}
+function faltaSel(i, b) { fs.sel = i; [].forEach.call(document.querySelectorAll(".opc"), function (x) { x.classList.remove("on"); x.setAttribute("aria-checked", "false"); }); b.classList.add("on"); b.setAttribute("aria-checked", "true"); }
+function faltaEnvia() {
+  var s = fs.L[fs.sel]; $("fenv").disabled = true;
+  api("falta", { al: s.k.id, c: s.c.id, f: s.f, m: $("fmot").value }).then(function () { cierra(); aviso("✓ " + t("fOk")); vib(); refresca(); S.chat.l = []; }, function (e) { $("fenv").disabled = false; $("ferr2").textContent = e.message; });
+}
+function cierra() { $("capa").innerHTML = ""; }
+
+/* ---------------- chat ---------------- */
+var chatT = null;
+/* 23/12: «lo nuevo desde» cuenta solo los mensajes ya guardados en la academia (los que empiezan por «m»): uno que aún se está
+   enviando o que no se pudo enviar ya no puede tapar los mensajes nuevos de la academia */
+function ultReal() { for (var i = S.chat.l.length - 1; i >= 0; i--) { var m = S.chat.l[i]; if (!m.pend && !m.err && /^m\d/.test(m.id)) return m.id; } return ""; }
+function cargaChat(leer) {
+  var ult = ultReal();
+  return api("chat", { desde: ult, leer: leer ? 1 : 0 }).then(function (r) {
+    if (ult && (r.rv || "") !== (S.chat.rv || "")) { S.chat.rv = r.rv || ""; S.chat.pin = r.pin || null; S.chat.l = S.chat.l.filter(function (m) { return m.pend || m.err; }); return cargaChat(leer); }   /* reacción o mensaje fijado: lista entera */
+    S.chat.rv = r.rv || ""; S.chat.pin = r.pin || null;
+    var ya = {}, ks = {}; S.chat.l.forEach(function (m) { ya[m.id] = 1; });
+    var nuevos = r.l.filter(function (m) { return !ya[m.id]; });
+    nuevos.forEach(function (m) { if (m.k) ks[m.k] = 1; });
+    var mios = S.chat.l.filter(function (m) { return (m.pend || m.err) && !ks[m.id]; });   /* si ya ha llegado a la academia, fuera el «enviando…» */
+    S.chat.l = S.chat.l.filter(function (m) { return !m.pend && !m.err; }).concat(nuevos).concat(mios);
+    S.chat.l = S.chat.l.slice(-150); S.chat.leA = r.leA || ""; S.chat.entA = r.entA || ""; S.chat.hor = r.horario || "";
+    ls("fchat", JSON.stringify({ l: S.chat.l.filter(function (m) { return !m.pend && !m.err; }), leA: S.chat.leA, rv: S.chat.rv, pin: S.chat.pin }));
+    if (!S.outHecho) { S.outHecho = true; outReenvia(r.l); }   /* primero lo que quedó guardado sin enviar; después se vuelve a apuntar */
+    outGuarda();
+    if (leer && S.v && S.v.chat) S.v.chat.nl = 0;
+    if (S.tab === "chat" && (nuevos.length || !$("chatL"))) pintaChat(); else if (S.tab === "chat") pintaLeidos();
+  }, function () {});
+}
+/* 23/12 como WhatsApp: ✓ enviado · ✓✓ gris, le ha llegado a la academia · ✓✓ azul, leído */
+function chk(id) { return id <= (S.chat.leA || "") ? CHK2 : id <= (S.chat.entA || "") ? CHK2G : CHK1; }
+function pintaLeidos() { [].forEach.call(document.querySelectorAll("[data-le]"), function (e) { e.innerHTML = chk(e.getAttribute("data-le")); }); }
+var CHK1 = '<svg width="13" height="11" viewBox="0 0 16 12" fill="none" stroke="#8a8d87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Enviado"><path d="M1.5 6.5 5.5 10.5 14.5 1.5"/></svg>', CHK2 = '<svg width="17" height="11" viewBox="0 0 26 16" fill="none" stroke="#245b92" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Leído"><path d="M1.5 8.5 6 13 15 3M11 12l1 1 9-10"/></svg>', CHK2G = '<svg width="17" height="11" viewBox="0 0 26 16" fill="none" stroke="#8a8d87" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Entregado"><path d="M1.5 8.5 6 13 15 3M11 12l1 1 9-10"/></svg>';
+function fDia(ts) { var f = ts.slice(0, 10); return f === hoyF() ? t("hoy") : f === sumaD(hoyF(), -1) ? t("ayer") : diaTxt(f, true); }
+function burbuja(m) {
+  var yo = m.de === "f", a = m.a, real = !m.pend && !m.err && /^m\d/.test(m.id), h = '<div class="bur ' + (yo ? "yo" : "ac") + (m.re ? " conRe" : "") + '" id="b_' + esc(m.id) + '"' + (m.err ? ' onclick="reintenta(\'' + esc(m.id) + '\')" style="opacity:.75;cursor:pointer"' : real ? ' oncontextmenu="rxAbre(event,\'' + esc(m.id) + '\');return false" ontouchstart="rxToque(event,\'' + esc(m.id) + '\')" ontouchend="clearTimeout(S.rxT)" ontouchmove="clearTimeout(S.rxT)"' : "") + ">";
+  if (yo && m.au && S.v && m.au !== S.v.yo) h += '<div class="au">' + esc(m.au.split("@")[0]) + "</div>";
+  if (a) {
+    if (/^image/.test(a.m)) h += '<img class="foto" alt="' + esc(t("foto")) + '" data-adj="' + esc(m.id) + '" data-m="' + esc(a.m) + '"' + (m.loc ? ' src="' + m.loc + '"' : "") + ' onclick="verFoto(this)">';
+    else if (/^audio/.test(a.m)) h += '<div class="voz"><button type="button" aria-label="' + esc(t("vozN")) + '" onclick="oye(this,\'' + esc(m.id) + '\',\'' + esc(a.m) + '\')">' + ico("play", "#fff", 16) + '</button><span class="pr">' + onda(m.id) + '</span><small>' + (a.d ? Math.floor(a.d / 60) + ":" + pad(a.d % 60) : "") + "</small></div>";
+    else h += '<button type="button" class="pdfC" onclick="abreAdj(\'' + esc(m.id) + '\',this)"><i>PDF</i><span style="min-width:0"><b style="font-size:13px;display:block;word-break:break-all">' + esc(a.n) + '</b><span class="mut" style="font-size:11.5px">' + (a.s ? Math.max(1, Math.round(a.s / 1024)) + " KB" : "") + "</span></span></button>";
+  }
+  if (m.t) h += "<div>" + esc(m.t) + "</div>";
+  h += '<div class="pie">' + (m.err ? '<span style="color:#c62828">' + esc(t("envNo")) + "</span>" : m.pend ? '<span class="gira" style="width:12px;height:12px;border-width:2px"></span>' : esc((m.ts || "").slice(-5))) + (yo && !m.pend && !m.err ? '<span data-le="' + esc(m.id) + '">' + chk(m.id) + "</span>" : "") + "</div>";
+  if (m.re) h += '<div class="re">' + ["a", "f"].filter(function (k) { return m.re[k]; }).map(function (k) { return esc(m.re[k]); }).join("") + "</div>";
+  return h + "</div>";
+}
+/* 23/12 reaccionar a un mensaje: mantener pulsado (o clic derecho en el ordenador) */
+var REAC = ["👍", "❤️", "😂", "😮", "🙏", "✅"];
+function rxToque(ev, id) { clearTimeout(S.rxT); var tc = ev.touches && ev.touches[0]; S.rxT = setTimeout(function () { if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} rxAbre({ clientX: tc ? tc.clientX : innerWidth / 2, clientY: tc ? tc.clientY : innerHeight / 2 }, id); }, 450); }
+function rxAbre(ev, id) {
+  if (ev.preventDefault) ev.preventDefault(); rxCierra();
+  var m = S.chat.l.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+  var mio = m.re && m.re.f, d = document.createElement("div"); d.id = "rx"; d.setAttribute("role", "menu");
+  d.innerHTML = REAC.map(function (e) { return '<button type="button" role="menuitem" class="' + (mio === e ? "on" : "") + '" onclick="reac(\'' + esc(id) + '\',\'' + e + '\')">' + e + "</button>"; }).join("");
+  document.body.appendChild(d);
+  var r = d.getBoundingClientRect(); d.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, (ev.clientX || 0) - r.width / 2)) + "px"; d.style.top = Math.max(8, (ev.clientY || 0) - r.height - 14) + "px";
+  setTimeout(function () { document.addEventListener("click", rxCierra, { once: true }); }, 0);
+}
+function rxCierra() { var d = $("rx"); if (d) d.remove(); }
+function reac(id, e) {
+  rxCierra(); var m = S.chat.l.filter(function (x) { return x.id === id; })[0]; if (!m) return; var antes = m.re ? JSON.parse(JSON.stringify(m.re)) : null;
+  m.re = m.re ? JSON.parse(JSON.stringify(m.re)) : {}; if (m.re.f === e) delete m.re.f; else m.re.f = e; if (!Object.keys(m.re).length) delete m.re; pintaChat();
+  api("reacciona", { mid: id, e: e }).then(function (r) { if (r.re) m.re = r.re; else delete m.re; pintaChat(); }, function (er) { if (antes) m.re = antes; else delete m.re; pintaChat(); aviso(er.message); });
+}
+function veA(id) { var b = $("b_" + id); if (!b) return; b.scrollIntoView({ block: "center", behavior: "smooth" }); b.classList.remove("ilu"); void b.offsetWidth; b.classList.add("ilu"); }
+function pintaChat() {
+  var L = S.chat.l, h = "", dia = "";
+  L.forEach(function (m) { var d = (m.ts || "").slice(0, 10) || hoyF(); if (d !== dia) { dia = d; h += '<div class="fch">' + esc(fDia(m.ts || hoyF())) + "</div>"; } h += burbuja(m); });
+  if (!L.length) h = '<div class="card mut" style="margin:20px 8px;text-align:center;font-size:14px">' + esc(t("chatVacio")) + "</div>";
+  var cab = '<div class="chatH"><button type="button" class="icob" style="border:0;width:40px;height:40px" onclick="ir(\'hoy\')" aria-label="' + esc(t("tHoy")) + '">' + ico("atras", null, 22) + '</button><div style="width:42px;height:42px;border-radius:50%;background:#d9372c;display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="hoja-blanca.png" alt="" style="width:24px;height:auto"></div><div style="flex:1;min-width:0"><b style="display:block;font-size:15px">' + esc(t("chatT") + " · " + ((S.v && S.v.acad) || "Accent").replace(/ Your English Academy/i, "")) + '</b><span class="mut" style="font-size:12.5px">' + esc(t("chatS")) + "</span></div></div>";
+  var hor = (S.chat.pin ? '<button type="button" class="pin" onclick="veA(\'' + esc(S.chat.pin.id) + '\')"><span aria-hidden="true">📌</span><span>' + esc(S.chat.pin.t) + '</span></button>' : "") + (S.chat.hor ? '<div class="hor">' + esc(t("chatH", { h: S.chat.hor })) + "</div>" : "");
+  var comp = S.rec ? '<div class="rec"><span class="pt"></span><b style="flex:1">' + esc(t("grab")) + ' <span id="rtm">0:00</span> <span class="mut" style="font-weight:500;font-size:13px">· ' + esc(t("max")) + '</span></b><button type="button" class="lnk" onclick="recPara(false)">' + esc(t("canc2")) + '</button><button type="button" class="redo r" onclick="recPara(true)" aria-label="' + esc(t("vozN")) + '">' + ico("env", "#fff", 20) + "</button></div>"
+    : '<div class="comp"><button type="button" class="redo g" onclick="adjMenu()" aria-label="' + esc(t("foto") + " / " + t("doc")) + '">' + ico("clip", null, 22) + '</button><label class="oc" for="ctx">' + esc(t("esc")) + '</label><textarea id="ctx" rows="1" placeholder="' + esc(t("esc")) + '" oninput="ctxIn(this)"></textarea><button type="button" id="cbt" class="redo r" onclick="cBoton()" aria-label="' + esc(t("vozN")) + '">' + ico("mic", "#fff", 20) + "</button></div>";
+  var old = $("ctx"), val = old ? old.value : "";
+  $("app").innerHTML = '<div class="esc">' + lateral() + '<div class="chatMain"><div class="chatW">' + cab + hor + '<div class="chatL" id="chatL"><div>' + h + "</div></div>" + comp + '<input type="file" id="fFoto" accept="image/*" hidden onchange="adjElige(this)"><input type="file" id="fCam" accept="image/*" capture="environment" hidden onchange="adjElige(this)"><input type="file" id="fDoc" accept="application/pdf" hidden onchange="adjElige(this)"></div></div></div>';
+  if ($("ctx")) { $("ctx").value = val; ctxIn($("ctx")); }
+  cargaFotos();
+  clearInterval(chatT); chatT = setInterval(function () { if (S.tab !== "chat") { clearInterval(chatT); return; } if (document.visibilityState === "visible") cargaChat(true); }, 8000);
+}
+function ctxIn(e) { e.style.height = "auto"; e.style.height = Math.min(120, e.scrollHeight) + "px"; var b = $("cbt"); if (!b) return; var hay = e.value.trim().length > 0; b.innerHTML = hay ? ico("env", "#fff", 20) : ico("mic", "#fff", 20); b.setAttribute("aria-label", hay ? "Enviar" : t("vozN")); }
+function cBoton() { var e = $("ctx"); if (e && e.value.trim()) envia(e.value.trim(), null); else recEmpieza(); }
+/* 23/12 envío a prueba de cortes: cada mensaje lleva su clave (k = su id provisional) y la academia nunca lo guarda dos veces.
+   Si falla la conexión, se reintenta solo (a los 3, 8 y 15 s); si aun así no sale, queda en rojo para tocar y reintentar,
+   y los de texto se guardan en el móvil y se vuelven a enviar solos la próxima vez que se abra la app. */
+function outGuarda() { ls("fout", JSON.stringify(S.chat.l.filter(function (m) { return (m.pend || m.err) && !m._adj && m.t; }).map(function (m) { return { id: m.id, t: m.t }; }))); }
+function outReenvia(serv) {
+  var l = js(ls("fout"), []); if (!Array.isArray(l) || !l.length) return;
+  var ks = {}; (serv || []).concat(S.chat.l).forEach(function (m) { if (m.k) ks[m.k] = 1; ks[m.id] = ks[m.id] || (m.pend ? 2 : 0); });
+  l.forEach(function (o) { if (o && o.id && o.t && !ks[o.id]) envia(o.t, null, null, o.id); });
+}
+function envia(txt, adj, loc, idPrev, intento) {
+  var id = idPrev || "zz" + Date.now() + Math.random().toString(36).slice(2, 6), m = { id: id, de: "f", t: txt || "", a: adj ? { n: adj.n, m: adj.m, s: adj.s, d: adj.d } : null, ts: "", pend: true, loc: loc, _adj: adj, au: S.v && S.v.yo };
+  S.chat.l = S.chat.l.filter(function (x) { return x.id !== id; }); S.chat.l.push(m); if ($("ctx") && txt && !idPrev) $("ctx").value = ""; outGuarda(); pintaChat();
+  api("envia", { x: txt || "", k: id, a: adj ? { n: adj.n, m: adj.m, b64: adj.b64, d: adj.d } : undefined }, adj ? 120000 : 30000).then(function (r) {
+    var i = S.chat.l.indexOf(m); if (i >= 0) { r.m.loc = loc; S.chat.l[i] = r.m; } if (!idPrev) vib();
+    S.chat.l = S.chat.l.filter(function (x, j) { return !(x.id === r.m.id && S.chat.l.indexOf(x) !== j); });   /* por si ya había llegado por la otra vía */
+    if (loc && r.m.a) fotoCache(r.m.id, adj.b64, adj.m);
+    outGuarda(); pintaChat();
+  }, function (e) {
+    var n = intento || 0;
+    if (!e.app && n < 3 && S.chat.l.indexOf(m) >= 0) { setTimeout(function () { if (S.chat.l.indexOf(m) >= 0) envia(txt, adj, loc, id, n + 1); }, [3000, 8000, 15000][n]); return; }
+    m.pend = false; m.err = true; outGuarda(); pintaChat(); aviso(e.message);
+  });
+}
+function reintenta(id) { var m = S.chat.l.filter(function (x) { return x.id === id; })[0]; if (!m) return; envia(m.t, m._adj, m.loc, m.id); }
+function adjMenu() {
+  $("capa").innerHTML = '<div class="velo" onclick="if(event.target===this)cierra()"><div class="hoja" role="dialog" aria-modal="true"><div class="asa"></div><div style="display:flex;flex-direction:column;gap:8px">'
+    + '<button type="button" class="opc" onclick="cierra();$(\'fCam\').click()">' + ico("foto", "#d9372c", 24) + "<b>" + esc(t("cam")) + "</b></button>"
+    + '<button type="button" class="opc" onclick="cierra();$(\'fFoto\').click()">' + ico("img", "#245b92", 24) + "<b>" + esc(t("foto")) + "</b></button>"
+    + '<button type="button" class="opc" onclick="cierra();$(\'fDoc\').click()">' + ico("doc", "#2e7d4f", 24) + "<b>" + esc(t("doc")) + "</b></button>"
+    + '<button type="button" class="lnk" onclick="cierra()">' + esc(t("canc2")) + "</button></div></div></div>";
+}
+function leeB64(blob) { return new Promise(function (ok, ko) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(",")[1] || ""); }; r.onerror = ko; r.readAsDataURL(blob); }); }
+function adjElige(inp) {
+  var f = inp.files && inp.files[0]; inp.value = ""; if (!f) return;
+  if (f.size > 10 * 1024 * 1024 && !/^image/.test(f.type)) { aviso(t("grande")); return; }
+  if (/^image/.test(f.type)) {
+    reduce(f).then(function (b) { return leeB64(b).then(function (b64) { envia($("ctx") ? $("ctx").value.trim() : "", { n: (f.name || "foto").replace(/\.[^.]+$/, "") + ".jpg", m: b.type || "image/jpeg", s: b.size, b64: b64 }, URL.createObjectURL(b)); }); }).catch(function () { aviso(t("error")); });
+  } else if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) {
+    leeB64(f).then(function (b64) { envia($("ctx") ? $("ctx").value.trim() : "", { n: f.name, m: "application/pdf", s: f.size, b64: b64 }); });
+  } else aviso(t("error"));
+}
+/* las fotos se reducen en el móvil (lado largo 1600 px, JPEG): suben en un momento y ocupan poco */
+function reduce(f) {
+  return new Promise(function (ok, ko) {
+    var u = URL.createObjectURL(f), im = new Image();
+    im.onload = function () { var k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(function (b) { b ? ok(b) : (f.size <= 10485760 ? ok(f) : ko(new Error("big"))); }, "image/jpeg", 0.82); };
+    im.onerror = function () { URL.revokeObjectURL(u); f.size <= 10485760 && /jpe?g|png|webp|heic|heif|gif/.test(f.type) ? ok(f) : ko(new Error("img")); };
+    im.src = u;
+  });
+}
+/* archivos del chat: se piden una vez y se guardan en el móvil */
+function fotoCache(id, b64, m) { try { caches.open("fam-adj").then(function (c) { c.put("/adj/" + id, new Response(b64Blob(b64, m))); }); } catch (e) {} }
+function adjBlob(id, m) {
+  var red = function () { return api("adjunto", { id: id }, 90000).then(function (r) { fotoCache(id, r.b64, r.m); return b64Blob(r.b64, r.m); }); };
+  if (!window.caches) return red();
+  return caches.open("fam-adj").then(function (c) { return c.match("/adj/" + id).then(function (r) { return r ? r.blob() : red(); }); }, red);
+}
+function cargaFotos() { [].forEach.call(document.querySelectorAll("img[data-adj]"), function (im) { if (im.src) return; var id = im.getAttribute("data-adj"); if (S.fotoURL[id]) { im.src = S.fotoURL[id]; return; } if (/^zz/.test(id)) return; adjBlob(id, im.getAttribute("data-m")).then(function (b) { S.fotoURL[id] = URL.createObjectURL(b); im.src = S.fotoURL[id]; }, function () {}); }); }
+function verFoto(im) { if (!im.src) return; $("capa").innerHTML = '<div class="velo" style="align-items:center;background:rgba(0,0,0,.88)" onclick="cierra()"><img src="' + im.src + '" alt="" style="max-width:100%;max-height:92vh;border-radius:8px"></div>'; }
+function abreAdj(id, b) { b.disabled = true; adjBlob(id).then(function (bl) { b.disabled = false; var u = URL.createObjectURL(bl); if (!window.open(u, "_blank")) location.href = u; }, function (e) { b.disabled = false; aviso(e.message); }); }
+var audio = null;
+/* forma de onda de cada nota de voz (siempre la misma para el mismo mensaje) */
+function onda(id) { var h = 0, s = String(id), o = ""; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; for (var j = 0; j < 26; j++) { h = (h * 1103515245 + 12345) >>> 0; var a = 6 + (h % 22), c = Math.sin(j / 25 * Math.PI) * .6 + .4; o += '<span style="height:' + Math.round(a * c + 4) + 'px"></span>'; } return o; }
+function oye(b, id, m) {
+  if (audio && audio._b === b) { if (audio.paused) audio.play(); else audio.pause(); return; }
+  if (audio) { audio.pause(); audio._b.innerHTML = ico("play", "#fff", 16); }
+  b.disabled = true;
+  adjBlob(id, m).then(function (bl) {
+    b.disabled = false; audio = new Audio(URL.createObjectURL(bl)); audio._b = b; var bars = b.parentNode.querySelectorAll(".pr span");
+    audio.ontimeupdate = function () { if (!audio.duration) return; var k = Math.round(audio.currentTime / audio.duration * bars.length); [].forEach.call(bars, function (x, i) { x.classList.toggle("on", i < k); }); };
+    audio.onplay = function () { b.innerHTML = ico("pausa", "#fff", 16); }; audio.onpause = audio.onended = function () { b.innerHTML = ico("play", "#fff", 16); };
+    audio.play().catch(function () { aviso(t("error")); });
+  }, function (e) { b.disabled = false; aviso(e.message); });
+}
+/* notas de voz: se graban comprimidas en el móvil (como WhatsApp); un minuto ocupa unos 200 KB */
+function recEmpieza() {
+  if (!navigator.mediaDevices || !window.MediaRecorder) { aviso(t("sinMic")); return; }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+    var tipo = ["audio/mp4", "audio/aac", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"].filter(function (x) { try { return MediaRecorder.isTypeSupported(x); } catch (e) { return false; } })[0] || "";
+    var mr = new MediaRecorder(st, tipo ? { mimeType: tipo, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 }), trozos = [];
+    mr.ondataavailable = function (e) { if (e.data && e.data.size) trozos.push(e.data); };
+    S.rec = { mr: mr, st: st, t0: Date.now(), trozos: trozos, tipo: tipo };
+    mr.start(1000); pintaChat();
+    S.rec.tm = setInterval(function () { var s = Math.round((Date.now() - S.rec.t0) / 1000); if ($("rtm")) $("rtm").textContent = Math.floor(s / 60) + ":" + pad(s % 60); if (s >= 120) recPara(true); }, 500);
+  }, function () { aviso(t("sinMic")); });
+}
+function recPara(enviar) {
+  var R = S.rec; if (!R) return; S.rec = null; clearInterval(R.tm);
+  R.mr.onstop = function () {
+    R.st.getTracks().forEach(function (x) { x.stop(); }); pintaChat();
+    if (!enviar || !R.trozos.length) return;
+    var d = Math.max(1, Math.round((Date.now() - R.t0) / 1000)), tipo = (R.mr.mimeType || R.tipo || "audio/mp4").split(";")[0], b = new Blob(R.trozos, { type: tipo });
+    leeB64(b).then(function (b64) { envia("", { n: "nota-de-voz", m: tipo, s: b.size, b64: b64, d: d }); });
+  };
+  try { R.mr.stop(); } catch (e) { pintaChat(); }
+}
+
+/* ---------------- arranque ---------------- */
+(function () {
+  var q = /[?&]i=(fi_[a-f0-9]{40})/.exec(location.search), irA = /[?&]ir=(\w+)/.exec(location.search);
+  if (q || irA) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+  if (irA && /^(hoy|chat|av|cla)$/.test(irA[1])) S.tab = irA[1];
+  if (q && !S.t) { entraInv(q[1]); return; }
+  if (q && S.t) { /* ya tenía sesión: el enlace no hace falta */ }
+  pinta();
+  if (S.t) { refresca(); if (S.tab === "chat") cargaChat(true); }
+  if ("serviceWorker" in navigator) {
+    /* 24/12 si mientras está abierta llega una versión nueva de la app, se recarga sola una vez (salvo si estás escribiendo) */
+    var swHabia = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (!swHabia || window.swRecarga) return; var a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.value) return; window.swRecarga = 1; location.reload(); });
+    sw().catch(function () {});
+    navigator.serviceWorker.addEventListener("message", function (ev) { var m = ev.data || {}; if (m.accent !== "fam") return; if (m.ir === "chat") ir("chat"); else { refresca(); if (S.tab === "chat") cargaChat(true); } });
+  }
+  window.addEventListener("online", function () { if (S.t) { S.outHecho = false; cargaChat(S.tab === "chat"); } });   /* vuelve la conexión: sale lo que se quedó sin enviar */
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && S.t) { if (Date.now() - S.vt > 30000) refresca(); if (S.tab === "chat") cargaChat(true); } });
+})();
 </script>
 </body>
 </html>
