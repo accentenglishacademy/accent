@@ -1,7 +1,7 @@
 /* Accent Familias · cartero (Autia Consulting, 22/12/2026).
    1) Guarda la app en el móvil: se abre al instante, también sin cobertura (después se pone al día sola).
    2) Recibe los avisos aunque la app esté cerrada y SIEMPRE los enseña (si no, el iPhone deja de mandarlos). */
-var V = "fam-2026-12-24.3", BASE = ["./", "index.html", "manifest.webmanifest", "fam-192.png", "fam-180.png", "logo-accent.png", "logo-accent-blanco.png", "hoja-roja.png", "hoja-blanca.png"];
+var V = "fam-2026-12-24.4", BASE = ["./", "index.html", "manifest.webmanifest", "fam-192.png", "fam-180.png", "logo-accent.png", "logo-accent-blanco.png", "hoja-roja.png", "hoja-blanca.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(BASE.map(function (u) { return new Request(u, { cache: "reload" }); })); }).catch(function () {})); self.skipWaiting(); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (l) { return Promise.all(l.filter(function (k) { return /^fam-\d/.test(k) && k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {
