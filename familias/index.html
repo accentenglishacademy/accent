@@ -362,7 +362,7 @@ details.aviso .cu{white-space:pre-wrap;font-size:14px;margin-top:10px;color:#3d4
 var URL_APP = "https://script.google.com/macros/s/AKfycbwSVy9a11JUh5aFTv4PNQaa2w7a2TxpjStM4EzlBTtHv8SNwJUduHHjh1EmVwtqRoMuxw/exec";
 /* ⇧⇧⇧ ================================================================================ */
 var FIREBASE = { apiKey: "AIzaSyALf1io-yHdPg1jnN6H1WNlRYz-5GZGb20", authDomain: "accent-avisos.firebaseapp.com", projectId: "accent-avisos", storageBucket: "accent-avisos.firebasestorage.app", messagingSenderId: "713539729836", appId: "1:713539729836:web:93b38448223415dbb0a209" };
-var VAPID = "BEVPn2l-GeZKa_c0chN7FTD8X4SfiUBYtia3KwZishLAEnBEz6FCv_qOXS5USpSlwyAdqczsiZMBxjhzIFwza_c", FB_VER = "10.12.2", VERSION = "2026-12-25.1";
+var VAPID = "BEVPn2l-GeZKa_c0chN7FTD8X4SfiUBYtia3KwZishLAEnBEz6FCv_qOXS5USpSlwyAdqczsiZMBxjhzIFwza_c", FB_VER = "10.12.2", VERSION = "2026-12-25.2";
 
 /* ---------------- textos (castellano, catalán, inglés y francés) ---------------- */
 var TX = {
@@ -635,8 +635,11 @@ function semanaHtml(L) {
   }).join("") + "</div>";
 }
 /* 24/12 tocar un día sin clase: qué es, desde cuándo hasta cuándo y cuándo se vuelve (con la hora de cada hijo) */
+function festK(x) { return x.d + "|" + x.h + "|" + (x.n || ""); }   /* si la academia cambia las fechas, vuelve a salir como nuevo */
+function festVistos() { var a = js(ls("festVisto"), []); return Array.isArray(a) ? a : []; }
 function festAbre(ix) {
   var x = (S.v.fest || [])[ix]; if (!x) return; var vuelta = null;
+  var fv = festVistos(), k = festK(x); if (fv.indexOf(k) < 0) { fv = fv.filter(function (y) { return y.split("|")[1] >= hoyF(); }); fv.push(k); ls("festVisto", JSON.stringify(fv.slice(-30))); S.festRep = true; }
   hijos().forEach(function (k) { var z = sesiones(k, sumaD(x.h, 1), 40)[0]; if (z && (!vuelta || z.f < vuelta.f || (z.f === vuelta.f && z.z.i < vuelta.i))) vuelta = { f: z.f, i: z.z.i, k: k, c: z.c }; });
   var ot = (S.v.fest || []).filter(function (y, j) { return j !== ix && y.h >= hoyF(); }).slice(0, 3), rango = x.d === x.h ? diaTxt(x.d, true) : diaTxt(x.d, true) + " → " + diaTxt(x.h, true);
   $("capa").innerHTML = '<div class="velo" onclick="if(event.target===this)cierra()"><div class="hoja" role="dialog" aria-modal="true" aria-label="' + esc(x.n || t("festNo")) + '"><div class="asa"></div>' +
@@ -656,7 +659,8 @@ function novedades() {
     (k.reps || []).forEach(function (r) { if (r.f >= sumaD(hoy, -30)) out.push({ t: t("repN", { n: k.n }), d: r.clase, ic: "doc", c: "#d9372c", bg: "#fdecea", on: "ir('av')" }); });
     (k.prox || []).slice(0, 3).forEach(function (p) { if (p.f <= sumaD(hoy, 14)) out.push({ t: p.t === "c" ? t("cancN", { n: k.n }) : (p.jn ? t("sustJ", { n: k.n, p: p.prof, c: p.jn }) : t("sustN", { n: k.n, p: p.prof })), d: t("cancND", { c: p.n, d: diaTxt(p.f) }), ic: "cal", c: "#245b92", bg: "#eef3fb", on: "ir('cla')" }); });
   });
-  (v.fest || []).forEach(function (x, ix) { if (x.d <= sumaD(hoy, 21) && x.h >= hoy) out.push({ t: x.d === x.h ? t("festN", { d: diaTxt(x.d) }) : (S.lang === "en" ? "From " : S.lang === "fr" ? "Du " : S.lang === "ca" ? "Del " : "Del ") + +x.d.slice(8) + "/" + +x.d.slice(5, 7) + (S.lang === "en" ? " to " : S.lang === "fr" ? " au " : S.lang === "ca" ? " al " : " al ") + +x.h.slice(8) + "/" + +x.h.slice(5, 7) + (S.lang === "en" ? ": no class" : S.lang === "fr" ? " : pas de cours" : S.lang === "ca" ? ": no hi ha classe" : ": no hay clase"), d: x.n, ic: "cal", c: "#245b92", bg: "#eef3fb", on: "festAbre(" + ix + ")" }); });
+  var fv = festVistos();   /* 25/12 un día sin clase sale en Novedades hasta que la familia lo abre (luego sigue en la bienvenida y en Clases) */
+  (v.fest || []).forEach(function (x, ix) { if (x.d <= sumaD(hoy, 21) && x.h >= hoy && fv.indexOf(festK(x)) < 0) out.push({ t: x.d === x.h ? t("festN", { d: diaTxt(x.d) }) : (S.lang === "en" ? "From " : S.lang === "fr" ? "Du " : S.lang === "ca" ? "Del " : "Del ") + +x.d.slice(8) + "/" + +x.d.slice(5, 7) + (S.lang === "en" ? " to " : S.lang === "fr" ? " au " : S.lang === "ca" ? " al " : " al ") + +x.h.slice(8) + "/" + +x.h.slice(5, 7) + (S.lang === "en" ? ": no class" : S.lang === "fr" ? " : pas de cours" : S.lang === "ca" ? ": no hi ha classe" : ": no hay clase"), d: x.n, ic: "cal", c: "#245b92", bg: "#eef3fb", on: "festAbre(" + ix + ")" }); });
   return out.slice(0, 5);
 }
 /* ---- ¿Vino a clase? ---- */
@@ -825,7 +829,7 @@ function faltaEnvia() {
   var s = fs.L[fs.sel]; $("fenv").disabled = true;
   api("falta", { al: s.k.id, c: s.c.id, f: s.f, m: $("fmot").value }).then(function () { cierra(); aviso("✓ " + t("fOk")); vib(); refresca(); S.chat.l = []; }, function (e) { $("fenv").disabled = false; $("ferr2").textContent = e.message; });
 }
-function cierra() { $("capa").innerHTML = ""; }
+function cierra() { $("capa").innerHTML = ""; if (S.festRep) { S.festRep = false; pinta(); } }
 
 /* ---------------- chat ---------------- */
 var chatT = null;
