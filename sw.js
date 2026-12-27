@@ -1,4 +1,4 @@
-/* Accent · avisos al móvil (Autia Consulting).
+/* Accent · avisos al móvil.
    Recibe los avisos aunque la app esté cerrada y SIEMPRE los enseña en pantalla
    (si un aviso no se enseña, el iPhone acaba cortando los avisos de la app). */
 self.addEventListener("install", function () { self.skipWaiting(); });
