@@ -79,26 +79,26 @@
       p_ios: "Ajustes del iPhone → Notificaciones → Accent → activa «Permitir notificaciones». Luego vuelve a abrir la app.",
       p_and: "Mantén pulsado el icono de Accent → Información de la app → Notificaciones → actívalas. Luego vuelve a abrir la app.",
       p_pc: "Pulsa el icono a la izquierda de la dirección (el candado o los ajustes) → Notificaciones → Permitir. Luego recarga la página.",
-      i_saf: "En Safari: toca Compartir (el cuadrado con la flecha) → «Añadir a pantalla de inicio» → Añadir. Luego abre la app desde ese icono.",
-      i_otro: "Toca el menú (☰ o ⋯) → Compartir → «Añadir a pantalla de inicio» → Añadir. Si no sale, ábrela en Safari. Luego abre la app desde ese icono.", cerrar: "Cerrar" },
+      i_saf: "En Safari: toca las 3 rayitas → Compartir → abajo a la derecha, «Ver más» → baja y elige «Añadir a la pantalla de inicio» → Añadir. (Si no ves las 3 rayitas, toca directamente Compartir.) Luego abre la app desde ese icono.",
+      i_otro: "Toca el menú (☰ o ⋯) → Compartir → «Ver más» → «Añadir a la pantalla de inicio» → Añadir. Si no sale, ábrela en Safari. Luego abre la app desde ese icono.", cerrar: "Cerrar" },
     en: { pedir: "🔔 Turn on the academy notifications", activar: "Turn on", bloq: "🔕 Notifications are blocked.", como: "How to turn them on", noinst: "📲 To get notifications, add the app to your home screen.", ver: "How",
       p_ios: "iPhone Settings → Notifications → Accent → turn on “Allow Notifications”. Then open the app again.",
       p_and: "Press and hold the Accent icon → App info → Notifications → turn them on. Then open the app again.",
       p_pc: "Click the icon to the left of the address (padlock or settings) → Notifications → Allow. Then reload the page.",
-      i_saf: "In Safari: tap Share (the square with the arrow) → “Add to Home Screen” → Add. Then open the app from that icon.",
-      i_otro: "Tap the menu (☰ or ⋯) → Share → “Add to Home Screen” → Add. If it isn't there, open it in Safari. Then open the app from that icon.", cerrar: "Close" },
+      i_saf: "In Safari: tap the 3 lines → Share → bottom right, “View More” → scroll down and choose “Add to Home Screen” → Add. (If you can’t see the 3 lines, tap Share directly.) Then open the app from that icon.",
+      i_otro: "Tap the menu (☰ or ⋯) → Share → “View More” → “Add to Home Screen” → Add. If it isn't there, open it in Safari. Then open the app from that icon.", cerrar: "Close" },
     fr: { pedir: "🔔 Active les notifications de l’académie", activar: "Activer", bloq: "🔕 Les notifications sont bloquées.", como: "Comment les activer", noinst: "📲 Pour recevoir les notifications, ajoute l’app à l’écran d’accueil.", ver: "Comment",
       p_ios: "Réglages de l’iPhone → Notifications → Accent → active « Autoriser les notifications ». Puis rouvre l’app.",
       p_and: "Appuie longuement sur l’icône Accent → Infos sur l’app → Notifications → active-les. Puis rouvre l’app.",
       p_pc: "Clique sur l’icône à gauche de l’adresse (cadenas ou réglages) → Notifications → Autoriser. Puis recharge la page.",
-      i_saf: "Dans Safari : touche Partager (le carré avec la flèche) → « Sur l’écran d’accueil » → Ajouter. Puis ouvre l’app depuis cette icône.",
-      i_otro: "Touche le menu (☰ ou ⋯) → Partager → « Sur l’écran d’accueil » → Ajouter. Sinon, ouvre-la dans Safari. Puis ouvre l’app depuis cette icône.", cerrar: "Fermer" },
+      i_saf: "Dans Safari : touche les 3 traits → Partager → en bas à droite, « Plus » → descends et choisis « Sur l’écran d’accueil » → Ajouter. (Si tu ne vois pas les 3 traits, touche directement Partager.) Puis ouvre l’app depuis cette icône.",
+      i_otro: "Touche le menu (☰ ou ⋯) → Partager → « Plus » → « Sur l’écran d’accueil » → Ajouter. Sinon, ouvre-la dans Safari. Puis ouvre l’app depuis cette icône.", cerrar: "Fermer" },
     ca: { pedir: "🔔 Activa els avisos de l’acadèmia", activar: "Activar", bloq: "🔕 Tens els avisos bloquejats.", como: "Com activar-los", noinst: "📲 Per rebre avisos, afegeix l’app a la pantalla d’inici.", ver: "Com",
       p_ios: "Configuració de l’iPhone → Notificacions → Accent → activa «Permetre notificacions». Després torna a obrir l’app.",
       p_and: "Mantén premuda la icona d’Accent → Informació de l’app → Notificacions → activa-les. Després torna a obrir l’app.",
       p_pc: "Prem la icona a l’esquerra de l’adreça (el cadenat o la configuració) → Notificacions → Permetre. Després recarrega la pàgina.",
-      i_saf: "A Safari: toca Compartir (el quadrat amb la fletxa) → «Afegir a la pantalla d’inici» → Afegir. Després obre l’app des d’aquesta icona.",
-      i_otro: "Toca el menú (☰ o ⋯) → Compartir → «Afegir a la pantalla d’inici» → Afegir. Si no surt, obre-la a Safari. Després obre l’app des d’aquesta icona.", cerrar: "Tancar" }
+      i_saf: "A Safari: toca les 3 ratlletes → Compartir → a baix a la dreta, «Veure’n més» → baixa i tria «Afegir a la pantalla d’inici» → Afegir. (Si no veus les 3 ratlletes, toca directament Compartir.) Després obre l’app des d’aquesta icona.",
+      i_otro: "Toca el menú (☰ o ⋯) → Compartir → «Veure’n més» → «Afegir a la pantalla d’inici» → Afegir. Si no surt, obre-la a Safari. Després obre l’app des d’aquesta icona.", cerrar: "Tancar" }
   };
   function tx(k) { return (T[AV.lang] || T.es)[k]; }
   function aparato() {
@@ -177,12 +177,19 @@
     else if (p === "denied") { tarjeta("bloq"); estado("denied"); }
     else { tarjeta("pedir"); estado("default"); }
   }
+  function cierraAvisos(tag, pre) { try { if (!("serviceWorker" in navigator)) return; navigator.serviceWorker.getRegistration().then(function (r) { if (!r || !r.getNotifications) return; return r.getNotifications(tag ? { tag: tag } : {}).then(function (l) { l.forEach(function (n) { if (!pre || String(n.tag || "").indexOf(pre) === 0) n.close(); }); }); }).catch(function () {}); } catch (e) {} }
+  function icono(n) { try { if (!navigator.setAppBadge) return; if (n > 0) navigator.setAppBadge(Math.min(n, 999)).catch(function () {}); else navigator.clearAppBadge().catch(function () {}); } catch (e) {} }
   /* la app avisa cuando alguien entra («hola», con su idioma) o sale */
   window.addEventListener("message", function (ev) {
     if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(ev.origin)) return;
     var m = ev.data; if (!m || m.accent !== "av") return;
     if (m.op === "hola") { AV.dentro = true; AV.lang = T[m.lang] ? m.lang : "es"; mira(); irPendiente(); }
-    if (m.op === "salir") { AV.dentro = false; tarjeta(null); }
+    if (m.op === "salir") { AV.dentro = false; tarjeta(null); icono(0); }
+    /* 27/12 el numerito rojo del icono de la app (iPhone): los mensajes de Chats sin leer de administración */
+    if (m.op === "badge") icono(+m.n || 0);
+    /* 27/12 al leer una conversación, su aviso se quita de las notificaciones del móvil (como WhatsApp) */
+    if (m.op === "leido" && typeof m.tag === "string" && m.tag.length <= 80) cierraAvisos(m.tag);
+    if (m.op === "leido" && typeof m.pre === "string" && /^[0-9a-z-]{1,20}$/i.test(m.pre)) cierraAvisos("", m.pre);
     if (m.op === "recarga") { location.reload(); }
     /* entrada rápida de los profes: la clave se guarda en este móvil (aquí, fuera de Google) y se le da a la app al abrir */
     if (m.op === "clave" && typeof m.k === "string" && m.k && m.k.length <= 80) { try { localStorage.setItem("accK", m.k); } catch (e) {} }
@@ -193,7 +200,7 @@
   AV.ir = null;
   (function () { var q = /[?&]ir=([^&]*)/.exec(location.search); if (!q) return; var p = decodeURIComponent(q[1]).split("|"); AV.ir = { tipo: p[0] || "", tag: p.slice(1).join("|") }; try { history.replaceState(null, "", location.pathname); } catch (e) {} })();
   function irPendiente() { if (AV.ir && AV.dentro) { var x = AV.ir; AV.ir = null; setTimeout(function () { aApp({ op: "ir", tipo: x.tipo, tag: x.tag }); }, 300); } }
-  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (ev) { var m = ev.data; if (!m || m.accent !== "ir") return; AV.ir = { tipo: String(m.tipo || ""), tag: String(m.tag || "") }; irPendiente(); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (ev) { var m = ev.data; if (m && m.accent === "push" && AV.dentro) { aApp({ op: "push", tipo: String(m.tipo || ""), tag: String(m.tag || "") }); return; } if (!m || m.accent !== "ir") return; AV.ir = { tipo: String(m.tipo || ""), tag: String(m.tag || "") }; irPendiente(); });
   /* si vuelve a la app después de cambiar el permiso en Ajustes, se mira otra vez */
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && AV.dentro) mira(); });
 </script>

@@ -9,8 +9,14 @@ self.addEventListener("push", function (e) {
   var tag = d.tag ? String(d.tag) : undefined;
   var ir = { tipo: String(d.tipo || ""), tag: String(d.tag || "") };
   var acu = { dv: String(d.dv || ""), ac: String(d.ac || "") };
+  /* 27/12 el numerito del icono (iPhone): los avisos de administración traen cuántos mensajes de Chats hay sin leer */
+  var pb = Promise.resolve();
+  if (d.bd !== undefined && d.bd !== "" && self.navigator && self.navigator.setAppBadge) { var nb = parseInt(d.bd, 10) || 0; try { pb = (nb > 0 ? self.navigator.setAppBadge(Math.min(nb, 999)) : self.navigator.clearAppBadge()).catch(function () {}); } catch (x) {} }
+  e.waitUntil(pb);
   e.waitUntil(self.registration.showNotification(d.t || "Accent", { body: d.b || "", icon: "accent-192.png", tag: tag, renotify: !!tag, data: { url: "./?ir=" + encodeURIComponent(ir.tipo + "|" + ir.tag), ir: ir, acu: acu } })
-    .then(function () { return acuse(acu, "mostrado", ir.tag); }));
+    .then(function () { return acuse(acu, "mostrado", ir.tag); })
+    .then(function () { return self.clients.matchAll({ type: "window" }); })
+    .then(function (l) { (l || []).forEach(function (c) { try { c.postMessage({ accent: "push", tipo: ir.tipo, tag: ir.tag }); } catch (x) {} }); }));   /* 27/12 la app abierta se pone al día al momento (Chats y su numerito) */
 });
 /* le dice a la app que el aviso ha salido en pantalla (o que lo han tocado): así administración sabe si a cada uno le llegan */
 function acuse(acu, ev, tag) {
