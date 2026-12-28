@@ -194,7 +194,10 @@
     /* entrada rápida de los profes: la clave se guarda en este móvil (aquí, fuera de Google) y se le da a la app al abrir */
     if (m.op === "clave" && typeof m.k === "string" && m.k && m.k.length <= 80) { try { localStorage.setItem("accK", m.k); } catch (e) {} }
     if (m.op === "olvida") { try { localStorage.removeItem("accK"); } catch (e) {} }
-    if (m.op === "dame") { var k = ""; try { k = localStorage.getItem("accK") || ""; } catch (e) {} if (k) aApp({ op: "clave", k: k }); }   /* hay versión nueva de la app: se recarga todo (la sesión de administración se mantiene) */
+    if (m.op === "dame") { var k = ""; try { k = localStorage.getItem("accK") || ""; } catch (e) {} if (k) aApp({ op: "clave", k: k }); }
+    /* 28/12 «visto hoy» del resumen del día y del cierre: dentro de Google el móvil no lo guarda entre una apertura y otra; se guarda aquí */
+    if (m.op === "marca" && /^(brf|cie)\|[^<>"']{1,60}$/.test(String(m.k || "")) && /^\d{4}-\d{2}-\d{2}$/.test(String(m.v || ""))) { try { localStorage.setItem("accM:" + m.k, m.v); } catch (e) {} }
+    if (m.op === "marcas") { var mm = {}; try { for (var i = 0; i < localStorage.length; i++) { var kk = localStorage.key(i); if (kk && kk.indexOf("accM:") === 0) mm[kk.slice(5)] = localStorage.getItem(kk); } } catch (e) {} aApp({ op: "marcas", m: mm }); }   /* hay versión nueva de la app: se recarga todo (la sesión de administración se mantiene) */
   });
   /* al tocar un aviso: ir justo a lo que avisa. Si la app estaba cerrada llega en la dirección (?ir=...); si estaba abierta, lo manda el cartero (sw.js) */
   AV.ir = null;
