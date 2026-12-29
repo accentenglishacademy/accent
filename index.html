@@ -74,6 +74,7 @@
   var VAPID = "BEVPn2l-GeZKa_c0chN7FTD8X4SfiUBYtia3KwZishLAEnBEz6FCv_qOXS5USpSlwyAdqczsiZMBxjhzIFwza_c";
   var FB_VER = "10.12.2";
   var AV = { lang: "es", dentro: false, cerrada: false, token: "" };
+  AV.velOc = document.hidden ? 1 : 0; document.addEventListener("visibilitychange", function () { if (document.hidden) AV.velOc = 1; });
   var T = {
     es: { pedir: "🔔 Activa los avisos de la academia", activar: "Activar", bloq: "🔕 Tienes los avisos bloqueados.", como: "Cómo activarlos", noinst: "📲 Para recibir avisos, añade la app a la pantalla de inicio.", ver: "Cómo",
       p_ios: "Ajustes del iPhone → Notificaciones → Accent → activa «Permitir notificaciones». Luego vuelve a abrir la app.",
@@ -191,6 +192,8 @@
     if (m.op === "leido" && typeof m.tag === "string" && m.tag.length <= 80) cierraAvisos(m.tag);
     if (m.op === "leido" && typeof m.pre === "string" && /^[0-9a-z-]{1,20}$/i.test(m.pre)) cierraAvisos("", m.pre);
     if (m.op === "recarga") { location.reload(); }
+    /* 29/12 medidor de velocidad: cuánto ha tardado en abrirse desde que se tocó el icono (una vez por apertura y solo si ha estado delante todo el rato; solo el número) */
+    if (m.op === "velT" && !AV.velT) { AV.velT = 1; if (!AV.velOc && window.performance) aApp({ op: "velT", t: Math.round(performance.now()) }); }
     /* entrada rápida de los profes: la clave se guarda en este móvil (aquí, fuera de Google) y se le da a la app al abrir */
     if (m.op === "clave" && typeof m.k === "string" && m.k && m.k.length <= 80) { try { localStorage.setItem("accK", m.k); } catch (e) {} }
     if (m.op === "olvida") { try { localStorage.removeItem("accK"); } catch (e) {} }
