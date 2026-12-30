@@ -559,7 +559,7 @@ html:not(.kbd) :where(button,a,summary,[role=button],[role=tab],[role=option],[r
 var URL_APP = "https://script.google.com/macros/s/AKfycbwSVy9a11JUh5aFTv4PNQaa2w7a2TxpjStM4EzlBTtHv8SNwJUduHHjh1EmVwtqRoMuxw/exec";
 /* ⇧⇧⇧ ================================================================================ */
 var FIREBASE = { apiKey: "AIzaSyALf1io-yHdPg1jnN6H1WNlRYz-5GZGb20", authDomain: "accent-avisos.firebaseapp.com", projectId: "accent-avisos", storageBucket: "accent-avisos.firebasestorage.app", messagingSenderId: "713539729836", appId: "1:713539729836:web:93b38448223415dbb0a209" };
-var VAPID = "BEVPn2l-GeZKa_c0chN7FTD8X4SfiUBYtia3KwZishLAEnBEz6FCv_qOXS5USpSlwyAdqczsiZMBxjhzIFwza_c", FB_VER = "10.12.2", VERSION = "2026-12-29.2";
+var VAPID = "BEVPn2l-GeZKa_c0chN7FTD8X4SfiUBYtia3KwZishLAEnBEz6FCv_qOXS5USpSlwyAdqczsiZMBxjhzIFwza_c", FB_VER = "10.12.2", VERSION = "2026-12-30.1";
 
 /* ---------------- textos (castellano, catalán, inglés y francés) ---------------- */
 var TX = {
@@ -993,7 +993,7 @@ document.addEventListener("visibilitychange", function () { if (document.visibil
 setInterval(function () { if (navigator.onLine !== false) fqSube(); }, 45000);
 /* 26/12 rapidez: la primera vez, los avisos se piden por detrás cuando la app ya está quieta (luego quedan guardados en el móvil) */
 var preAv = 0;
-function preAvisos() { if (preAv || S.avs || !S.t) return; preAv = 1; setTimeout(function () { var f = function () { if (!S.avs && S.t) cargaAvisos(); }; if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 4000 }); else f(); }, 1500); }
+function preAvisos() { if (preAv || S.avs || !S.t) return; preAv = 1; setTimeout(function () { var f = function () { if (!S.avs && S.t) cargaAvisos(true); }; if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 4000 }); else f(); }, 1500); }
 function guardaV(v) { S.v = v; S.vt = Date.now(); ls("fv", JSON.stringify(v)); ls("fvt", String(S.vt)); preAvisos(); if (!S.ftAutoYa) { clearTimeout(S.ftAutoT); S.ftAutoT = setTimeout(ftAuto, 1800); }   /* 28/12 la autorización de fotos pendiente, al abrir */ if (v && v.fam && v.fam.lang && !ls("flang") && v.fam.lang !== S.lang) { S.lang = v.fam.lang; document.documentElement.lang = S.lang; setTimeout(function () { try { refresca(); } catch (e) {} }, 30); } }   /* 26/12 si el idioma guardado de la familia no es el del móvil, se vuelve a pedir: lo que llega (avisos, privacidad) va en el mismo idioma que los menús */
 function salirLocal() { S.icoN = null; try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {}); } catch (e) {} S.t = ""; S.v = null; S.chat = { l: [], leA: "" }; S.avs = null; ["ft", "fv", "fvt", "fchat", "favs", "fout"].forEach(function (k) { ls(k, null); }); try { caches.delete("fam-adj"); caches.delete("fam-out"); } catch (e) {} }
 var cargando = false;
@@ -1327,7 +1327,11 @@ function pReps() {
   return h + "</div></div>";
 }
 /* ---- Avisos y reports ---- */
-function cargaAvisos() { if (S.avP && S.avPl === S.lang) return S.avP; S.avPl = S.lang; S.avP = api("avisos").then(function (r) { S.avs = r.l; ls("favs", JSON.stringify(r.l)); if (S.tab === "av") pinta(); }, function () {}).then(function () { S.avP = null; }); return S.avP; }   /* 26/12 si ya se están pidiendo (precarga), no se piden dos veces */
+function cargaAvisos(pre) {
+  /* 30/12 la precarga (al abrir la app) no cuenta como «visto» para la academia: solo cuando se abre «Avisos» */
+  if (S.avP && S.avPl === S.lang) { if (!pre && S.avPre) { S.avPre = 0; S.avP.then(function () { api("visto").catch(function () {}); }); } return S.avP; }   /* ya se están pidiendo: no se piden otra vez, solo se apunta que los ha visto */
+  S.avPl = S.lang; S.avPre = pre ? 1 : 0;
+  S.avP = api("avisos", pre ? { pre: 1 } : null).then(function (r) { S.avs = r.l; ls("favs", JSON.stringify(r.l)); if (S.tab === "av") pinta(); }, function () {}).then(function () { S.avP = null; S.avPre = 0; }); return S.avP; }   /* 26/12 si ya se están pidiendo (precarga), no se piden dos veces */
 function pAvisos() {
   var h = '<div class="top"><h1>' + esc(t("avT")) + "</h1>" + ajBtn() + "</div>";
   var hR = "";   /* 27/12 los reports tienen su pestaña */
@@ -1556,7 +1560,7 @@ function mejoraEnvia(b) {
   var x = (($("fmej") || {}).value || "").trim(); if (x.length < 3) return; b.disabled = true; b.classList.add("carg");
   fqPon("mejora", { x: x }, "qm" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)); S.mejTxt = ""; S.mejOk = true; if ($("fmej")) $("fmej").blur(); vib(); pinta();   /* 26/12 al instante; se envía por detrás */
 }
-function ponLang(l) { S.lang = l; ls("flang", l); document.documentElement.lang = l; estadoYa = ""; estadoAparato(); pinta(); if (S.t && S.v) { try { refresca(); cargaAvisos(); } catch (e) {} } }   /* 25/12 lo que viene de la academia, otra vez en el idioma nuevo */
+function ponLang(l) { S.lang = l; ls("flang", l); document.documentElement.lang = l; estadoYa = ""; estadoAparato(); pinta(); if (S.t && S.v) { try { refresca(); cargaAvisos(S.tab !== "av"); } catch (e) {} } }   /* 25/12 lo que viene de la academia, otra vez en el idioma nuevo */
 function salir() { if (!confirm(t("salirQ"))) return; var pend = fqPend().length + js(ls("fout"), []).length; if (pend && !confirm(t("salirPend"))) { fqSube(); return; } api("salir").catch(function () {}); salirLocal(); ls("fq", null); S.paso = "correo"; pinta(); }
 
 /* ---------------- entrada ---------------- */
