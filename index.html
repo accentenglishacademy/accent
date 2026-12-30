@@ -209,6 +209,24 @@
   if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (ev) { var m = ev.data; if (m && m.accent === "push" && AV.dentro) { aApp({ op: "push", tipo: String(m.tipo || ""), tag: String(m.tag || "") }); return; } if (!m || m.accent !== "ir") return; AV.ir = { tipo: String(m.tipo || ""), tag: String(m.tag || "") }; irPendiente(); });
   /* si vuelve a la app después de cambiar el permiso en Ajustes, se mira otra vez */
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && AV.dentro) mira(); });
+  /* 30/12 (David, foto del iPhone: la cabecera quedaba tapada por arriba y «no me dejaba subir más»). En el iPhone, al cerrar el teclado
+     o al volver a la app, esta página de fuera a veces se queda corrida unos puntos hacia arriba; como no tiene desplazamiento, no se
+     puede bajar con el dedo y lo de arriba de la app queda escondido. Se recoloca sola, siempre que el teclado NO esté abierto
+     (con el teclado abierto el iPhone la mueve a propósito para que se vea lo que escribes). */
+  (function () {
+    var vv = window.visualViewport, t = 0;
+    function teclado() { try { return !!vv && vv.height < window.innerHeight - 120; } catch (e) { return false; } }
+    function arriba() {
+      try { if (teclado()) return;
+        if (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || (vv && vv.offsetTop)) { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
+      } catch (e) {}
+    }
+    function luego() { clearTimeout(t); arriba(); t = setTimeout(function () { arriba(); setTimeout(arriba, 400); }, 120); }
+    if (vv) { vv.addEventListener("resize", luego); vv.addEventListener("scroll", luego); }
+    window.addEventListener("scroll", luego, { passive: true });
+    window.addEventListener("orientationchange", luego); window.addEventListener("pageshow", luego);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) luego(); });
+  })();
 </script>
 </body>
 </html>
