@@ -14,13 +14,19 @@
 <meta name="apple-mobile-web-app-title" content="Accent">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
-  iframe { position: fixed; left: 0; right: 0; bottom: 0; top: 0; width: 100%; height: 100%; border: 0; background: #fff; }
-  #carga { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #fff; transition: opacity .35s; z-index: 2; }
-  #carga img { width: 96px; height: 96px; animation: lat 1.6s ease-in-out infinite; }
+  html, body { margin: 0; height: 100%; background: #f5f4f1; overflow: hidden; }
+  iframe { position: fixed; left: 0; right: 0; bottom: 0; top: 0; width: 100%; height: 100%; border: 0; background: #f5f4f1; }
+  #carga { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #f5f4f1; transition: opacity .3s; z-index: 2; }
+  #carga .cgH { position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -144px 0 0 -130px; border-radius: 50%; background: radial-gradient(circle, rgba(255,60,52,.15), rgba(255,60,52,0) 68%); animation: cgHa 1.4s ease-in-out infinite; }
+  #carga .cgL { position: relative; display: block; width: 96px; height: 88px; flex: none; color: #ff3c34; animation: cgLa 1.1s ease-in-out infinite; }
+  #carga .cgP { position: relative; display: flex; gap: 7px; }
+  #carga .cgP i { width: 8px; height: 8px; border-radius: 50%; background: #ff3c34; animation: cgPu 1s ease-in-out infinite; }
+  #carga .cgP i:nth-child(2) { animation-delay: .15s; } #carga .cgP i:nth-child(3) { animation-delay: .3s; }
   #carga.fuera { opacity: 0; pointer-events: none; }
-  @keyframes lat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-  @media (prefers-reduced-motion: reduce) { #carga img { animation: none; } }
+  @keyframes cgHa { 0%, 100% { transform: scale(.85); opacity: .7; } 50% { transform: scale(1.1); opacity: 1; } }
+  @keyframes cgLa { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
+  @keyframes cgPu { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+  @media (prefers-reduced-motion: reduce) { #carga .cgL, #carga .cgH, #carga .cgP i { animation: none; } }
   #aviso { font: 16px/1.4 system-ui, sans-serif; padding: 24px; color: #333; }
   /* tarjeta de los avisos (arriba; la app baja lo justo para no quedar tapada) */
   #avB { position: fixed; left: 0; right: 0; top: 0; z-index: 3; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 8px) 12px 8px;
@@ -36,7 +42,7 @@
 </style>
 </head>
 <body>
-<div id="carga"><img src="accent-192.png" alt="Accent"></div>
+<div id="carga" aria-label="Accent"><span class="cgH"></span><svg class="cgL" viewBox="205.5 2 76 70" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M281.0 24.8C280.8 23.4 281.0 23.6 279.0 24.5C277.0 25.4 271.3 29.2 269.0 30.1C266.7 31.1 266.6 29.6 265.1 30.1C263.6 30.6 261.0 32.8 259.9 33.2C258.8 33.8 259.0 33.4 258.6 33.1C258.3 32.8 257.7 32.4 257.9 31.4C258.1 30.3 260.2 28.3 259.9 26.9C259.5 25.5 256.6 24.8 255.9 22.9C255.1 21.0 256.0 17.0 255.2 15.6C254.5 14.2 252.9 15.9 251.6 14.4C250.4 12.9 249.0 8.6 247.9 6.8C246.7 4.9 245.5 4.1 244.6 3.5C243.8 2.9 243.3 2.8 242.6 3.2C242.0 3.7 240.9 5.6 240.6 6.4C240.3 7.2 240.4 7.2 240.8 8.1C241.1 9.0 242.5 10.5 242.8 11.8C243.0 13.0 242.7 14.7 242.4 15.4C242.1 16.0 241.7 15.9 240.9 15.6C240.1 15.3 239.1 13.5 237.5 13.5C235.9 13.5 232.4 13.9 231.1 15.4C229.9 16.8 231.0 20.3 230.1 22.1C229.3 24.0 226.4 25.0 226.0 26.5C225.6 28.0 227.5 30.2 227.6 31.2C227.8 32.3 227.4 32.5 227.0 32.8C226.6 33.0 226.2 33.1 225.1 32.6C224.1 32.1 222.5 30.4 220.8 29.9C219.0 29.4 216.9 30.7 214.8 29.6C212.6 28.6 209.1 24.4 207.8 23.5C206.4 22.6 206.5 22.5 206.4 24.0C206.2 25.5 206.6 29.8 207.0 32.5C207.4 35.2 208.4 38.5 209.0 40.2C209.6 42.0 210.4 41.7 210.5 42.9C210.6 44.0 208.9 45.7 209.5 47.1C210.1 48.5 213.0 50.2 213.9 51.2C214.8 52.3 214.9 52.8 215.0 53.5C215.1 54.2 215.4 54.2 214.8 55.5C214.1 56.8 211.5 59.9 210.9 61.0C210.2 62.1 210.1 61.8 210.8 62.2C211.4 62.8 213.4 63.8 214.5 64.0C215.6 64.2 215.7 63.1 217.4 63.5C219.1 63.9 223.3 65.5 224.8 66.5C226.2 67.5 225.6 68.7 225.9 69.2C226.2 69.8 225.9 70.0 226.6 69.6C227.3 69.3 228.6 68.5 230.0 67.1C231.4 65.8 233.8 62.9 235.2 61.6C236.7 60.4 237.7 59.9 238.5 59.5C239.3 59.1 239.6 59.0 240.1 59.2C240.7 59.5 241.7 59.3 241.9 61.1C242.0 62.9 241.0 68.3 241.1 70.0C241.2 71.7 242.0 71.2 242.4 71.1C242.7 71.1 243.1 71.5 243.1 69.8C243.2 68.0 242.4 62.5 242.6 60.8C242.8 59.0 243.1 58.9 244.2 59.0C245.4 59.1 247.7 59.8 249.4 61.1C251.1 62.4 252.9 65.3 254.4 66.8C255.8 68.2 257.3 69.3 258.1 69.8C258.9 70.2 259.0 69.7 259.2 69.2C259.5 68.8 259.3 67.4 259.5 66.9C259.7 66.3 259.1 66.5 260.4 66.0C261.6 65.5 265.3 64.3 267.0 64.0C268.7 63.7 269.2 64.6 270.6 64.2C272.1 63.9 274.7 62.6 275.6 61.9C276.5 61.2 276.9 60.8 276.1 60.0C275.3 59.2 271.8 58.2 270.9 57.1C270.0 56.0 270.6 54.4 270.6 53.5C270.7 52.6 270.2 52.8 271.2 51.8C272.2 50.7 275.8 48.8 276.6 47.4C277.4 46.0 275.8 44.7 276.0 43.5C276.2 42.3 277.2 41.8 278.0 40.0C278.8 38.2 280.0 35.2 280.5 32.6C281.0 30.1 281.2 26.1 281.0 24.8Z"/></svg><span class="cgP"><i></i><i></i><i></i></span></div>
 <div id="avB" hidden role="region" aria-label="Avisos"></div>
 <script>
   /* ⇩⇩⇩ Pega aquí la dirección de la aplicación (la que acaba en /exec), entre las comillas ⇩⇩⇩ */
@@ -50,7 +56,8 @@
     f.id = "app";
     f.title = "Accent";
     f.allow = "clipboard-write; fullscreen";
-    f.src = URL_APP;
+    /* la app vive aquí al lado (app.html). Se pide con la marca de la última versión que dijo el servidor: así, cuando hay versión nueva, no sale la guardada */
+    f.src = "app.html" + (function () { var v = ""; try { v = localStorage.getItem("accV") || ""; } catch (e) {} return /^[0-9.\-]{1,20}$/.test(v) ? "?v=" + v : ""; })();
     f.addEventListener("load", function () {
       setTimeout(function () { document.getElementById("carga").classList.add("fuera"); }, 250);
     });
@@ -123,7 +130,7 @@
   /* mensajes a la app (está dentro de varios marcos de Google: se manda a todos los nuestros) */
   function aApp(m) {
     m.accent = "av";
-    (function baja(w) { for (var i = 0; i < w.frames.length; i++) { try { w.frames[i].postMessage(m, "*"); } catch (e) {} try { baja(w.frames[i]); } catch (e) {} } })(window);
+    try { var fa = document.getElementById("app"); if (fa && fa.contentWindow) fa.contentWindow.postMessage(m, location.origin); } catch (e) {}   /* solo a la app, que está en esta misma web */
   }
   function estado(permiso, token) { var a = aparato(); aApp({ op: "estado", dev: dev(), token: token || "", permiso: permiso, inst: instalada(), tipo: a.tipo, so: a.so, nav: a.nav }); }
   /* la tarjeta */
@@ -182,7 +189,7 @@
   function icono(n) { try { if (!navigator.setAppBadge) return; if (n > 0) navigator.setAppBadge(Math.min(n, 999)).catch(function () {}); else navigator.clearAppBadge().catch(function () {}); } catch (e) {} }
   /* la app avisa cuando alguien entra («hola», con su idioma) o sale */
   window.addEventListener("message", function (ev) {
-    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(ev.origin)) return;
+    if (ev.origin !== location.origin) return;   /* la app está en esta misma web: no se escucha a nadie más */
     var m = ev.data; if (!m || m.accent !== "av") return;
     if (m.op === "hola") { AV.dentro = true; AV.lang = T[m.lang] ? m.lang : "es"; mira(); irPendiente(); }
     if (m.op === "salir") { AV.dentro = false; tarjeta(null); icono(0); }
@@ -191,7 +198,7 @@
     /* 27/12 al leer una conversación, su aviso se quita de las notificaciones del móvil (como WhatsApp) */
     if (m.op === "leido" && typeof m.tag === "string" && m.tag.length <= 80) cierraAvisos(m.tag);
     if (m.op === "leido" && typeof m.pre === "string" && /^[0-9a-z-]{1,20}$/i.test(m.pre)) cierraAvisos("", m.pre);
-    if (m.op === "recarga") { location.reload(); }
+    if (m.op === "recarga") { if (/^[0-9.\-]{1,20}$/.test(String(m.v || ""))) { try { localStorage.setItem("accV", String(m.v)); } catch (e) {} } location.reload(); }
     /* 29/12 medidor de velocidad: cuánto ha tardado en abrirse desde que se tocó el icono (una vez por apertura y solo si ha estado delante todo el rato; solo el número) */
     if (m.op === "velT" && !AV.velT) { AV.velT = 1; if (!AV.velOc && window.performance) aApp({ op: "velT", t: Math.round(performance.now()) }); }
     /* entrada rápida de los profes: la clave se guarda en este móvil (aquí, fuera de Google) y se le da a la app al abrir */
